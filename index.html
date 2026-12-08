@@ -788,11 +788,22 @@ function flakes(n,w,h,seed){
 const snowIcons = pts => pts.map(([x,y,k,d])=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="twinkle" style="animation-delay:${d}s"><use href="#s-flake"/></g></g>`).join('');
 const sparks = pts => pts.map(([x,y,s,d])=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="twinkle" style="animation-delay:${d}s"><use href="#s-spark"/></g></g>`).join('');
 
+/* 封面八位旅伴：每個人點一下說一句（順序輪流，可以隨時再點） */
+const TALK = {
+  p0:{p:'📷',fx:['nod','hop','tilt','tada'],lines:['螃蟹吃到飽、壽司、拉麵、燒肉…我先吃，再說。','海鮮丼我要加大。不對，是再來一碗。','減肥？回家再說，這裡是北海道。','剛吃完早餐，現在在想中午吃什麼。','雪我不愛，我愛的是雪下面的美食。','這家排隊的人很多，所以一定好吃，排！','拍照可以，但菜一上桌，第一口先給我。']},
+  p1:{p:'🧣',fx:['wiggle','nod','pop','jelly'],lines:['這個真的需要嗎？家裡已經有三個了！','錢不是這樣花的，你們年輕人喔…','這個便宜？便宜也是花錢啊！','買那麼多，行李箱塞得下嗎？','不要浪費，吃不完的我打包。','帽子戴好、暖暖包貼好，這個才是該花的。']},
+  p2:{p:'🍣',fx:['hop','jelly','tada','nod'],lines:['快快快，不要拖拖拉拉，專櫃要關門了！','這個包包是限定款，不買我會後悔一整年。','我只是看看…（刷卡）','怎麼還沒好？我去前面等你們！','這不是浪費，是投資。','走路請加快速度，我的時間很寶貴！']},
+  p3:{p:'🧳',fx:['tilt','dip','hop','nod'],lines:['老婆說去哪就去哪，我都可以。','老婆又在試第十件了，我先去睡一下。','都可以，都好，你們決定就好。','老婆，妳確定要買嗎？回去又要說我沒阻止妳。','我的意見是：吃飽、睡飽、不要吵架。','老婆笑一個，不然我要把妳的醜照傳到群組。']},
+  p4:{p:'🦀',fx:['pop','wiggle','jelly','hop'],lines:['我不吃生的，請幫我把這盤烤熟，謝謝。','壽司我吃玉子和炸蝦就好，其他你們吃。','兩個顏色，我到底要哪一個？（已經二十分鐘）','這隻玩偶好可愛…我再想想要不要買。','可愛的東西每一個都想帶回家，所以我要選很久。','你們先走，這個小吊飾跟我對到眼了。']},
+  p5:{p:'📸',fx:['wiggle','hop','tada','pop'],lines:['好冷好冷，我把自己包成球了！','行程我都排好了，大家跟著我走，不要亂跑！','這個吊飾好可愛！我要買…兩個…三個。','下一站幾點？我記得…（翻出行程表）','暖暖包呢？我需要十個。','這個玩偶一直看著我，我不買它會難過。']},
+  p6:{p:'💦',fx:['dip','tilt','nod','wiggle'],lines:['來，包包給我，我來拿。','老婆，圍巾要圍好，小心著涼。','我來提行李，大家不用客氣。','路滑，老婆牽好我，不要摔倒。','這個重，我來，你們輕輕鬆鬆逛就好。','大家的東西都給我，我就是人形行李架。']},
+  p7:{p:'🛍️',fx:['jelly','hop','pop','tada'],lines:['還要多久啊？我腳都酸了！','你們到底要逛多久…等一下，這個好可愛！','好了沒？好了沒？…這個我也要買。','又要排隊？我不要排隊！（還是乖乖排）','好可愛的吉祥物，我可以帶它回家嗎？','拍照拍太久了，我的笑容都僵硬了。']}
+};
 /* 一家八口：爸媽、四個女兒、兩位女婿 */
 const person = (x,coat,hat,o={}) => {
   const k=o.k||.85, d=o.d||0;
   const arm = o.wave ? '<path class="wavearm" d="M8-17L15-28" fill="none" stroke-width="3"/>' : '<path d="M8-15L11-9" fill="none" stroke-width="3"/>';
-  return `<g transform="translate(${x} 257) scale(${k})"><g class="bob" style="animation-duration:${(1.5+(d%7)/10).toFixed(1)}s;animation-delay:-${d}s" stroke-width="2.2">
+  const inner = `<rect x="-17" y="-50" width="34" height="54" fill="transparent" stroke="none"/><g class="bob" style="animation-duration:${(1.5+(d%7)/10).toFixed(1)}s;animation-delay:-${d}s" stroke-width="2.2">
     <path d="M-4 0V-6M4 0V-6" fill="none" stroke-width="3"/>
     <path d="M-8-6V-15Q-8-23 0-23Q8-23 8-15V-6Z" fill="${coat}"/>
     <path d="M-8-15L-11-9" fill="none" stroke-width="3"/>${arm}
@@ -804,17 +815,18 @@ const person = (x,coat,hat,o={}) => {
     <circle cx="-2.8" cy="-28.5" r="1.1" fill="#3E3A39" stroke="none"/><circle cx="2.8" cy="-28.5" r="1.1" fill="#3E3A39" stroke="none"/>
     <circle cx="-5" cy="-26.5" r="1.4" fill="#F2A497" stroke="none"/><circle cx="5" cy="-26.5" r="1.4" fill="#F2A497" stroke="none"/>
     <path d="M-1.6-25.8Q0-24.6 1.6-25.8" fill="none" stroke-width="1.4"/>
-  </g></g>`;
+  </g>`;
+  return `<g transform="translate(${x} 257) scale(${k})">${hit(inner,TALK[o.id].lines[0],o.who,'',o.id)}</g>`;
 };
 const family = () => [
-  person(40,'#E9776A','#F6D27A',{k:1.18,d:0}),                       // 爸爸
-  person(80,'#F2A497','#CDBFE8',{k:1.08,long:1,pom:1,d:3,wave:1}),   // 媽媽
-  person(120,'#CDBFE8','#F6D27A',{k:1.02,long:1,pom:1,d:5}),         // 女兒 1
-  person(160,'#CDBFE8','#A8D3E6',{k:1.14,d:6}),                      // 女婿 1
-  person(200,'#A8D3E6','#F2A497',{k:1.02,long:1,pom:1,d:2}),         // 女兒 2
-  person(240,'#B9DAA5','#A8D3E6',{k:1.02,long:1,pom:1,d:4,wave:1}),  // 女兒 3
-  person(280,'#B9DAA5','#F2A497',{k:1.14,d:7}),                      // 女婿 2
-  person(320,'#F6D27A','#CDBFE8',{k:1.02,long:1,pom:1,d:1})          // 女兒 4
+  person(40,'#E9776A','#F6D27A',{id:'p0',who:'爸爸',k:1.18,d:0}),                       // 爸爸
+  person(80,'#F2A497','#CDBFE8',{id:'p1',who:'媽媽',k:1.08,long:1,pom:1,d:3,wave:1}),   // 媽媽
+  person(120,'#CDBFE8','#F6D27A',{id:'p2',who:'女兒',k:1.02,long:1,pom:1,d:5}),         // 女兒 1
+  person(160,'#CDBFE8','#A8D3E6',{id:'p3',who:'女婿',k:1.14,d:6}),                      // 女婿 1
+  person(200,'#A8D3E6','#F2A497',{id:'p4',who:'女兒',k:1.02,long:1,pom:1,d:2}),         // 女兒 2
+  person(240,'#B9DAA5','#A8D3E6',{id:'p5',who:'女兒',k:1.02,long:1,pom:1,d:4,wave:1}),  // 女兒 3
+  person(280,'#B9DAA5','#F2A497',{id:'p6',who:'女婿',k:1.14,d:7}),                      // 女婿 2
+  person(320,'#F6D27A','#CDBFE8',{id:'p7',who:'女兒',k:1.02,long:1,pom:1,d:1})          // 女兒 4
 ].join('');
 
 function heroSVG(){
@@ -1140,7 +1152,7 @@ function sayBubble(wrap,text,x,y){
   const left=Math.max(6,Math.min(r.width-b.offsetWidth-6,(x-r.left)-b.offsetWidth/2));
   const top=Math.max(4,(y-r.top)-b.offsetHeight-16);
   b.style.left=left+'px'; b.style.top=top+'px';
-  clearTimeout(b._t); setTimeout(()=>b.remove(),2800);
+  clearTimeout(b._t); setTimeout(()=>b.remove(),Math.max(2800,text.length*150));
 }
 function playFx(h){
   const fx=h.dataset.fx; if(!fx||reduceMotion()) return;
@@ -1190,6 +1202,13 @@ const DOG = [
   {say:'我不能一起去…你們要趕快回來喔！',fx:'dip',p:'🥺'}
 ];
 let dogN = 0, dogT;
+function talkTrick(h){
+  const t=TALK[h.dataset.id];
+  t.i = t.i===undefined ? Math.floor(Math.random()*t.lines.length) : t.i+1;
+  h.dataset.say=t.lines[t.i % t.lines.length];
+  h.dataset.fx=t.fx[t.i % t.fx.length];
+  h.dataset.p=t.p; h.dataset.m = t.i%2 ? 'fan' : 'up';
+}
 function dogTrick(h){
   const t = DOG[dogN++ % DOG.length];
   h.dataset.say=t.say; h.dataset.fx=t.fx; h.dataset.p=t.p; h.dataset.m='fan';
@@ -1200,7 +1219,7 @@ function artClick(e,onHit){
   const svg=e.target.closest('svg.banner'); if(!svg) return;
   const h=e.target.closest('.hit');
   if(!h){ burst(svg,e); return; }
-  if(h.dataset.id==='dog') dogTrick(h);
+  if(h.dataset.id==='dog') dogTrick(h); else if(TALK[h.dataset.id]) talkTrick(h);
   sayBubble(svg.parentElement,h.dataset.say,e.clientX,e.clientY);
   playFx(h);
   spawnP(svg.parentElement,h.dataset.p,e,h.dataset.m);
