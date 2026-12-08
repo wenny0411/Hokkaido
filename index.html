@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>北海道 8天7夜｜2026.12.26 – 2027.01.02</title>
+<meta name="theme-color" content="#FFFCF6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFCF6; --ink:#3E3A39;
+  --green:#B9DAA5; --yellow:#F6D27A; --coral:#F2A497; --blue:#A8D3E6; --purple:#CDBFE8;
+  --green-s:#E8F3DF; --yellow-s:#FCEFC8; --coral-s:#FBE2DD; --blue-s:#E3F1F8; --purple-s:#EFEAF8;
+  --bw:3px; --nav-h:58px;
+  --bounce:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + 8px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;padding-top:var(--nav-h);background:var(--paper);color:var(--ink);
+  font-family:'Huninn','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,h4,b,strong{font-weight:400}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.card{background:var(--paper);border:var(--bw) solid var(--ink);border-radius:26px}
+
+/* ---------- SVG art shared ---------- */
+svg.art{display:block;width:100%;height:auto;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.drift{animation:drift 7s ease-in-out infinite alternate}
+.drift.r{animation-direction:alternate-reverse;animation-duration:9s}
+.bob{animation:bob 1.8s ease-in-out infinite alternate}
+.fly{animation:fly 22s linear infinite}
+.flyb{animation:flyb 16s linear infinite}
+.roll{animation:roll 20s linear infinite}
+.rollb{animation:rollb 15s linear infinite}
+.flake{fill:var(--paper);stroke:none;animation:fall 7s linear infinite}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes fall{from{transform:translate(0,calc(var(--y) * -1))}to{transform:translate(10px,calc(var(--fh,270px) - var(--y)))}}
+@keyframes fly{from{transform:translateX(-260px)}to{transform:translateX(300px)}}
+@keyframes flyb{from{transform:translateX(-230px)}to{transform:translateX(240px)}}
+@keyframes roll{from{transform:translateX(-270px)}to{transform:translateX(290px)}}
+@keyframes rollb{from{transform:translateX(-250px)}to{transform:translateX(260px)}}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.45);opacity:.55}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:50;background:var(--paper);border-bottom:var(--bw) solid var(--ink);padding-top:env(safe-area-inset-top)}
+.nav-in{max-width:720px;margin:0 auto;height:100%;padding:0 12px;display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:6px;text-decoration:none;font-size:18px;flex:none;white-space:nowrap}
+.brand i{width:34px;height:34px;border:var(--bw) solid var(--ink);border-radius:50%;background:var(--green);display:grid;place-items:center;font-style:normal;font-size:17px}
+.nav nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{flex:none;text-decoration:none;font-size:15px;padding:3px 11px;border:var(--bw) solid transparent;border-radius:999px;transition:background .2s,transform .3s var(--bounce)}
+.nav nav a:hover{background:var(--yellow-s)}
+.nav nav a.on{background:var(--green);border-color:var(--ink);transform:translateY(-1px)}
+
+/* ---------- hero ---------- */
+.hero{margin-top:16px;overflow:hidden}
+.hero-art{border-bottom:var(--bw) solid var(--ink);background:var(--blue)}
+.hero-body{padding:18px 16px 18px;text-align:center}
+.kicker{display:inline-block;font-size:14px;background:var(--green);border:var(--bw) solid var(--ink);border-radius:999px;padding:0 14px}
+.hero h1{font-size:clamp(34px,10vw,48px);line-height:1.2;margin:10px 0 4px;letter-spacing:.02em}
+.hero h1 em{font-style:normal;display:inline-block;background:var(--yellow);border:var(--bw) solid var(--ink);border-radius:18px;padding:0 12px;transform:rotate(-3deg);margin-left:4px}
+.cities{font-size:15px;opacity:.75}
+.countdown{margin-top:16px}
+.cd-label{font-size:15px;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{border:var(--bw) solid var(--ink);border-radius:20px;padding:8px 0 6px;line-height:1.1}
+.tile b{display:block;font-size:clamp(26px,8vw,36px);font-variant-numeric:tabular-nums}
+.tile span{font-size:13px}
+.tile:nth-child(1){background:var(--coral)}
+.tile:nth-child(2){background:var(--yellow)}
+.tile:nth-child(3){background:var(--green)}
+.tile:nth-child(4){background:var(--blue)}
+.cd-msg{display:none;border:var(--bw) solid var(--ink);border-radius:20px;padding:14px;background:var(--yellow-s);font-size:18px}
+
+/* ---------- section heading ---------- */
+section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-ic{width:48px;height:48px;border:var(--bw) solid var(--ink);border-radius:18px;display:grid;place-items:center;font-size:24px;flex:none}
+.sec-head h2{font-size:26px;line-height:1.2}
+.sec-head small{display:block;font-size:13px;opacity:.65;line-height:1.4}
+
+/* ---------- flights ---------- */
+.tickets{display:grid;gap:16px}
+.ticket{overflow:hidden;box-shadow:0 5px 0 var(--ink)}
+.t-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:var(--bw) solid var(--ink);font-size:15px}
+.ticket.go .t-head{background:var(--blue)}
+.ticket.back .t-head{background:var(--coral)}
+.chip{background:var(--paper);border:var(--bw) solid var(--ink);border-radius:999px;padding:0 12px;font-size:14px}
+.t-body{display:grid;grid-template-columns:1fr minmax(48px,.9fr) 1fr;align-items:center;gap:6px;padding:16px 12px 12px}
+.pt{text-align:center;line-height:1.3}
+.pt .code{font-size:32px;letter-spacing:.06em;line-height:1.1}
+.pt .city{font-size:13px;opacity:.75;word-break:keep-all}
+.pt .tm{font-size:24px;margin-top:6px;font-variant-numeric:tabular-nums}
+.pt .lbl{word-break:keep-all;display:inline-block;margin-top:2px;font-size:12px;border:2.5px solid var(--ink);border-radius:999px;padding:0 9px;background:var(--yellow-s)}
+.mid{position:relative;height:30px;margin-top:-30px}
+.mid::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed var(--ink)}
+.mid span{position:absolute;top:-1px;left:0;font-size:22px;line-height:1;background:var(--paper);padding:0 2px;animation:cruise 3.6s ease-in-out infinite alternate}
+@keyframes cruise{from{left:0}to{left:calc(100% - 28px)}}
+.t-foot{border-top:3px dashed var(--ink);padding:10px 14px 12px;font-size:14px;background:var(--yellow-s)}
+
+/* ---------- itinerary ---------- */
+.tabs-wrap{position:sticky;top:var(--nav-h);z-index:20;background:var(--paper);margin:0 -16px 16px;padding:10px 16px 4px;border-bottom:var(--bw) solid var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 9px;scrollbar-width:none;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:center;min-width:64px;padding:4px 8px 5px;border:var(--bw) solid var(--ink);border-radius:20px;background:var(--paper);text-align:center;line-height:1.25;position:relative;transition:transform .35s var(--bounce),background .2s,box-shadow .2s}
+.tab .dn{display:block;font-size:12px;opacity:.7}
+.tab .dd{display:block;font-size:17px}
+.tab .dw{display:block;font-size:12px;opacity:.7}
+.tab:hover{background:var(--yellow-s)}
+.tab[aria-selected="true"]{background:var(--green);transform:translateY(-3px);box-shadow:0 4px 0 var(--ink)}
+.tab[aria-selected="true"] .dn,.tab[aria-selected="true"] .dw{opacity:1}
+.tab.today::after{content:"";position:absolute;top:-6px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--coral);border:var(--bw) solid var(--ink)}
+.tab.pop{animation:tabpop .5s var(--bounce)}
+@keyframes tabpop{0%{transform:translateY(0) scale(.88)}100%{transform:translateY(-3px) scale(1)}}
+
+.dayhead{overflow:hidden;animation:dhIn .6s var(--bounce) both}
+.dh-in{padding:12px 16px 14px}
+.dtag{display:inline-block;background:var(--coral);border:var(--bw) solid var(--ink);border-radius:999px;padding:0 12px;font-size:14px;margin-right:6px}
+.ddate{font-size:14px;opacity:.75}
+.dayhead h3{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;font-size:23px;line-height:1.35;margin-top:4px}
+.dh-in .meta{font-size:13px;opacity:.7}
+@keyframes dhIn{from{opacity:0;transform:translate(var(--dx,0),18px) scale(.94)}to{opacity:1;transform:none}}
+
+.tag{background:var(--blue);display:inline-flex;align-items:flex-start;gap:5px;border:2.5px solid var(--ink);border-radius:16px;padding:1px 11px 1px 8px;font-size:13px;line-height:1.45;max-width:100%}
+.tag .ic{flex:none}
+
+.tl{margin-top:8px}
+.stop{display:grid;grid-template-columns:56px 18px 1fr;column-gap:8px;animation:stopIn .65s var(--bounce) both;animation-delay:calc(var(--i) * 60ms + 120ms)}
+@keyframes stopIn{from{opacity:0;transform:translate(var(--dx,0),26px) scale(.92)}to{opacity:1;transform:none}}
+.time{align-self:start;margin-top:6px;text-align:center;font-size:15px;line-height:1.35;background:var(--green-s);border:var(--bw) solid var(--ink);border-radius:14px;font-variant-numeric:tabular-nums}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:50%;top:18px;bottom:0;border-left:3px dashed var(--ink);transform:translateX(-1.5px)}
+.rail i{position:absolute;left:50%;top:12px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--paper);z-index:1}
+.stop.break .rail i{background:var(--purple)}
+.stop.lunch .rail i{background:var(--yellow)}
+.stop.cont .body{padding-bottom:10px}
+.stop.dinner .rail i{background:var(--coral)}
+.stop.lodge .rail i{background:var(--green)}
+.stop.end .rail::before{display:none}
+.body{padding-bottom:2px;min-width:0}
+.stop .card{border-radius:18px;padding:8px 12px 9px;margin-top:4px}
+.name{font-size:17px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.badges{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:middle}
+.bdg{display:inline-block;font-size:12px;line-height:1.5;border:2.5px solid var(--ink);border-radius:999px;padding:0 9px;margin-right:2px}
+.b-break{background:var(--purple)}
+.b-lunch{background:var(--yellow)}
+.b-dinner{background:var(--coral)}
+.b-booked{background:var(--paper)}
+.b-stay{background:var(--green)}
+.note{font-size:14px;opacity:.8;line-height:1.5;margin-top:1px}
+.note,.txt,.tag span,.t-foot,.s-body li{text-wrap:pretty}
+.show{margin-top:6px;border-top:2.5px dotted var(--ink);padding-top:6px;font-size:13px;line-height:1.5}
+.show li{padding-left:16px;position:relative}
+.show li::before{content:"♪";position:absolute;left:0}
+.leg{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 12px 2px}
+.stop.end .leg{padding-bottom:4px}
+
+.pager{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;border:var(--bw) solid var(--ink);border-radius:20px;background:var(--green);padding:8px 10px;font-size:16px;box-shadow:0 4px 0 var(--ink);transition:transform .3s var(--bounce),box-shadow .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn.nx{background:var(--yellow)}
+
+/* ---------- 每日插畫：動畫與互動 ---------- */
+.banner-wrap{position:relative;border-bottom:var(--bw) solid var(--ink)}
+.banner{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.hit{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;outline:none}
+.hit:focus-visible{filter:drop-shadow(0 0 2px #FFFCF6) drop-shadow(0 0 3px #3E3A39)}
+.fx-hop{animation:hop .6s var(--bounce)}
+.fx-wiggle{animation:wiggle .7s ease-in-out}
+.fx-puff{transform-origin:50% 50%;animation:puff .55s var(--bounce)}
+.fx-loop{transform-origin:50% 50%;animation:loop .9s ease-in-out}
+.fx-swing{transform-origin:50% 0;animation:swingtap 1.5s ease-out}
+@keyframes jelly{0%{transform:scale(1)}25%{transform:scale(1.25,.75)}50%{transform:scale(.8,1.2)}75%{transform:scale(1.1,.92)}100%{transform:none}}
+@keyframes dip{0%,100%{transform:none}40%{transform:translateY(8px) scale(.92)}}
+@keyframes twirl{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes shake{0%,100%{transform:none}15%{transform:translateX(-5px)}30%{transform:translateX(5px)}45%{transform:translateX(-4px)}60%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+@keyframes stretch{0%,100%{transform:none}40%{transform:scale(.9,1.25)}70%{transform:scale(1.05,.95)}}
+@keyframes rush{0%,100%{transform:none}30%{transform:translateX(-6px)}70%{transform:translateX(16px)}}
+@keyframes sidestep{0%,100%{transform:none}25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-5px)}}
+@keyframes waddle2{0%,100%{transform:none}20%{transform:rotate(-12deg) translateY(-3px)}40%{transform:rotate(12deg)}60%{transform:rotate(-12deg) translateY(-3px)}80%{transform:rotate(8deg)}}
+@keyframes tilt{0%,100%{transform:none}40%{transform:rotate(-14deg)}70%{transform:rotate(6deg)}}
+@keyframes rock{0%,100%{transform:none}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes flash{0%,100%{opacity:1;transform:none}15%{opacity:.2}30%{opacity:1;transform:scale(1.2)}45%{opacity:.3}60%{opacity:1;transform:scale(1.15)}}
+@keyframes nod{0%,100%{transform:none}30%{transform:rotate(10deg) translateY(2px)}60%{transform:rotate(-8deg)}}
+@keyframes tada{0%,100%{transform:none}20%{transform:scale(.92) rotate(-4deg)}40%{transform:scale(1.12) rotate(4deg)}60%{transform:scale(1.12) rotate(-4deg)}80%{transform:scale(1.05) rotate(2deg)}}
+@keyframes wheelie{0%,100%{transform:none}35%{transform:rotate(-16deg) translateX(4px)}}
+@keyframes spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(.8)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes beep{0%,100%{transform:none}20%{transform:scale(1.12)}40%{transform:scale(.96)}60%{transform:scale(1.12)}80%{transform:scale(1)}}
+@keyframes squash{0%,100%{transform:none}30%{transform:scale(1.1,.85)}55%{transform:scale(.95,1.06)}}
+@keyframes ring{0%,100%{transform:none}15%{transform:rotate(32deg)}35%{transform:rotate(-28deg)}55%{transform:rotate(18deg)}75%{transform:rotate(-10deg)}}
+@keyframes flip{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+@keyframes sip{0%,100%{transform:none}35%{transform:rotate(-16deg) scale(1.08)}70%{transform:rotate(4deg)}}
+@keyframes squish{0%,100%{transform:none}30%{transform:scale(1.3,.65)}60%{transform:scale(.85,1.2)}}
+@keyframes rollover{0%,100%{transform:none}35%{transform:rotate(-20deg) translateX(-5px)}70%{transform:rotate(14deg) translateX(4px)}}
+@keyframes pop{0%,100%{transform:none}30%{transform:scale(.75)}65%{transform:scale(1.3)}}
+@keyframes trundle{0%,100%{transform:none}40%{transform:translateX(14px) rotate(12deg)}}
+@keyframes munch{0%,100%{transform:none}20%{transform:scale(1.07,.92)}40%{transform:scale(.95,1.06) translateY(-3px)}60%{transform:scale(1.07,.92)}80%{transform:scale(.98,1.03)}}
+@keyframes topple{0%,100%{transform:none}35%{transform:rotate(-16deg)}65%{transform:rotate(8deg)}}
+@keyframes splash{0%,100%{transform:none}35%{transform:scale(1.1,.9) translateY(-3px)}60%{transform:scale(.96,1.06)}}
+@keyframes dangle{0%,100%{transform:none}25%{transform:translateX(-6px) rotate(-8deg)}50%{transform:translateX(6px) rotate(8deg)}75%{transform:translateX(-3px) rotate(-4deg)}}
+@keyframes rise{0%,100%{transform:none}40%{transform:translateY(-8px) scale(1.15)}}
+@keyframes zoom{0%{transform:none}45%{transform:translate(24px,-14px) scale(1.25) rotate(-10deg)}100%{transform:none}}
+@keyframes glowpop{0%,100%{transform:none;filter:none}40%{transform:scale(1.12);filter:brightness(1.12)}}
+.fx-jelly{animation:jelly .7s ease-out}.fx-dip{animation:dip .6s ease-in-out}.fx-twirl{transform-origin:50% 50%;animation:twirl .9s ease-in-out}
+.fx-shake{animation:shake .6s linear}.fx-stretch{animation:stretch .6s ease-out}.fx-rush{animation:rush .7s ease-in-out}
+.fx-sidestep{animation:sidestep .7s ease-in-out}.fx-waddle2{animation:waddle2 .8s ease-in-out}.fx-tilt{animation:tilt .7s ease-in-out}
+.fx-rock{transform-origin:50% 70%;animation:rock 1s ease-in-out}.fx-flash{transform-origin:50% 50%;animation:flash .8s linear}
+.fx-nod{animation:nod .8s ease-in-out}.fx-tada{animation:tada .8s ease-in-out}.fx-wheelie{animation:wheelie .7s ease-out}
+.fx-spin{transform-origin:50% 50%;animation:spin .9s ease-in-out}.fx-beep{animation:beep .7s ease-out}.fx-squash{animation:squash .6s ease-out}
+.fx-ring{transform-origin:50% 0;animation:ring 1.4s ease-out}.fx-flip{transform-origin:50% 50%;animation:flip .8s ease-in-out}
+.fx-sip{animation:sip .8s ease-in-out}.fx-squish{animation:squish .7s ease-out}.fx-rollover{animation:rollover .9s ease-in-out}
+.fx-pop{transform-origin:50% 50%;animation:pop .6s var(--bounce)}.fx-trundle{animation:trundle .8s ease-in-out}
+.fx-munch{animation:munch .9s ease-in-out}.fx-topple{animation:topple .8s ease-in-out}.fx-splash{animation:splash .7s ease-out}
+.fx-dangle{transform-origin:50% 0;animation:dangle .9s ease-in-out}.fx-rise{animation:rise .8s ease-in-out}
+.fx-zoom{animation:zoom .9s ease-in-out}.fx-glowpop{animation:glowpop .7s ease-out}
+.ptcl{position:absolute;z-index:2;pointer-events:none;font-size:18px;line-height:1}
+
+.scroll{animation:scroll 7s linear infinite}
+.dash{animation:dash .8s linear infinite}
+.glow{animation:glow 2.6s ease-in-out infinite alternate}
+.mnote{animation:note 3s ease-out infinite}
+.steam{animation:steam 2.4s ease-out infinite}
+.swing{transform-box:fill-box;transform-origin:50% 0;animation:swingidle 3s ease-in-out infinite alternate}
+.fw{transform-box:fill-box;transform-origin:center;animation:fw 3.4s ease-out infinite}
+.sunup{animation:sunup 9s ease-in-out infinite alternate}
+.sunset{animation:sunset 10s ease-in-out infinite alternate}
+.gond{animation:gond 7s ease-in-out infinite alternate}
+.march{animation:march 22s linear infinite}
+.take{animation:take 8s ease-in infinite}
+.belt{animation:belt 10s linear infinite}
+.slide{animation:slide 3.2s ease-in infinite}
+@keyframes slide{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(70px,26px) rotate(18deg);opacity:0}}
+.sail{animation:sail 14s ease-in-out infinite alternate}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-12px) scale(1.06)}70%{transform:translateY(0) scale(.96,.92)}100%{transform:none}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+@keyframes puff{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes loop{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+@keyframes swingtap{0%{transform:rotate(0)}15%{transform:rotate(28deg)}35%{transform:rotate(-22deg)}55%{transform:rotate(14deg)}75%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-160px)}}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@keyframes glow{from{opacity:.15}to{opacity:.7}}
+@keyframes note{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(8px,-28px);opacity:0}}
+@keyframes steam{0%{transform:translateY(0);opacity:0}25%{opacity:.9}100%{transform:translateY(-16px);opacity:0}}
+@keyframes swingidle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes fw{0%{transform:scale(.15);opacity:0}10%{opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+@keyframes sunup{from{transform:translateY(28px)}to{transform:translateY(0)}}
+@keyframes sunset{from{transform:translateY(0)}to{transform:translateY(20px)}}
+@keyframes gond{from{transform:translate(0,0)}to{transform:translate(38px,-56px)}}
+@keyframes march{from{transform:translateX(-130px)}to{transform:translateX(340px)}}
+@keyframes take{0%{transform:translate(-130px,0) rotate(0);opacity:0}8%{opacity:1}45%{transform:translate(0,0) rotate(0)}92%{opacity:1}100%{transform:translate(200px,-70px) rotate(-16deg);opacity:0}}
+@keyframes belt{from{transform:translateX(0)}to{transform:translateX(160px)}}
+@keyframes sail{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.waddle{transform-box:fill-box;transform-origin:50% 100%;animation:waddle .7s ease-in-out infinite alternate}
+.say{position:absolute;z-index:3;max-width:86%;pointer-events:none;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:16px;padding:1px 12px;font-size:14px;line-height:1.5;box-shadow:0 3px 0 var(--ink);animation:sayin .45s var(--bounce) both}
+@keyframes waddle{from{transform:rotate(-5deg) translateX(-3px)}to{transform:rotate(5deg) translateX(3px)}}
+@keyframes sayin{from{opacity:0;transform:translateY(10px) scale(.7)}to{opacity:1;transform:none}}
+.hint{font-size:13px;margin-top:6px;background:var(--yellow-s);border:2.5px dashed var(--ink);border-radius:14px;padding:1px 12px}
+.hint b{background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;padding:0 8px;margin-left:4px;font-size:12px}
+.hint.done b{background:var(--green)}
+
+/* ---------- todo ---------- */
+.todo-card{padding:16px 14px 14px}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-bottom:6px}
+.bar{height:20px;border:var(--bw) solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .6s var(--bounce)}
+.done-msg{display:none;margin-top:10px;text-align:center;background:var(--yellow-s);border:var(--bw) solid var(--ink);border-radius:16px;padding:4px}
+.grp{margin-top:16px}
+.grp h4{display:inline-block;font-size:14px;border:var(--bw) solid var(--ink);border-radius:999px;padding:0 12px;margin-bottom:6px}
+.grp:nth-of-type(1) h4{background:var(--coral)}
+.grp:nth-of-type(2) h4{background:var(--blue)}
+.grp:nth-of-type(3) h4{background:var(--yellow)}
+.grp:nth-of-type(4) h4{background:var(--green)}
+.item{display:flex;align-items:flex-start;gap:6px;border-bottom:2.5px dotted rgba(62,58,57,.35)}
+.item:last-child{border-bottom:0}
+.todo{flex:1;display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;min-width:0}
+.todo input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:28px;height:28px;border:var(--bw) solid var(--ink);border-radius:10px;background:var(--paper);display:grid;place-items:center;margin-top:1px;transition:background .2s}
+.box svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s .05s}
+.todo input:checked + .box{background:var(--green)}
+.todo input:checked + .box svg{stroke-dashoffset:0}
+.todo input:focus-visible + .box{outline:3px solid var(--ink);outline-offset:3px}
+.box.pop{animation:tabpop2 .45s var(--bounce)}
+@keyframes tabpop2{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.txt{font-size:15px;line-height:1.5;padding-top:2px;overflow-wrap:anywhere}
+.todo input:checked ~ .txt{text-decoration:line-through;text-decoration-thickness:2px;opacity:.5}
+.del{flex:none;width:30px;height:30px;margin-top:7px;border:0;background:none;font-size:20px;line-height:1;opacity:.45;border-radius:50%}
+.del:hover{opacity:1;background:var(--coral-s)}
+.add{display:flex;gap:8px;margin-top:18px}
+.add input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:var(--bw) solid var(--ink);border-radius:18px;padding:6px 14px}
+.add input::placeholder{color:rgba(62,58,57,.5)}
+.add button{flex:none;padding:6px 16px;border-radius:18px;background:var(--yellow);border:var(--bw) solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.reset{margin-top:12px;background:none;border:0;font-size:13px;text-decoration:underline;opacity:.6;padding:4px}
+
+/* ---------- stay ---------- */
+.stays{display:grid;gap:16px}
+.stay{overflow:hidden;box-shadow:0 5px 0 var(--ink)}
+.s-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:var(--bw) solid var(--ink)}
+.s-head .no{flex:none;width:34px;height:34px;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--paper);display:grid;place-items:center;font-size:15px}
+.s-head h3{font-size:16.5px;line-height:1.35;flex:1;min-width:0;word-break:keep-all}
+.nights{flex:none;font-size:13px;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:999px;padding:0 10px}
+.stay:nth-child(1) .s-head{background:var(--green)}
+.stay:nth-child(2) .s-head{background:var(--purple)}
+.stay:nth-child(3) .s-head{background:var(--coral)}
+.stay:nth-child(4) .s-head{background:var(--yellow)}
+.s-body{padding:12px 14px 14px;font-size:14.5px}
+.s-dates{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.s-dates .d{border:2.5px solid var(--ink);border-radius:14px;padding:0 10px;background:var(--yellow-s);line-height:1.5}
+.s-body ul li{position:relative;padding-left:16px;line-height:1.55;margin-top:2px}
+.s-body ul li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.s-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-block;text-decoration:none;font-size:13.5px;border:var(--bw) solid var(--ink);border-radius:999px;padding:1px 14px;background:var(--paper);transition:transform .3s var(--bounce)}
+.pill:hover,.pill:active{transform:translateY(-2px);background:var(--yellow-s)}
+button.pill{font:inherit;font-size:13.5px}
+
+footer{margin-top:44px;padding:0 0 calc(32px + env(safe-area-inset-bottom));text-align:center;font-size:14px}
+footer .card{overflow:hidden;background:var(--purple-s)}
+footer .banner-wrap{border-bottom:var(--bw) solid var(--ink)}
+footer .hint{margin:8px auto 0;display:inline-block;font-size:12.5px;padding:1px 10px}
+footer .f-txt{padding:10px 14px 14px;font-size:17px}
+footer small{display:block;font-size:12px;opacity:.6}
+
+@media (min-width:640px){
+  .stays{grid-template-columns:1fr 1fr}
+  .tiles{gap:12px}
+  .nav-in{padding:0 16px}
+}
+@media (max-width:359px){
+  .nav-in{gap:4px;padding:0 8px}
+  .brand{font-size:16px}
+  .nav nav{gap:2px}
+  .nav nav a{font-size:14px;padding:3px 8px}
+  .stop{grid-template-columns:50px 16px 1fr;column-gap:6px}
+  .time{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG 素材庫（原點多半在底部中央） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <g id="s-cloud"><path d="M-26 0Q-34 0-34-9Q-34-17-24-17Q-22-28-10-28Q0-34 10-26Q24-28 28-16Q38-14 36-5Q35 0 28 0Z" fill="#FFFCF6"/></g>
+  <g id="s-plane">
+    <path d="M-32-8L-44-27L-29-27L-17-8Z" fill="#F2A497"/>
+    <path d="M-6 6L-22 25L-3 25L16 6Z" fill="#F6D27A"/>
+    <rect x="-36" y="-10" width="82" height="20" rx="10" fill="#FFFCF6"/>
+    <circle cx="-14" cy="-1" r="2.6" fill="#A8D3E6" stroke-width="2"/><circle cx="-3" cy="-1" r="2.6" fill="#A8D3E6" stroke-width="2"/><circle cx="8" cy="-1" r="2.6" fill="#A8D3E6" stroke-width="2"/>
+    <path d="M26-5Q34-5 38-1" fill="none" stroke-width="2.5"/>
+  </g>
+  <g id="s-tree">
+    <rect x="-3.5" y="-10" width="7" height="10" fill="#F6D27A"/>
+    <path d="M0-52L-17-27L-9-27L-21-9L21-9L9-27L17-27Z" fill="#B9DAA5"/>
+    <path d="M0-52L-7-41Q0-37 7-41Z" fill="#FFFCF6" stroke="none"/>
+  </g>
+  <g id="s-tram">
+    <path d="M0-35V-46M-8-35L0-46L8-35" fill="none" stroke-width="2.5"/>
+    <rect x="-36" y="-35" width="72" height="29" rx="9" fill="#F2A497"/>
+    <rect x="-34" y="-14" width="68" height="6" fill="#FFFCF6" stroke="none"/>
+    <rect x="-29" y="-30" width="16" height="11" rx="3" fill="#A8D3E6" stroke-width="2.5"/>
+    <rect x="-8" y="-30" width="16" height="11" rx="3" fill="#A8D3E6" stroke-width="2.5"/>
+    <rect x="13" y="-30" width="16" height="11" rx="3" fill="#A8D3E6" stroke-width="2.5"/>
+    <circle cx="-20" cy="-4" r="5" fill="#FFFCF6"/><circle cx="20" cy="-4" r="5" fill="#FFFCF6"/>
+  </g>
+  <g id="s-train">
+    <path d="M-78-6V-34Q-78-40-72-40H40Q70-40 80-18V-10Q80-6 74-6Z" fill="#FFFCF6"/>
+    <rect x="-77" y="-19" width="156" height="6" fill="#B9DAA5" stroke="none"/>
+    <rect x="-68" y="-34" width="14" height="11" rx="3" fill="#A8D3E6" stroke-width="2.5"/>
+    <rect x="-48" y="-34" width="14" height="11" rx="3" fill="#A8D3E6" stroke-width="2.5"/>
+    <rect x="-28" y="-34" width="14" height="11" rx="3" fill="#A8D3E6" stroke-width="2.5"/>
+    <rect x="-8" y="-34" width="14" height="11" rx="3" fill="#A8D3E6" stroke-width="2.5"/>
+    <rect x="12" y="-34" width="14" height="11" rx="3" fill="#A8D3E6" stroke-width="2.5"/>
+    <path d="M44-34H56Q66-30 70-23H44Z" fill="#A8D3E6" stroke-width="2.5"/>
+    <path d="M-1-38V-8" fill="none" stroke-width="2"/>
+    <circle cx="-58" cy="-4" r="4.5" fill="#F6D27A"/><circle cx="-30" cy="-4" r="4.5" fill="#F6D27A"/><circle cx="30" cy="-4" r="4.5" fill="#F6D27A"/><circle cx="58" cy="-4" r="4.5" fill="#F6D27A"/>
+  </g>
+  <g id="s-car">
+    <path d="M-34-7V-19Q-34-23-28-23H-19L-10-35H16L26-23H30Q34-23 34-19V-7Z" fill="#F2A497"/>
+    <path d="M-6-32H13L19-24H-12Z" fill="#A8D3E6" stroke-width="2.5"/>
+    <circle cx="-18" cy="-5" r="6.5" fill="#FFFCF6"/><circle cx="18" cy="-5" r="6.5" fill="#FFFCF6"/>
+  </g>
+  <g id="s-torii">
+    <rect x="-23" y="-52" width="8" height="52" fill="#F2A497"/><rect x="15" y="-52" width="8" height="52" fill="#F2A497"/>
+    <rect x="-27" y="-42" width="54" height="8" fill="#F2A497"/>
+    <path d="M-40-66Q0-54 40-66L35-52Q0-42-35-52Z" fill="#F2A497"/>
+  </g>
+  <g id="s-lamp">
+    <rect x="-8" y="-4" width="16" height="4" rx="2" fill="#3E3A39"/>
+    <rect x="-2.5" y="-42" width="5" height="38" fill="#3E3A39"/>
+    <path d="M-9-42L-6-58H6L9-42Z" fill="#F6D27A"/>
+    <path d="M-11-58L0-68L11-58Z" fill="#3E3A39"/>
+  </g>
+  <g id="s-boat">
+    <path d="M0-14V-44L18-24H0" fill="#FFFCF6" stroke-width="2.5"/>
+    <path d="M-34-12H34L24 4H-24Z" fill="#F2A497"/>
+    <rect x="-14" y="-24" width="22" height="12" fill="#F6D27A" stroke-width="2.5"/>
+  </g>
+  <g id="s-penguin">
+    <ellipse cx="0" cy="-19" rx="13" ry="19" fill="#3E3A39"/>
+    <ellipse cx="0" cy="-15" rx="7.5" ry="12" fill="#FFFCF6" stroke="none"/>
+    <circle cx="-4.5" cy="-30" r="1.8" fill="#FFFCF6" stroke="none"/><circle cx="4.5" cy="-30" r="1.8" fill="#FFFCF6" stroke="none"/>
+    <path d="M-3-27H3L0-22Z" fill="#F6D27A" stroke-width="2"/>
+    <ellipse cx="-6" cy="0" rx="5" ry="2.5" fill="#F6D27A" stroke-width="2.5"/><ellipse cx="6" cy="0" rx="5" ry="2.5" fill="#F6D27A" stroke-width="2.5"/>
+  </g>
+  <g id="s-bear">
+    <ellipse cx="0" cy="-14" rx="21" ry="14" fill="#FFFCF6"/>
+    <circle cx="-12" cy="-48" r="5.5" fill="#FFFCF6"/><circle cx="12" cy="-48" r="5.5" fill="#FFFCF6"/>
+    <circle cx="0" cy="-36" r="15" fill="#FFFCF6"/>
+    <ellipse cx="0" cy="-31" rx="7.5" ry="5.5" fill="#FBE2DD" stroke-width="2.5"/>
+    <ellipse cx="0" cy="-33.5" rx="2.6" ry="1.8" fill="#3E3A39" stroke="none"/>
+    <circle cx="-6" cy="-41" r="1.9" fill="#3E3A39" stroke="none"/><circle cx="6" cy="-41" r="1.9" fill="#3E3A39" stroke="none"/>
+  </g>
+  <g id="s-crab">
+    <path d="M-17-14L-30-6M-15-9L-26 0M17-14L30-6M15-9L26 0" fill="none" stroke-width="3"/>
+    <path d="M-14-24L-26-30M14-24L26-30" fill="none"/>
+    <circle cx="-27" cy="-32" r="8" fill="#F2A497"/><circle cx="27" cy="-32" r="8" fill="#F2A497"/>
+    <path d="M-27-32H-21M27-32H21" stroke-width="2.5"/>
+    <ellipse cx="0" cy="-15" rx="19" ry="13" fill="#F2A497"/>
+    <path d="M-6-27V-33M6-27V-33" fill="none" stroke-width="2.5"/>
+    <circle cx="-6" cy="-35" r="3.2" fill="#FFFCF6" stroke-width="2.5"/><circle cx="6" cy="-35" r="3.2" fill="#FFFCF6" stroke-width="2.5"/>
+    <path d="M-5-13Q0-9 5-13" fill="none" stroke-width="2.5"/>
+  </g>
+  <g id="s-tower">
+    <path d="M-10 0L-3-46H3L10 0Z" fill="#F2A497"/>
+    <path d="M-6-14H6M-4.5-29H4.5" fill="none" stroke-width="2.5"/>
+    <rect x="-14" y="-62" width="28" height="16" rx="4" fill="#FFFCF6"/>
+    <rect x="-9" y="-58" width="18" height="7" rx="2" fill="#A8D3E6" stroke="none"/>
+    <path d="M0-62V-80" fill="none"/>
+  </g>
+  <g id="s-fort">
+    <g transform="scale(1 .45)">
+      <polygon points="0,-40 10,-13.75 38.04,-12.36 16.17,5.25 23.51,32.36 0,17 -23.51,32.36 -16.17,5.25 -38.04,-12.36 -10,-13.75" fill="#A8D3E6" vector-effect="non-scaling-stroke"/>
+      <polygon points="0,-40 10,-13.75 38.04,-12.36 16.17,5.25 23.51,32.36 0,17 -23.51,32.36 -16.17,5.25 -38.04,-12.36 -10,-13.75" transform="scale(.64)" fill="#B9DAA5" vector-effect="non-scaling-stroke"/>
+    </g>
+  </g>
+  <g id="s-map">
+    <path d="M36 2L47 9L54 8L60 12L56 17L63 21L68 20L66 25L56 27L50 31L44 32L41 38L36 40L32 35L27 36L22 35L18 31L15 36L12 43L6 47L4 42L8 34L8 28L12 22L12 16L18 10L26 7Z" fill="#B9DAA5"/>
+    <path d="M10 41Q13 33 22 27" fill="none" stroke-width="2" stroke-dasharray="3 4"/>
+    <circle cx="10" cy="41" r="3" fill="#F2A497" stroke-width="2"/>
+    <circle class="twinkle" cx="22" cy="27" r="3.4" fill="#F2A497" stroke-width="2"/>
+  </g>
+  <g id="s-snowman">
+    <circle cx="0" cy="-15" r="15" fill="#FFFCF6"/>
+    <circle cx="0" cy="-40" r="11" fill="#FFFCF6"/>
+    <path d="M-13-45L-26-53L-27-60M-26-53L-32-52M13-45L26-53L27-60M26-53L32-52" fill="none" stroke-width="2.5"/>
+    <circle cx="0" cy="-58" r="8.5" fill="#FFFCF6"/>
+    <path d="M-8-64L-7-77H7L8-64Z" fill="#F2A497"/><path d="M-12-64H12" fill="none"/>
+    <path d="M-10-51Q0-46 10-51L10-46Q0-41-10-46Z" fill="#F6D27A" stroke-width="2.5"/>
+    <g class="sway"><path d="M4-45L8-31L14-33L10-44Z" fill="#F6D27A" stroke-width="2.5"/></g>
+    <circle cx="-3.2" cy="-60" r="1.4" fill="#3E3A39" stroke="none"/><circle cx="3.2" cy="-60" r="1.4" fill="#3E3A39" stroke="none"/>
+    <path d="M0-57L10-55L0-54Z" fill="#F2A497" stroke-width="2"/>
+    <circle cx="0" cy="-36" r="1.6" fill="#3E3A39" stroke="none"/><circle cx="0" cy="-17" r="1.6" fill="#3E3A39" stroke="none"/><circle cx="0" cy="-10" r="1.6" fill="#3E3A39" stroke="none"/>
+  </g>
+  <g id="s-flake"><path d="M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5M-3-8L0-5L3-8M-3 8L0 5L3 8" fill="none" stroke="#FFFCF6" stroke-width="2.4"/></g>
+  <g id="s-sushi">
+    <ellipse cx="0" cy="-3" rx="15" ry="4" fill="#FFFCF6" stroke-width="2.5"/>
+    <rect x="-8" y="-13" width="16" height="10" rx="5" fill="#FFFCF6" stroke-width="2.5"/>
+    <path d="M-10-11Q0-21 10-11Q0-8-10-11Z" fill="#F2A497" stroke-width="2.5"/>
+  </g>
+  <g id="s-sushi2">
+    <ellipse cx="0" cy="-3" rx="15" ry="4" fill="#FFFCF6" stroke-width="2.5"/>
+    <rect x="-8" y="-13" width="16" height="10" rx="5" fill="#FFFCF6" stroke-width="2.5"/>
+    <rect x="-9" y="-15" width="18" height="6" rx="3" fill="#F6D27A" stroke-width="2.5"/>
+    <path d="M-2-15V-3" fill="none" stroke-width="2"/>
+  </g>
+  <g id="s-gondola">
+    <path d="M0 0V7" fill="none" stroke-width="2.5"/>
+    <rect x="-13" y="7" width="26" height="16" rx="4" fill="#FFFCF6"/>
+    <rect x="-9" y="11" width="7" height="7" fill="#A8D3E6" stroke-width="2"/><rect x="2" y="11" width="7" height="7" fill="#A8D3E6" stroke-width="2"/>
+  </g>
+  <g id="s-cabin">
+    <rect x="-13" y="-14" width="26" height="14" fill="#FCEFC8"/>
+    <path d="M-17-14L0-30L17-14Z" fill="#F2A497"/>
+    <path d="M-6-23.5L0-30L6-23.5Z" fill="#FFFCF6" stroke="none"/>
+    <rect x="-3.5" y="-10" width="7" height="10" fill="#F6D27A" stroke-width="2.2"/>
+  </g>
+  <g id="s-bell">
+    <path d="M0 0V7" fill="none" stroke-width="2.5"/>
+    <path d="M-13 32Q-13 11 0 7Q13 11 13 32Z" fill="#F6D27A"/>
+    <path d="M-15 32H15" fill="none"/>
+    <circle cx="0" cy="36" r="3" fill="#3E3A39"/>
+  </g>
+  <g id="s-lantern">
+    <path d="M0 0V4" fill="none" stroke-width="2.5"/>
+    <rect x="-5" y="4" width="10" height="3" fill="#3E3A39" stroke-width="2"/>
+    <ellipse cx="0" cy="18" rx="9.5" ry="11.5" fill="#F2A497"/>
+    <path d="M-8.5 14H8.5M-8.5 22H8.5" fill="none" stroke-width="2"/>
+    <rect x="-5" y="29" width="10" height="3" fill="#3E3A39" stroke-width="2"/>
+  </g>
+  <g id="s-ema">
+    <path d="M0 0V5" fill="none" stroke-width="2.5"/>
+    <path d="M-10 5H10L13 11V25H-13V11Z" fill="#F6D27A" stroke-width="2.5"/>
+    <path d="M0 21C-8 15-5 10 0 14C5 10 8 15 0 21Z" fill="#F2A497" stroke-width="2"/>
+  </g>
+  <g id="s-mochi">
+    <rect x="-18" y="-5" width="36" height="5" rx="2" fill="#F6D27A"/>
+    <ellipse cx="0" cy="-12" rx="14" ry="8" fill="#FFFCF6"/>
+    <ellipse cx="0" cy="-23" rx="9" ry="6.5" fill="#FFFCF6"/>
+    <path d="M1-33Q7-40 12-35Q6-32 1-33Z" fill="#B9DAA5" stroke-width="2.2"/>
+    <circle cx="0" cy="-33" r="5.5" fill="#F2A497" stroke-width="2.5"/>
+  </g>
+  <g id="s-gift">
+    <rect x="-14" y="-20" width="28" height="20" rx="3" fill="#F6D27A"/>
+    <path d="M0-20V0M-14-9H14" fill="none" stroke="#F2A497" stroke-width="4"/>
+    <path d="M0-20Q-10-32-10-24Q-9-19 0-20Q9-19 10-24Q10-32 0-20Z" fill="#F2A497" stroke-width="2.4"/>
+  </g>
+  <g id="s-suitcase">
+    <path d="M-5-26V-31H5V-26" fill="none" stroke-width="2.6"/>
+    <rect x="-14" y="-26" width="28" height="23" rx="5" fill="#F2A497"/>
+    <path d="M-7-24V-5M7-24V-5" fill="none" stroke-width="2.2"/>
+    <circle cx="-8" cy="-1" r="2.8" fill="#3E3A39"/><circle cx="8" cy="-1" r="2.8" fill="#3E3A39"/>
+  </g>
+  <g id="s-music">
+    <rect x="-17" y="-14" width="34" height="14" rx="3" fill="#F2A497"/>
+    <path d="M-17-14L-13-27H13L17-14Z" fill="#F6D27A"/>
+    <circle cx="0" cy="-20" r="3.5" fill="#FFFCF6" stroke-width="2"/>
+    <path d="M17-8H23V-3" fill="none" stroke-width="2.5"/>
+  </g>
+  <g id="s-tube">
+    <ellipse cx="0" cy="-6" rx="14" ry="8.5" fill="#F2A497"/>
+    <ellipse cx="0" cy="-7" rx="6.5" ry="3.6" fill="#FFFCF6" stroke-width="2.4"/>
+  </g>
+  <g id="s-snowmobile">
+    <path d="M-20-2H14Q19-2 18-7" fill="none" stroke-width="3"/>
+    <rect x="-24" y="-11" width="18" height="9" rx="4.5" fill="#3E3A39"/>
+    <path d="M-14-8L-12-18Q-4-24 8-18L17-11L15-6Z" fill="#F2A497"/>
+    <rect x="-12" y="-22" width="12" height="4.5" rx="2" fill="#F6D27A" stroke-width="2.2"/>
+    <path d="M6-18L10-27L14-15Z" fill="#A8D3E6" stroke-width="2.2"/>
+  </g>
+  <g id="s-spark"><path d="M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7Z" fill="#F6D27A" stroke-width="2"/></g>
+</defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="回到頂端"><i>❄</i>北海道</a>
+    <nav aria-label="頁面導覽">
+      <a href="#flights">航班</a>
+      <a href="#itinerary">行程</a>
+      <a href="#todo">待辦</a>
+      <a href="#stay">住宿</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- 首頁 -->
+  <div class="hero card">
+    <div class="hero-art">
+      <svg class="art" id="heroArt" viewBox="0 0 360 260" role="img" aria-label="北海道冬日插畫：北海道地圖、雪人、企鵝散步、雪山、五稜郭、札幌電視塔、函館市電與飛機" style="--fh:270px"></svg>
+    </div>
+    <div class="hero-body">
+      <span class="kicker">2026.12.26 ─ 2027.01.02</span>
+      <h1>北海道<em>8天7夜</em></h1>
+      <p class="cities">函館 ・ 札幌 ・ 小樽 ・ 美瑛 ・ 富良野 ・ 千歲</p>
+      <div class="countdown" aria-live="off">
+        <p class="cd-label" id="cdLabel">距離出發（桃園機場報到）還有</p>
+        <div class="tiles" id="cdTiles">
+          <div class="tile"><b id="cd-d">--</b><span>天</span></div>
+          <div class="tile"><b id="cd-h">--</b><span>時</span></div>
+          <div class="tile"><b id="cd-m">--</b><span>分</span></div>
+          <div class="tile"><b id="cd-s">--</b><span>秒</span></div>
+        </div>
+        <div class="cd-msg" id="cdMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 航班 -->
+  <section id="flights">
+    <div class="sec-head"><span class="sec-ic" style="background:var(--blue)">✈️</span><h2>航班資訊<small>去程與回程時間</small></h2></div>
+    <div class="tickets">
+      <article class="ticket card go">
+        <div class="t-head"><span class="chip">去程</span><span>2026/12/26（六）</span></div>
+        <div class="t-body">
+          <div class="pt"><div class="code">TPE</div><div class="city">桃園機場 第一航廈</div><div class="tm">10:00</div><span class="lbl">報到・候機</span></div>
+          <div class="mid" aria-hidden="true"><span>✈️</span></div>
+          <div class="pt"><div class="code">HKD</div><div class="city">函館機場</div><div class="tm">16:30</div><span class="lbl">抵達</span></div>
+        </div>
+        <div class="t-foot">抵達後辦理入境、領行李約 45～60 分鐘，再搭機場聯絡巴士（或分乘 2 台計程車）前往函館站前，車程約 20 分鐘。</div>
+      </article>
+      <article class="ticket card back">
+        <div class="t-head"><span class="chip">回程</span><span>2027/01/02（六）</span></div>
+        <div class="t-body">
+          <div class="pt"><div class="code">CTS</div><div class="city">新千歲機場</div><div class="tm">07:30</div><span class="lbl">抵達・<wbr>辦理登機</span></div>
+          <div class="mid" aria-hidden="true"><span>✈️</span></div>
+          <div class="pt"><div class="code">TPE</div><div class="city">桃園機場 第一航廈</div><div class="tm">14:15</div><span class="lbl">抵達</span></div>
+        </div>
+        <div class="t-foot">航程約 4.5 小時（含 1 小時時差）。07:00 自 JR Inn 千歲出發，步行至千歲站搭 JR 約 15 分鐘到機場，免稅店可做最後衝刺。</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 每日行程 -->
+  <section id="itinerary">
+    <div class="sec-head" id="itHead"><span class="sec-ic" style="background:var(--green)">🗓️</span><h2>每日行程<small>點日期切換，也可以左右滑動</small></h2></div>
+    <div class="tabs-wrap">
+      <div class="tabs" role="tablist" aria-label="選擇日期" id="tabs"></div>
+    </div>
+    <div id="panel" role="tabpanel" aria-live="polite"></div>
+  </section>
+
+  <!-- 待辦 -->
+  <section id="todo">
+    <div class="sec-head"><span class="sec-ic" style="background:var(--purple)">✅</span><h2>出發前待辦<small>勾選會自動儲存在這台裝置</small></h2></div>
+    <div class="card todo-card">
+      <div class="prog-top"><span id="progTxt">已完成 0 / 0</span><span id="progPct">0%</span></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barFill"></i></div>
+      <div class="done-msg" id="doneMsg">全部完成，可以出發囉 ✈️</div>
+      <div id="todoList"></div>
+      <form class="add" id="addForm" autocomplete="off">
+        <input type="text" id="addInput" maxlength="60" placeholder="新增自己的待辦…" aria-label="新增待辦事項">
+        <button type="submit">新增</button>
+      </form>
+      <button class="reset" id="resetTodo" type="button">還原預設清單</button>
+    </div>
+  </section>
+
+  <!-- 住宿 -->
+  <section id="stay">
+    <div class="sec-head"><span class="sec-ic" style="background:var(--coral)">🏨</span><h2>住宿資訊<small>4 間飯店，共 7 晚</small></h2></div>
+    <div class="stays" id="stays"></div>
+  </section>
+
+  <footer>
+    <div class="card">
+      <div class="banner-wrap"><svg class="art banner" id="footArt" viewBox="0 0 320 120" role="group" aria-label="雪夜裡的雪屋、雪人、小熊貓、北極熊與露天溫泉" style="--fh:130px"></svg></div>
+      <div class="f-txt">旅途愉快，いってらっしゃい！<small>注意保暖，雪地行走請慢慢來</small>
+        <p class="hint" id="footHint">👆 點點看雪屋、雪人、小熊貓、北極熊、溫泉<b class="cnt" id="footCnt">0/0</b></p></div>
+    </div>
+  </footer>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+/* ====================== 資料 ====================== */
+const T = (type, icon, text) => ({type, icon, text});
+const DAYS = [
+ { date:'2026-12-26', title:'台北 → 函館', bg:'#A8D3E6', scene:1, stops:[
+   {t:'10:00', n:'桃園機場第一航廈', note:'報到、候機', leg:[T('plane','✈️','飛往日本函館機場')]},
+   {t:'16:30', n:'抵達函館機場', note:'辦理入境手續、領行李，約 45～60 分鐘', leg:[T('bus','🚌','搭乘機場聯絡巴士（或分乘 2 台計程車）前往函館站前，車程約 20 分鐘')]},
+   {t:'18:00', n:'OMO5 函館 by 星野リゾート', note:'Check-in 放行李', stay:1, leg:[T('walk','🚶','步行約 10 分鐘')]},
+   {t:'18:30', n:'迴轉壽司 根室花丸 Kiralis 函館店', note:'建議一到先抽號碼牌', meal:'晚餐', leg:[T('walk','🚶','餐後可在函館站前稍微逛逛，步行約 10 分鐘返回飯店')]}
+ ]},
+ { date:'2026-12-27', title:'函館市區一日遊', bg:'#F2A497', scene:2, stops:[
+   {t:'08:30', n:'OMO5 函館 by 星野リゾート', note:'飯店早餐', meal:'早餐', cont:1},
+   {t:'09:30', n:'OMO5 函館 by 星野リゾート 出發', leg:[T('rail','🚃','函館市電＋步行約 25 分鐘')]},
+   {t:'10:00', n:'丸井今井 函館店', note:'逛三麗鷗', leg:[T('walk','🚶','步行約 5 分鐘')]},
+   {t:'11:00', n:'SHARE STAR 函館', note:'逛無印良品、LOFT', leg:[T('walk','🚶','步行約 10 分鐘')]},
+   {t:'12:30', n:'五稜郭公園', note:'日落～19:00 會點燈', leg:[T('walk','🚶','步行約 5 分鐘')]},
+   {t:'13:30', n:'幸運小丑漢堡 五稜郭公園店', meal:'午餐', leg:[T('rail','🚃','函館市電＋步行約 50 分鐘（含搭纜車上山時間）')]},
+   {t:'16:00', n:'函館山展望台', note:'賞日落與百萬夜景', leg:[T('bus','🚡','纜車下山＋步行約 20 分鐘')]},
+   {t:'19:00', n:'八幡坂', note:'拍照，日落～22:00 會點燈', leg:[T('rail','🚃','函館市電＋步行約 25 分鐘')]},
+   {t:'20:00', n:'函館ダイニング雅家 駅前本店', note:'吃居酒屋，若客滿附近還有許多居酒屋', meal:'晚餐', leg:[T('walk','🚶','步行約 10 分鐘')]},
+   {t:'22:00', n:'返回 OMO5 函館 by 星野リゾート', stay:1}
+ ]},
+ { date:'2026-12-28', title:'函館 → 札幌市區', bg:'#F6D27A', scene:3, stops:[
+   {t:'09:00', n:'OMO5 函館 by 星野リゾート', note:'飯店早餐', meal:'早餐', cont:1},
+   {t:'10:00', n:'OMO5 函館 by 星野リゾート 退房出發', leg:[T('walk','🚶','步行約 10～15 分鐘至函館站（預留時間買鐵路便當、飲料與找月台）')]},
+   {t:'10:45', n:'搭乘 JR 特急北斗號前往札幌', note:'預計 14:41 抵達札幌站，車程約 4 小時', leg:[T('rail','🚇','札幌站轉乘地鐵南北線至「中島公園站」＋步行約 15～20 分鐘')]},
+   {t:'15:00', n:'Vessel Inn 札幌中島公園', note:'Check-in 放行李', stay:1, leg:[T('rail','🚇','地鐵南北線＋步行約 15 分鐘')]},
+   {t:'15:30', n:'札幌 PARCO', note:'逛街', leg:[T('walk','🚶','步行約 10 分鐘')]},
+   {t:'17:30', n:'かに食べ放題 蟹座 札幌', note:'已訂位 17:30', meal:'晚餐', booked:1, leg:[T('walk','🚶','步行約 5 分鐘')]},
+   {t:'19:00', n:'狸小路商店街', note:'採買藥妝、伴手禮', leg:[T('rail','🚇','地鐵南北線（或分乘 2 台計程車）約 15 分鐘')]},
+   {t:'22:00', n:'返回 Vessel Inn 札幌中島公園', stay:1}
+ ]},
+ { date:'2026-12-29', title:'札幌 → 小樽一日遊', bg:'#CDBFE8', scene:4, stops:[
+   {t:'07:00', n:'Vessel Inn 札幌中島公園', note:'飯店早餐', meal:'早餐', cont:1},
+   {t:'08:30', n:'Vessel Inn 札幌中島公園 出發', leg:[T('rail','🚆','地鐵轉 JR 函館本線至南小樽站＋步行（共約 1 小時）')]},
+   {t:'09:30', n:'小樽音樂盒堂 本館', leg:[T('walk','🚶','步行約 5 分鐘')]},
+   {t:'10:00', n:'小樽堺町通商店街', note:'邊走邊逛', leg:[T('walk','🚶','位於商店街內，步行約 5 分鐘')]},
+   {t:'11:30', n:'Chiikawa Mogumogu Honpo Otaru Branch', leg:[T('walk','🚶','步行約 15 分鐘')]},
+   {t:'12:00', n:'小樽運河遊覽船', leg:[T('bus','🚌','搭乘中央巴士（水族館線）約 25 分鐘')]},
+   {t:'13:00', n:'小樽水族館',
+     list:['海獅、海豚秀（20 分鐘）：11:00、13:00、15:00','企鵝散步（10 分鐘）：11:30、12:40、13:30、14:40','海豹餵食解說（10 分鐘）：14:30'],
+     leg:[T('bus','🚌','搭乘中央巴士返回小樽站前，約 25 分鐘')]},
+   {t:'15:00', n:'三角市場', note:'吃海鮮丼飯', meal:'午餐', leg:[T('rail','🚆','JR 函館本線＋札幌地鐵（共約 1 小時）')]},
+   {t:'17:00', n:'Vessel Inn 札幌中島公園', note:'領取寄放行李', leg:[T('car','🚕','計程車（或地鐵）約 15 分鐘')]},
+   {t:'17:30', n:'Randor Hotel Sapporo Heritage', note:'Check-in', stay:1}
+ ]},
+ { date:'2026-12-30', title:'札幌 → 美瑛・富良野 包車一日遊', bg:'#A8D3E6', scene:5, stops:[
+   {t:'08:00', n:'Randor Hotel Sapporo Heritage 出發', leg:[T('car','🚗','包車前往，冬季雪地約 2.5 小時')]},
+   {t:'10:30', n:'四季彩之丘', note:'玩雪上設施：雪盆、雪地摩托車等', leg:[T('car','🚗','包車約 15 分鐘')]},
+   {t:'12:00', n:'Farm Restaurant Chiyoda', meal:'午餐', leg:[T('car','🚗','包車，冬季雪地約 35 分鐘')]},
+   {t:'14:00', n:'白鬚瀑布', leg:[T('car','🚗','包車，冬季雪地約 50 分鐘')]},
+   {t:'15:30', n:'森林精靈露台', note:'點燈雪景', leg:[T('car','🚗','冬季雪地返回札幌約 2.5 小時')]},
+   {t:'19:00', n:'返回 Randor Hotel Sapporo Heritage 休息', stay:1, leg:[T('car','🚕','計程車（或地鐵）約 15 分鐘')]},
+   {t:'20:30', n:'RAZAN 炭火燒肉薄野店', note:'已訂位 20:30', meal:'晚餐', booked:1}
+ ]},
+ { date:'2026-12-31', title:'札幌市區神社與百貨', bg:'#F6D27A', scene:6, stops:[
+   {t:'09:00', n:'Randor Hotel Sapporo Heritage 出發', leg:[T('rail','🚇','地鐵東豐線＋步行約 25 分鐘')]},
+   {t:'09:30', n:'札幌諏訪神社', note:'參拜、買御守', leg:[T('rail','🚇','地鐵東豐線＋步行約 20 分鐘')]},
+   {t:'11:00', n:'湯咖喱 奧芝商店 站前創成寺', meal:'午餐', leg:[T('walk','🚶','步行約 5 分鐘')]},
+   {t:'12:30', n:'東急百貨店', leg:[T('walk','🚶','步行約 5 分鐘')]},
+   {t:'14:30', n:'札幌 APIA 地下街', leg:[T('walk','🚶','步行約 5 分鐘')]},
+   {t:'16:30', n:'大丸札幌店', note:'順便在地下街買跨年晚餐食材', leg:[T('car','🚕','計程車（或地鐵）約 20 分鐘')]},
+   {t:'19:00', n:'返回 Randor Hotel Sapporo Heritage', note:'買超市回飯店煮', meal:'晚餐', stay:1}
+ ]},
+ { date:'2027-01-01', title:'札幌初詣 → 千歲', bg:'#CDBFE8', scene:7, stops:[
+   {t:'09:00', n:'Randor Hotel Sapporo Heritage 出發', leg:[T('rail','🚇','地鐵東西線＋步行約 30 分鐘（元旦人潮較多）')]},
+   {t:'09:30', n:'北海道神宮', note:'新年參拜', leg:[T('walk','🚶','步行約 15 分鐘')]},
+   {t:'11:00', n:'札幌圓山動物園', leg:[T('rail','🚇','地鐵東西線轉計程車（約 30 分鐘）')]},
+   {t:'13:30', n:'返回 Randor Hotel Sapporo Heritage', note:'拿行李', leg:[T('rail','🚆','地鐵轉 JR 快速 Airport 號至千歲站（共約 1 小時）')]},
+   {t:'15:00', n:'JR Inn 千歲', note:'Check-in', stay:1, leg:[T('walk','🚶','步行約 10 分鐘')]},
+   {t:'16:00', n:'永旺千歲店', note:'AEON 採買', meal:'晚餐'}
+ ]},
+ { date:'2027-01-02', title:'千歲 → 台北', bg:'#B9DAA5', scene:8, stops:[
+   {t:'07:00', n:'JR Inn 千歲 退房出發', leg:[T('rail','🚆','步行至千歲站搭 JR 至新千歲機場（約 15 分鐘）')]},
+   {t:'07:30', n:'抵達新千歲機場', note:'辦理登機、免稅店最後衝刺', leg:[T('plane','✈️','飛往台灣桃園機場（航程約 4.5 小時，含 1 小時時差）')]},
+   {t:'14:15', n:'抵達桃園機場第一航廈', note:'平安回家！'}
+ ]}
+];
+
+
+const STAYS = [
+  {name:'OMO5 函館 by 星野リゾート', from:'2026-12-26', to:'2026-12-28', nights:2, days:[1,3],
+   pts:['12/26 18:00 Check-in（先寄放行李）','12/28 10:00 退房，步行約 10～15 分鐘至函館站','離根室花丸 Kiralis 步行約 10 分鐘']},
+  {name:'Vessel Inn 札幌中島公園', from:'2026-12-28', to:'2026-12-29', nights:1, days:[3,4],
+   pts:['12/28 15:00 Check-in 放行李','12/29 08:30 出發前往小樽，行李寄放飯店','12/29 17:00 回來領行李，再轉往 Randor Hotel']},
+  {name:'Randor Hotel Sapporo Heritage', map:'https://maps.app.goo.gl/RP6vTt4Wk5n45ZMK8', from:'2026-12-29', to:'2027-01-01', nights:3, days:[4,7],
+   pts:['12/29 17:30 Check-in','12/30 包車一日遊美瑛、富良野，晚上返回','1/1 出發參拜後，13:30 回來拿行李']},
+  {name:'JR Inn 千歲', from:'2027-01-01', to:'2027-01-02', nights:1, days:[7,8],
+   pts:['1/1 15:00 Check-in','永旺千歲店步行約 10 分鐘','1/2 07:00 退房，步行至千歲站搭 JR 到新千歲機場']}
+];
+
+const TODO_DEFAULT = [
+  {g:'證件與手續', t:'護照效期確認（建議 6 個月以上）'},
+  {g:'證件與手續', t:'填寫 Visit Japan Web（入境審查與海關申報）'},
+  {g:'證件與手續', t:'確認機票與電子登機證'},
+  {g:'證件與手續', t:'旅平險、網路（eSIM 或分享器）'},
+  {g:'證件與手續', t:'兌換日圓現金，備好信用卡'},
+  {g:'預約確認', t:'蟹座 札幌：12/28 17:30 訂位確認'},
+  {g:'預約確認', t:'RAZAN 炭火燒肉薄野店：12/30 20:30 訂位確認'},
+  {g:'預約確認', t:'12/30 美瑛・富良野 包車確認（司機聯絡方式、集合時間與地點）'},
+  {g:'預約確認', t:'4 間住宿訂房確認信存手機'},
+  {g:'行李打包', t:'防滑雪靴或鞋底防滑'},
+  {g:'行李打包', t:'發熱衣、手套、毛帽、圍巾'},
+  {g:'行李打包', t:'暖暖包與保濕用品'},
+  {g:'行李打包', t:'行動電源（隨身攜帶，不可託運）'},
+  {g:'行李打包', t:'折疊購物袋，預留伴手禮空間'}
+].map((x,i)=>({id:'d'+i, g:x.g, t:x.t, done:false}));
+
+/* ====================== SVG 組裝 ====================== */
+const BG = '#FFFCF6';
+const use = (id,x,y,s=1) => `<use href="#s-${id}" transform="translate(${x} ${y})${s!==1?` scale(${s})`:''}"/>`;
+const anim = (cls,id,x,y,s=1,style='') => `<g transform="translate(${x} ${y})${s!==1?` scale(${s})`:''}"><g class="${cls}" style="${style}"><use href="#s-${id}"/></g></g>`;
+const mtn = (x,base,w,h,fill) => {
+  const d=h*.3, py=base-h, cy=py+d, lx=x-(w/2)*(d/h), rx=x+(w/2)*(d/h), W=rx-lx;
+  return `<path d="M${x-w/2} ${base}L${x} ${py}L${x+w/2} ${base}Z" fill="${fill}"/>`+
+         `<path d="M${x} ${py}L${lx} ${cy}L${lx+W*.25} ${cy+d*.3}L${lx+W*.5} ${cy}L${lx+W*.75} ${cy+d*.3}L${rx} ${cy}Z" fill="${BG}"/>`;
+};
+const hill = (d,fill=BG) => `<path d="${d}" fill="${fill}"/>`;
+function flakes(n,w,h,seed){
+  let s=seed, out='';
+  const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+  for(let i=0;i<n;i++){
+    const x=Math.round(rnd()*w), y=Math.round(rnd()*h), r=(1.6+rnd()*1.9).toFixed(1);
+    const dur=(6+rnd()*5).toFixed(1), del=(-rnd()*10).toFixed(1);
+    out+=`<circle class="flake" cx="${x}" cy="${y}" r="${r}" style="--y:${y}px;animation-duration:${dur}s;animation-delay:${del}s"/>`;
+  }
+  return out;
+}
+const snowIcons = pts => pts.map(([x,y,k,d])=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="twinkle" style="animation-delay:${d}s"><use href="#s-flake"/></g></g>`).join('');
+const sparks = pts => pts.map(([x,y,s,d])=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="twinkle" style="animation-delay:${d}s"><use href="#s-spark"/></g></g>`).join('');
+
+function heroSVG(){
+  return `
+  <rect width="360" height="260" fill="#A8D3E6" stroke="none"/>
+  <g transform="translate(16 12) scale(1.4)"><g class="bob"><use href="#s-map"/></g></g>
+  ${snowIcons([[120,40,1.3,0],[196,30,1,.8],[330,100,1.2,1.5],[24,110,1,.4]])}
+  <g transform="translate(290 44) scale(.85)"><g class="drift"><use href="#s-cloud"/></g></g>
+  <g transform="translate(120 100) scale(.65)"><g class="drift r"><use href="#s-cloud"/></g></g>
+  ${mtn(150,182,250,122,'#B9DAA5')}
+  ${mtn(290,182,150,70,'#B9DAA5')}
+  ${hill('M-5 188Q60 166 135 182T262 178T365 184V270H-5Z')}
+  ${use('tree',24,198,.8)}${use('tree',328,196,.75)}${use('tree',304,202,.58)}
+  ${use('tower',140,204)}
+  ${use('fort',230,206,1.1)}
+  ${hill('M-5 234Q90 224 180 232T365 228V270H-5Z')}
+  <g transform="translate(180 231)"><g class="roll"><g class="bob">${use('tram',0,0,.95)}</g></g></g>
+  <g transform="translate(48 253)">${use('snowman',0,0,1.05)}</g>
+  <g transform="translate(298 254)"><g class="waddle">${use('penguin',0,0,1.1)}</g></g>
+  <g transform="translate(330 254)"><g class="waddle" style="animation-delay:-.35s">${use('penguin',0,0,.78)}</g></g>
+  ${hill('M-5 257Q90 248 180 255T365 251V270H-5Z')}
+  <g transform="translate(180 78)"><g class="fly"><g class="bob"><use href="#s-plane"/></g></g></g>
+  ${flakes(18,360,260,7)}`;
+}
+
+/* 每個可點的物件各有自己的動作（fx）與飄出的小圖示（p），m：up 往上飄 / fan 向外散開 / rain 從上掉落 */
+const FXMAP = {
+  sushi:{fx:'jelly',p:'🍣',m:'fan'}, plane:{fx:'loop',p:'☁️',m:'up'}, sun:{fx:'dip',p:'🌇',m:'up'},
+  gond:{fx:'dangle',p:'🌃',m:'up'}, fort:{fx:'twirl',p:'⭐',m:'fan'}, tram:{fx:'shake',p:'🔔',m:'up'},
+  tower:{fx:'stretch',p:'🌟',m:'up'}, train:{fx:'rush',p:'💨',m:'up'}, crab:{fx:'sidestep',p:'🍽️',m:'fan'},
+  peng:{fx:'waddle2',p:'🐟',m:'up'}, ware:{fx:'tilt',p:'🧱',m:'fan'}, boat:{fx:'rock',p:'🌊',m:'up'},
+  lamp:{fx:'flash',p:'✨',m:'up'}, music:{fx:'nod',p:'🎵',m:'up'}, hill1:{fx:'',p:'❄️',m:'rain'},
+  hill2:{fx:'',p:'🛷',m:'fan'}, cabin:{fx:'tada',p:'🌲',m:'fan'}, snowmobile:{fx:'wheelie',p:'❄️',m:'fan'},
+  tube:{fx:'spin',p:'⛄',m:'fan'}, car:{fx:'beep',p:'🚗',m:'up'}, torii:{fx:'squash',p:'🙏',m:'up'},
+  lan:{fx:'swing',p:'🏮',m:'fan'}, bell:{fx:'ring',p:'🎶',m:'up'}, bowl:{fx:'sip',p:'🍜',m:'up'},
+  sunrise:{fx:'rise',p:'🌅',m:'fan'}, torii2:{fx:'nod',p:'🎍',m:'up'}, ema:{fx:'flip',p:'📝',m:'up'},
+  mochi:{fx:'squish',p:'🍊',m:'fan'}, bear:{fx:'puff',p:'🐾',m:'up'}, plane2:{fx:'zoom',p:'👋',m:'up'},
+  gift:{fx:'pop',p:'🛍️',m:'fan'}, bag:{fx:'trundle',p:'🧳',m:'up'},
+  kama:{fx:'glowpop',p:'🔥',m:'up'}, rpanda:{fx:'munch',p:'🍃',m:'fan'}, pbear:{fx:'rollover',p:'❄️',m:'rain'},
+  snowman:{fx:'topple',p:'⛄',m:'fan'}, onsen:{fx:'splash',p:'♨️',m:'up'}
+};
+const hit = (inner,say,label,fx,id) => { const m=FXMAP[id]||{}; return `<g class="hit" tabindex="0" role="button" aria-label="${label}" data-say="${say}" data-fx="${m.fx!==undefined?m.fx:(fx||'')}" data-p="${m.p||''}" data-m="${m.m||'up'}" data-id="${id}">${inner}</g>`; };
+const tr = (x,y,k,inner) => `<g transform="translate(${x} ${y})${k&&k!==1?` scale(${k})`:''}">${inner}</g>`;
+const U = id => `<use href="#s-${id}"/>`;
+const scrollTrees = y => { let o=''; for(let k=0;k<4;k++){ const b=k*160; o+=tr(b+20,y,.7,U('tree'))+tr(b+78,y+2,.5,U('tree'))+tr(b+126,y,.62,U('tree')); } return `<g class="scroll">${o}</g>`; };
+const glowDot = (x,y,r=14) => `<circle class="glow" cx="${x}" cy="${y}" r="${r}" fill="#F6D27A" stroke="none"/>`;
+const HINTS = ['點點看飛機和迴轉壽司','點點看纜車、夕陽、五稜郭和市電','點點看北斗號、螃蟹和電視塔','點點看遊覽船、路燈、音樂盒和企鵝','點點看包車、雪地摩托車、雪盆和小屋','點點看鐘、湯咖喱、鳥居，點天空放煙火','點點看日出、鳥居、繪馬、鏡餅和北極熊','點點看飛機、伴手禮和行李'];
+
+function bannerSVG(day, idx){
+  const bg = day.bg;
+  let s = '', mode = 'snow';
+  switch(day.scene){
+    case 1: {
+      let plates=''; for(let k=0;k<9;k++) plates+=tr(-160+80*k,104,1,hit(U(k%2?'sushi2':'sushi'),'いただきます！迴轉壽司開動～','壽司','hop','sushi'));
+      s = `${anim('drift','cloud',60,30,.7)}${anim('drift r','cloud',274,24,.6)}
+        ${mtn(236,100,140,58,'#B9DAA5')}
+        ${hill('M-5 92Q70 82 150 90T325 86V130H-5Z')}
+        ${use('tree',28,100,.6)}${use('tree',48,102,.45)}
+        <path d="M-5 98H325V130H-5Z" fill="#FCEFC8"/>
+        <g class="belt">${plates}</g>
+        <g transform="translate(160 40)"><g class="flyb"><g class="bob">${hit(U('plane'),'出發！飛往函館 ✈️','飛機','loop','plane')}</g></g></g>`;
+      break; }
+    case 2: {
+      let lights=''; [[24,106],[44,111],[70,104],[120,108],[150,104],[186,110],[210,106],[300,110]].forEach(([x,y],i)=>lights+=`<circle class="twinkle" cx="${x}" cy="${y}" r="2" fill="#F6D27A" stroke="none" style="animation-delay:${(i*.35).toFixed(2)}s"/>`);
+      s = `<g transform="translate(236 62)"><g class="sunset">${hit('<circle r="22" fill="#F6D27A"/>','日落前記得上函館山看夜景！','夕陽','puff','sun')}</g></g>
+        ${mtn(92,98,190,78,'#B9DAA5')}
+        <path d="M50 90L88 34" fill="none" stroke-width="2.5"/>
+        <g transform="translate(50 90)"><g class="gond">${hit(U('gondola'),'函館山纜車，上山看百萬夜景～','纜車','swing','gond')}</g></g>
+        ${hill('M-5 98Q70 88 150 96T325 92V130H-5Z')}
+        ${lights}
+        <g transform="translate(250 104) scale(.8)">${hit(U('fort'),'五稜郭：星形城郭，日落後會點燈','五稜郭','puff','fort')}</g>
+        <g transform="translate(160 118)"><g class="rollb"><g class="bob">${hit('<use href="#s-tram" transform="scale(.8)"/>','叮叮～函館市電出發！','市電','wiggle','tram')}</g></g></g>
+        ${sparks([[30,34,.9,0],[170,24,.7,1],[300,34,.8,.5]])}`;
+      break; }
+    case 3: {
+      s = `${anim('drift','cloud',64,28,.7)}${anim('drift r','cloud',230,22,.6)}
+        <g transform="translate(40 92) scale(.9)">${hit(U('tower'),'札幌電視塔，快到了！','電視塔','puff','tower')}</g>
+        ${hill('M-5 90Q70 80 150 88T325 84V130H-5Z')}
+        ${scrollTrees(100)}
+        <path class="dash" d="M-5 117H325" fill="none" stroke-dasharray="8 12" stroke-width="2.5"/>
+        <g transform="translate(150 112)"><g class="bob">${hit('<use href="#s-train" transform="scale(.8)"/>','北斗號：函館 → 札幌，約 4 小時','北斗號','wiggle','train')}</g></g>
+        <g transform="translate(286 110) scale(.85)"><g class="bob">${hit(U('crab'),'蟹座吃到飽，晚餐就是你了！','螃蟹','hop','crab')}</g></g>`;
+      break; }
+    case 4: {
+      let pg=''; [[0,.6],[-24,.48],[-44,.42]].forEach(([x,k],i)=>pg+=tr(x,0,1,`<g class="waddle" style="animation-delay:${(-i*.25).toFixed(2)}s">${hit(tr(0,0,k,U('penguin')),'企鵝散步，排排走～','企鵝','hop','peng')}</g>`));
+      s = `${anim('drift','cloud',250,24,.7)}
+        <g>${hit('<rect x="232" y="42" width="72" height="36" fill="#FBE2DD"/><path d="M228 42L268 26L308 42Z" fill="#F2A497"/><rect x="242" y="52" width="10" height="12" fill="#A8D3E6" stroke-width="2"/><rect x="262" y="52" width="10" height="12" fill="#A8D3E6" stroke-width="2"/><rect x="282" y="52" width="10" height="12" fill="#A8D3E6" stroke-width="2"/>','小樽運河旁的石造倉庫群','倉庫','','ware')}</g>
+        <path d="M-5 74Q30 70 70 74T150 74T230 74T325 72V130H-5Z" fill="#E3F1F8"/>
+        <path class="dash" d="M20 88H62M110 84H146M196 90H236M262 86H296" fill="none" stroke="#FFFCF6" stroke-width="2.5" stroke-dasharray="14 10"/>
+        <g transform="translate(150 90)"><g class="sail"><g class="bob">${hit('<use href="#s-boat" transform="scale(.85)"/>','運河遊覽船出航～','遊覽船','wiggle','boat')}</g></g></g>
+        ${hill('M-5 104Q80 98 160 104T325 100V130H-5Z')}
+        ${glowDot(22,64)}${glowDot(122,64)}${glowDot(206,64)}
+        ${tr(22,108,.8,hit(U('lamp'),'傍晚路燈亮起，運河最浪漫','路燈','puff','lamp'))}${tr(122,108,.8,hit(U('lamp'),'傍晚路燈亮起，運河最浪漫','路燈','puff','lamp'))}${tr(206,108,.8,hit(U('lamp'),'傍晚路燈亮起，運河最浪漫','路燈','puff','lamp'))}
+        <text class="mnote" x="64" y="90" font-size="13" fill="#3E3A39" stroke="none">♪</text><text class="mnote" x="74" y="90" font-size="11" fill="#3E3A39" stroke="none" style="animation-delay:-1s">♫</text><text class="mnote" x="82" y="90" font-size="12" fill="#3E3A39" stroke="none" style="animation-delay:-2s">♪</text>
+        ${tr(72,114,.75,hit(U('music'),'音樂盒叮叮咚咚～♪','音樂盒','hop','music'))}
+        <g transform="translate(0 117)"><g class="march">${pg}</g></g>`;
+      break; }
+    case 5: {
+      s = `<circle cx="60" cy="30" r="15" fill="#F6D27A"/>${anim('drift r','cloud',240,30,.7)}
+        ${hit('<path d="M-5 76Q80 48 170 70T325 60V130H-5Z" fill="#B9DAA5"/>','富良野的雪原一片白茫茫','雪原','','hill1')}
+        ${hit('<path d="M-5 94Q100 64 200 90T325 84V130H-5Z" fill="#F6D27A"/>','四季彩之丘：雪盆、雪地摩托車等雪上設施','四季彩之丘','','hill2')}
+        ${hill('M-5 106Q120 84 240 106T325 102V130H-5Z')}
+        ${glowDot(214,88,12)}${glowDot(250,92,12)}${glowDot(286,90,12)}
+        ${tr(214,98,.8,hit(U('cabin'),'森林精靈露台，點燈雪景超夢幻','雪屋','hop','cabin'))}${tr(250,102,.8,hit(U('cabin'),'森林精靈露台，點燈雪景超夢幻','雪屋','hop','cabin'))}${tr(286,100,.8,hit(U('cabin'),'森林精靈露台，點燈雪景超夢幻','雪屋','hop','cabin'))}
+        <g transform="translate(160 101)"><g class="rollb" style="animation-duration:11s"><g class="bob">${hit('<use href="#s-snowmobile" transform="scale(.85)"/>','雪地摩托車，油門催下去～','雪地摩托車','wiggle','snowmobile')}</g></g></g>
+        <g transform="translate(36 70)"><g class="slide">${hit(U('tube'),'雪盆衝衝衝！','雪盆','hop','tube')}</g></g>
+        ${scrollTrees(118)}
+        <g transform="translate(104 118)"><g class="bob">${hit('<use href="#s-car" transform="scale(.78)"/>','包車出發，雪地路段交給司機，專心看風景','包車','wiggle','car')}</g></g>`;
+      break; }
+    case 6: {
+      mode = 'firework';
+      const fw=(x,y,d,cols)=>{ let r=''; for(let i=0;i<10;i++){ const a=i*36*Math.PI/180; r+=`<path d="M${(Math.cos(a)*7).toFixed(1)} ${(Math.sin(a)*7).toFixed(1)}L${(Math.cos(a)*16).toFixed(1)} ${(Math.sin(a)*16).toFixed(1)}" stroke="${cols[i%cols.length]}" stroke-width="3"/>`; } return `<g transform="translate(${x} ${y})"><g class="fw" style="animation-delay:${d}s">${r}</g></g>`; };
+      s = `${fw(150,34,0,['#FFFCF6','#F2A497','#FFFCF6','#B9DAA5'])}${fw(48,30,-1.6,['#F2A497','#FFFCF6'])}${fw(212,22,-2.4,['#FFFCF6','#B9DAA5','#F2A497'])}
+        ${hill('M-5 98Q70 88 150 96T325 92V130H-5Z')}
+        ${tr(84,106,1.1,hit(U('torii'),'札幌諏訪神社，新年前先來參拜','鳥居','puff','torii'))}
+        <g transform="translate(83 68)"><g class="swing">${hit(tr(0,0,.6,U('lantern')),'提燈搖啊搖','提燈','swing','lan')}</g></g>
+        <g transform="translate(99 68)"><g class="swing" style="animation-delay:-1.2s">${hit(tr(0,0,.6,U('lantern')),'提燈搖啊搖','提燈','swing','lan')}</g></g>
+        <rect x="236" y="44" width="5" height="54" fill="#F2A497"/><rect x="284" y="44" width="5" height="54" fill="#F2A497"/>
+        <path d="M228 44H297L288 34H237Z" fill="#F2A497"/>
+        <g transform="translate(262 44)"><g class="swing" style="animation-delay:-1s;animation-duration:3.6s">${hit(U('bell'),'除夜の鐘：新年前敲響 108 下 ゴーン～','除夜之鐘','swing','bell')}</g></g>
+        <path class="steam" d="M154 100Q150 94 155 90M163 100Q159 94 164 90M172 100Q168 94 173 90" fill="none" stroke-width="2.5"/>
+        <path class="steam" style="animation-delay:-1.2s" d="M158 98Q154 92 159 88M168 98Q164 92 169 88" fill="none" stroke-width="2.5"/>
+        <g transform="translate(163 114)">${hit('<path d="M-17-13H17Q17 0 0 0Q-17 0-17-13Z" fill="#F2A497"/><ellipse cx="0" cy="-13" rx="17" ry="4" fill="#F6D27A"/><circle cx="-5" cy="-14" r="2.2" fill="#F2A497" stroke="none"/><circle cx="6" cy="-13" r="2" fill="#FFFCF6" stroke="none"/>','湯咖喱，暖呼呼的跨年午餐','湯咖喱','hop','bowl')}</g>`;
+      break; }
+    case 7: {
+      s = `<g transform="translate(150 70)"><g class="sunup">${hit('<circle r="24" fill="#F6D27A"/>','あけましておめでとう！2027','初日出','','sunrise')}</g></g>
+        ${hill('M-5 96Q70 88 150 94T325 90V130H-5Z')}
+        ${tr(150,108,1.15,hit(U('torii'),'北海道神宮，新年第一次參拜','鳥居','','torii2'))}
+        <rect x="24" y="66" width="68" height="6" fill="#FCEFC8"/><rect x="26" y="66" width="5" height="40" fill="#F2A497"/><rect x="85" y="66" width="5" height="40" fill="#F2A497"/>
+        ${[42,58,74].map((x,i)=>`<g transform="translate(${x} 72) scale(.8)"><g class="swing" style="animation-delay:${(-i*.9).toFixed(1)}s">${hit(U('ema'),'繪馬寫下新年願望','繪馬','swing','ema')}</g></g>`).join('')}
+        ${tr(222,108,1,hit(U('mochi'),'鏡餅，新年的供品','鏡餅','hop','mochi'))}
+        <g transform="translate(280 110)"><g class="bob">${hit(tr(0,0,.95,U('bear')),'圓山動物園的北極熊，新年快樂','北極熊','hop','bear')}</g></g>
+        ${use('tree',20,108,.6)}${use('tree',304,104,.5)}`;
+      break; }
+    case 8: {
+      s = `${anim('drift','cloud',64,30,.7)}${anim('drift r','cloud',250,26,.6)}
+        ${hill('M-5 94Q80 88 160 94T325 90V130H-5Z')}
+        <path d="M-5 100H325V130H-5Z" fill="#E3F1F8"/>
+        <path class="dash" d="M-5 108H325" fill="none" stroke="#FFFCF6" stroke-width="3" stroke-dasharray="14 12"/>
+        <g transform="translate(150 94) scale(.85)"><g class="take">${hit(U('plane'),'さようなら北海道！再見～','飛機','','plane2')}</g></g>
+        ${tr(36,122,.9,hit(U('gift'),'伴手禮都買齊了嗎？','伴手禮','hop','gift'))}${tr(70,122,.7,hit(U('gift'),'伴手禮都買齊了嗎？','伴手禮','hop','gift'))}
+        ${tr(278,122,.95,hit(U('suitcase'),'行李收好，平安回家囉','行李箱','hop','bag'))}`;
+      break; }
+  }
+  return `<svg class="art banner" viewBox="0 0 320 120" data-bg="${mode}" role="group" aria-label="第${idx+1}天互動插畫" style="--fh:125px">
+    <rect width="320" height="120" fill="${bg}" stroke="none"/>${s}${flakes(8,320,110,idx*13+5)}</svg>`;
+}
+
+function footSVG(){
+  const kama = hit(`<path d="M-34 0Q-34-38 0-38Q34-38 34 0Z" fill="#FFFCF6"/>
+      <path d="M-25-20Q0-28 25-20M-31-8H-13M13-8H31M-5-33L1-27" fill="none" stroke-width="2.5"/>
+      <circle class="glow" cx="0" cy="-9" r="13" fill="#F6D27A" stroke="none"/>
+      <path d="M-10 0V-9Q-10-19 0-19Q10-19 10-9V0Z" fill="#F6D27A"/>
+      <path d="M0-3Q-3.5-8 0-12Q3.5-8 0-3Z" fill="#F2A497" stroke-width="2"/>`,
+    '雪屋（かまくら）裡點著蠟燭，好暖和','雪屋','puff','kama');
+  const rpanda = hit(`<g class="sway" style="transform-origin:0% 100%"><path d="M8-8Q38-6 32-34Q22-28 10-18Z" fill="#F2A497"/><path d="M19-12Q25-17 28-13M24-21Q30-24 31-19M29-28Q33-29 33-27" fill="none" stroke-width="2.5"/></g>
+      <ellipse cx="0" cy="-12" rx="13" ry="11" fill="#F2A497"/>
+      <ellipse cx="-6.5" cy="-1.5" rx="5" ry="3" fill="#3E3A39"/><ellipse cx="6.5" cy="-1.5" rx="5" ry="3" fill="#3E3A39"/>
+      <circle cx="-9" cy="-40" r="4.8" fill="#F2A497"/><circle cx="9" cy="-40" r="4.8" fill="#F2A497"/>
+      <circle cx="-9" cy="-40" r="1.8" fill="#FFFCF6" stroke="none"/><circle cx="9" cy="-40" r="1.8" fill="#FFFCF6" stroke="none"/>
+      <circle cx="0" cy="-30" r="12" fill="#F2A497"/>
+      <ellipse cx="-7" cy="-31" rx="3.6" ry="4.6" fill="#FFFCF6" stroke="none"/><ellipse cx="7" cy="-31" rx="3.6" ry="4.6" fill="#FFFCF6" stroke="none"/>
+      <ellipse cx="0" cy="-25.5" rx="6.2" ry="4.6" fill="#FFFCF6" stroke-width="2.5"/>
+      <circle cx="-5" cy="-32" r="1.6" fill="#3E3A39" stroke="none"/><circle cx="5" cy="-32" r="1.6" fill="#3E3A39" stroke="none"/>
+      <path d="M-5-30Q-6.5-27-6-25M5-30Q6.5-27 6-25" fill="none" stroke-width="1.6"/>
+      <ellipse cx="0" cy="-27.5" rx="2.2" ry="1.6" fill="#3E3A39" stroke="none"/>`,
+    '小熊貓（紅熊貓）抱著大尾巴，在雪地裡曬太陽','小熊貓','','rpanda');
+  const pbear = hit(`<g class="bob"><use href="#s-bear"/></g>`,'北極熊在雪地裡打滾，一點也不怕冷','北極熊','','pbear');
+  const snowman = hit(`<g class="bob" style="animation-delay:-.9s"><use href="#s-snowman"/></g>`,'雪人圍著圍巾，也想一起去北海道玩','雪人','','snowman');
+  const onsen = hit(`<ellipse cx="0" cy="-3" rx="35" ry="11" fill="#FFFCF6"/>
+      <ellipse cx="0" cy="-4" rx="27" ry="7.5" fill="#A8D3E6"/>
+      <ellipse cx="-30" cy="-7" rx="6.5" ry="5" fill="#FBE2DD" stroke-width="2.5"/><ellipse cx="29" cy="-6" rx="7" ry="5" fill="#FBE2DD" stroke-width="2.5"/>
+      <ellipse cx="8" cy="-7" rx="5.5" ry="3.5" fill="#F6D27A" stroke-width="2"/><circle cx="12" cy="-11" r="2.9" fill="#F6D27A" stroke-width="2"/><path d="M14.5-11L18-10L14.5-9Z" fill="#F2A497" stroke-width="1.5"/>
+      <path class="steam" d="M-14-13Q-19-21-14-29" fill="none" stroke="#FFFCF6" stroke-width="3.5"/>
+      <path class="steam" d="M-2-13Q-7-22-2-31" fill="none" stroke="#FFFCF6" stroke-width="3.5" style="animation-delay:-.8s"/>
+      <path class="steam" d="M10-13Q5-21 10-29" fill="none" stroke="#FFFCF6" stroke-width="3.5" style="animation-delay:-1.6s"/>`,
+    '雪見露天溫泉，泡到整個人暖呼呼','溫泉','puff','onsen');
+  return `<rect width="320" height="120" fill="#CDBFE8" stroke="none"/>
+    ${sparks([[34,22,.9,0],[110,14,.7,.8],[196,24,.8,.4],[298,16,.9,1.2]])}
+    <circle cx="254" cy="30" r="12" fill="#FFFCF6"/>
+    ${hill('M-5 86Q80 72 160 84T325 76V130H-5Z')}
+    ${use('tree',314,100,.5)}
+    ${hill('M-5 102Q80 96 160 102T325 98V130H-5Z')}
+    <g transform="translate(44 104) scale(.95)">${kama}</g>
+    <g transform="translate(94 106) scale(.58)">${snowman}</g>
+    <g transform="translate(152 106) scale(.95)">${rpanda}</g>
+    ${use('tree',196,102,.6)}
+    <g transform="translate(236 106) scale(.82)">${pbear}</g>
+    <g transform="translate(280 112) scale(.74)">${onsen}</g>
+    ${flakes(10,320,110,11)}`;
+}
+
+/* ====================== 日期工具 ====================== */
+const WK = ['日','一','二','三','四','五','六'];
+const parse = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const md = s => { const dt=parse(s); return `${dt.getMonth()+1}/${dt.getDate()}`; };
+const full = s => { const dt=parse(s); return `${dt.getFullYear()}/${String(dt.getMonth()+1).padStart(2,'0')}/${String(dt.getDate()).padStart(2,'0')}（${WK[dt.getDay()]}）`; };
+const pad = n => String(n).padStart(2,'0');
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+
+/* ====================== 首頁 / 倒數 ====================== */
+$('heroArt').innerHTML = heroSVG();
+$('footArt').innerHTML = footSVG();
+
+const T0 = new Date('2026-12-26T10:00:00+08:00');
+const T1 = new Date('2027-01-02T14:15:00+08:00');
+function localISO(){ const n=new Date(); return `${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`; }
+function tick(){
+  const now = Date.now();
+  const tiles=$('cdTiles'), msg=$('cdMsg'), label=$('cdLabel');
+  if(now < T0.getTime()){
+    const diff = Math.floor((T0.getTime()-now)/1000);
+    $('cd-d').textContent = Math.floor(diff/86400);
+    $('cd-h').textContent = pad(Math.floor(diff%86400/3600));
+    $('cd-m').textContent = pad(Math.floor(diff%3600/60));
+    $('cd-s').textContent = pad(diff%60);
+    tiles.style.display=''; msg.style.display='none'; label.style.display='';
+  } else {
+    tiles.style.display='none'; label.style.display='none'; msg.style.display='block';
+    if(now <= T1.getTime()){
+      const i = DAYS.findIndex(d=>d.date===localISO());
+      msg.textContent = i>=0 ? `旅程進行中，今天是第 ${i+1} 天 ✈️` : '旅程進行中 ✈️';
+    } else msg.textContent = '旅程圓滿結束，歡迎回家 🏠';
+  }
+}
+tick(); setInterval(tick,1000);
+
+/* ====================== 每日行程 ====================== */
+const tabsEl = $('tabs'), panel = $('panel');
+let cur = -1;
+const todayIdx = DAYS.findIndex(d=>d.date===localISO());
+
+tabsEl.innerHTML = DAYS.map((d,i)=>`
+  <button class="tab${i===todayIdx?' today':''}" role="tab" id="tab-${i}" aria-controls="panel" aria-selected="false" tabindex="-1" data-i="${i}">
+    <span class="dn">D${i+1}</span><span class="dd">${md(d.date)}</span><span class="dw">週${WK[parse(d.date).getDay()]}</span>
+  </button>`).join('');
+
+const MEALC={'早餐':{b:'b-break',c:'break',i:'🥐'},'午餐':{b:'b-lunch',c:'lunch',i:'🍱'},'晚餐':{b:'b-dinner',c:'dinner',i:'🍽️'}};
+function stopHTML(s,k,last){
+  const bd=[];
+  if(s.meal) bd.push(`<span class="bdg ${MEALC[s.meal].b}">${MEALC[s.meal].i} ${s.meal}</span>`);
+  if(s.booked) bd.push('<span class="bdg b-booked">✓ 已訂位</span>');
+  if(s.stay) bd.push('<span class="bdg b-stay">🏨 住宿</span>');
+  const leg = s.leg ? `<div class="leg">${s.leg.map(l=>`<span class="tag t-${l.type}"><span class="ic" aria-hidden="true">${l.icon}</span><span>${l.text}</span></span>`).join('')}</div>` : '';
+  return `<li class="stop${s.meal?' '+MEALC[s.meal].c:(s.stay?' lodge':'')}${s.cont?' cont':(s.leg?'':' end')}" style="--i:${k}">
+    <div class="time">${s.t}</div>
+    <div class="rail" aria-hidden="true"><i></i></div>
+    <div class="body">
+      <div class="card">
+        <div class="name">${s.n}${bd.length?` <span class="badges">${bd.join('')}</span>`:''}</div>
+        ${s.note?`<p class="note">${s.note}</p>`:''}
+        ${s.list?`<ul class="show">${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+      </div>
+      ${leg}
+    </div>
+  </li>`;
+}
+function renderDay(i,dir){
+  const d = DAYS[i];
+  panel.style.setProperty('--dx', (dir*36)+'px');
+  panel.setAttribute('aria-labelledby','tab-'+i);
+  panel.innerHTML = `
+    <div class="dayhead card">
+      <div class="banner-wrap">${bannerSVG(d,i)}</div>
+      <div class="dh-in">
+        <span class="dtag">第 ${i+1} 天</span><span class="ddate">${full(d.date)}</span>
+        <h3>${d.title}</h3>
+        <p class="meta">${d.stops.length} 個時間點</p>
+        <p class="hint">👆 ${HINTS[i]}<b class="cnt">0/0</b></p>
+      </div>
+    </div>
+    <ol class="tl">${d.stops.map((s,k)=>stopHTML(s,k)).join('')}</ol>
+    <div class="pager">
+      <button class="btn pv" type="button" ${i===0?'disabled':''}>← 前一天</button>
+      <button class="btn nx" type="button" ${i===DAYS.length-1?'disabled':''}>後一天 →</button>
+    </div>`;
+  initBanner(i);
+  const pv=panel.querySelector('.pv'), nx=panel.querySelector('.nx');
+  pv.addEventListener('click',()=>setDay(i-1,{scroll:true}));
+  nx.addEventListener('click',()=>setDay(i+1,{scroll:true}));
+}
+function scrollToItinerary(){
+  const y = $('itHead').getBoundingClientRect().top + window.scrollY - 66;
+  window.scrollTo({top:Math.max(0,y), behavior: reduceMotion()?'auto':'smooth'});
+}
+function setDay(i,opt={}){
+  if(i<0||i>=DAYS.length||i===cur) { if(i===cur && opt.scroll) scrollToItinerary(); return; }
+  const first = cur<0;
+  const dir = first ? 0 : (i>cur?1:-1);
+  cur = i;
+  tabsEl.querySelectorAll('.tab').forEach((b,k)=>{
+    const on = k===i;
+    b.setAttribute('aria-selected',on);
+    b.tabIndex = on?0:-1;
+    b.classList.remove('pop');
+    if(on){ void b.offsetWidth; b.classList.add('pop'); }
+  });
+  const sel = $('tab-'+i);
+  tabsEl.scrollTo({left: sel.offsetLeft - (tabsEl.clientWidth - sel.offsetWidth)/2, behavior: reduceMotion()||first?'auto':'smooth'});
+  renderDay(i,dir);
+  const headTop = $('itHead').getBoundingClientRect().top;
+  if(opt.scroll || (!first && headTop < 0 && !opt.noScroll)) scrollToItinerary();
+}
+tabsEl.addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(b) setDay(+b.dataset.i); });
+tabsEl.addEventListener('keydown',e=>{
+  const k=e.key; let n=cur;
+  if(k==='ArrowRight') n=cur+1; else if(k==='ArrowLeft') n=cur-1; else if(k==='Home') n=0; else if(k==='End') n=DAYS.length-1; else return;
+  e.preventDefault();
+  if(n>=0&&n<DAYS.length){ setDay(n,{noScroll:true}); $('tab-'+n).focus(); }
+});
+// 左右滑動切換
+let sx=0, sy=0;
+panel.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+panel.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.6) setDay(cur+(dx<0?1:-1),{noScroll:true});
+},{passive:true});
+
+
+/* ====================== 插畫互動 ====================== */
+const foundSet = DAYS.map(()=>new Set());
+let bannerTotal = 0;
+function updateCount(i){
+  const c=panel.querySelector('.cnt'); if(!c) return;
+  const n=foundSet[i].size;
+  c.textContent = n>=bannerTotal ? `✨ ${n}/${bannerTotal}` : `${n}/${bannerTotal}`;
+  c.parentElement.classList.toggle('done', n>=bannerTotal);
+}
+function initBanner(i){
+  const svg=panel.querySelector('svg.banner'); if(!svg) return;
+  bannerTotal = new Set([...svg.querySelectorAll('.hit')].map(h=>h.dataset.id)).size;
+  updateCount(i);
+}
+function sayBubble(wrap,text,x,y){
+  wrap.querySelectorAll('.say').forEach(n=>n.remove());
+  const r=wrap.getBoundingClientRect();
+  const b=document.createElement('div'); b.className='say'; b.textContent=text; b.setAttribute('role','status');
+  wrap.appendChild(b);
+  const left=Math.max(6,Math.min(r.width-b.offsetWidth-6,(x-r.left)-b.offsetWidth/2));
+  const top=Math.max(4,(y-r.top)-b.offsetHeight-16);
+  b.style.left=left+'px'; b.style.top=top+'px';
+  clearTimeout(b._t); setTimeout(()=>b.remove(),2800);
+}
+function playFx(h){
+  const fx=h.dataset.fx; if(!fx||reduceMotion()) return;
+  const cls='fx-'+fx;
+  h.classList.remove(cls); void h.getBoundingClientRect(); h.classList.add(cls);
+  h.addEventListener('animationend',()=>h.classList.remove(cls),{once:true});
+}
+function burst(svg,e){
+  if(reduceMotion()) return;
+  const r=svg.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*320, y=(e.clientY-r.top)/r.height*120;
+  const NS='http://www.w3.org/2000/svg';
+  const fire = svg.dataset.bg==='firework';
+  const cols = fire ? ['#FFFCF6','#F2A497','#B9DAA5','#A8D3E6'] : ['#FFFCF6'];
+  const n = fire ? 14 : 10;
+  for(let k=0;k<n;k++){
+    const c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',fire?2.6:(1.8+Math.random()*1.6));
+    c.setAttribute('fill',cols[k%cols.length]); c.setAttribute('stroke','none');
+    svg.appendChild(c);
+    let kf;
+    if(fire){ const a=k/n*Math.PI*2, d=26+Math.random()*14; kf=[{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:.9,offset:.6},{transform:`translate(${Math.cos(a)*d*1.1}px,${Math.sin(a)*d*1.1+10}px)`,opacity:0}]; }
+    else { const dx=(Math.random()-.5)*50; kf=[{transform:'translate(0,0)',opacity:1},{transform:`translate(${dx*.6}px,-16px)`,opacity:1,offset:.3},{transform:`translate(${dx}px,40px)`,opacity:0}]; }
+    const a=c.animate(kf,{duration:fire?900:1100+Math.random()*400,easing:'ease-out'});
+    a.onfinish=()=>c.remove();
+  }
+}
+function spawnP(wrap,emoji,e,mode){
+  if(!emoji||reduceMotion()) return;
+  const r=wrap.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+  for(let k=0;k<3;k++){
+    const sp=document.createElement('span'); sp.className='ptcl'; sp.textContent=emoji; sp.setAttribute('aria-hidden','true');
+    let x0=x-9, y0=y-9, kf;
+    if(mode==='fan'){ const a=(-150+k*60+(Math.random()*16-8))*Math.PI/180, d=34+Math.random()*14; kf=[{transform:'translate(0,0) scale(.6)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.2}px,${Math.sin(a)*d*1.2+8}px) scale(.9)`,opacity:0}]; }
+    else if(mode==='rain'){ x0=Math.max(6,Math.min(r.width-26,x+(k-1)*34-9)); y0=-6; kf=[{transform:'translateY(0)',opacity:0},{opacity:1,offset:.2},{transform:`translateY(${Math.min(r.height-10,70)}px) rotate(${k*40-40}deg)`,opacity:0}]; }
+    else { const dx=(k-1)*16+(Math.random()*8-4); kf=[{transform:'translate(0,0) scale(.7)',opacity:0},{transform:`translate(${dx*.5}px,-16px) scale(1)`,opacity:1,offset:.3},{transform:`translate(${dx}px,-46px) scale(1)`,opacity:0}]; }
+    sp.style.left=x0+'px'; sp.style.top=y0+'px';
+    wrap.appendChild(sp);
+    const an=sp.animate(kf,{duration:1100+k*150,delay:k*90,easing:'ease-out',fill:'both'});
+    an.onfinish=()=>sp.remove();
+  }
+}
+function artClick(e,onHit){
+  const svg=e.target.closest('svg.banner'); if(!svg) return;
+  const h=e.target.closest('.hit');
+  if(!h){ burst(svg,e); return; }
+  sayBubble(svg.parentElement,h.dataset.say,e.clientX,e.clientY);
+  playFx(h);
+  spawnP(svg.parentElement,h.dataset.p,e,h.dataset.m);
+  if(h.dataset.id) onHit(h.dataset.id);
+}
+function artKey(e){
+  const h=e.target.closest&&e.target.closest('.hit');
+  if(!h||(e.key!=='Enter'&&e.key!==' ')) return;
+  e.preventDefault();
+  const r=h.getBoundingClientRect();
+  h.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}));
+}
+panel.addEventListener('click',e=>artClick(e,id=>{ foundSet[cur].add(id); updateCount(cur); }));
+panel.addEventListener('keydown',artKey);
+
+/* 頁尾插畫 */
+const footEl = document.querySelector('footer'), footFound = new Set();
+const footTotal = new Set([...$('footArt').querySelectorAll('.hit')].map(h=>h.dataset.id)).size;
+function updateFoot(){
+  const n=footFound.size;
+  $('footCnt').textContent = n>=footTotal ? `✨ ${n}/${footTotal}` : `${n}/${footTotal}`;
+  $('footHint').classList.toggle('done', n>=footTotal);
+}
+updateFoot();
+footEl.addEventListener('click',e=>artClick(e,id=>{ footFound.add(id); updateFoot(); }));
+footEl.addEventListener('keydown',artKey);
+
+/* ====================== 待辦 ====================== */
+const KEY='hokkaido-trip-2026-todo-v1';
+const esc = s => s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let todos;
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const a=JSON.parse(raw); if(Array.isArray(a)) return a; }
+  }catch(_){}
+  return TODO_DEFAULT.map(x=>({...x}));
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(todos)); }catch(_){} }
+todos = load();
+
+function renderTodo(){
+  const groups=[]; todos.forEach(t=>{ if(!groups.includes(t.g)) groups.push(t.g); });
+  $('todoList').innerHTML = groups.map(g=>`
+    <div class="grp"><h4>${esc(g)}</h4>
+    ${todos.filter(t=>t.g===g).map(t=>`
+      <div class="item">
+        <label class="todo"><input type="checkbox" data-id="${t.id}" ${t.done?'checked':''}>
+          <span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="txt">${esc(t.t)}</span></label>
+        <button class="del" type="button" data-del="${t.id}" aria-label="刪除：${esc(t.t)}">×</button>
+      </div>`).join('')}
+    </div>`).join('');
+  updateProg();
+}
+function updateProg(){
+  const n=todos.length, d=todos.filter(t=>t.done).length, p=n?Math.round(d/n*100):0;
+  $('progTxt').textContent=`已完成 ${d} / ${n}`;
+  $('progPct').textContent=p+'%';
+  $('barFill').style.width=p+'%';
+  $('bar').setAttribute('aria-valuenow',p);
+  $('doneMsg').style.display = (n>0&&d===n)?'block':'none';
+}
+$('todoList').addEventListener('change',e=>{
+  const c=e.target.closest('input[data-id]'); if(!c) return;
+  const t=todos.find(x=>x.id===c.dataset.id); if(!t) return;
+  t.done=c.checked; save(); updateProg();
+  const box=c.nextElementSibling; box.classList.remove('pop'); void box.offsetWidth; if(c.checked) box.classList.add('pop');
+});
+$('todoList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]'); if(!b) return;
+  todos=todos.filter(x=>x.id!==b.dataset.del); save(); renderTodo();
+});
+$('addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('addInput').value.trim(); if(!v) return;
+  todos.push({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), g:'我的待辦', t:v, done:false});
+  $('addInput').value=''; save(); renderTodo();
+});
+$('resetTodo').addEventListener('click',()=>{
+  if(confirm('要還原成預設清單嗎？你新增與勾選的內容會被清除。')){ todos=TODO_DEFAULT.map(x=>({...x})); save(); renderTodo(); }
+});
+renderTodo();
+
+/* ====================== 住宿 ====================== */
+$('stays').innerHTML = STAYS.map((s,i)=>`
+  <article class="stay card">
+    <div class="s-head"><span class="no">${i+1}</span><h3>${s.name}</h3><span class="nights">${s.nights} 晚</span></div>
+    <div class="s-body">
+      <div class="s-dates"><span class="d">入住 ${md(s.from)}（${WK[parse(s.from).getDay()]}）</span>→<span class="d">退房 ${md(s.to)}（${WK[parse(s.to).getDay()]}）</span></div>
+      <ul>${s.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+      <div class="s-act">
+        <a class="pill" target="_blank" rel="noopener noreferrer" href="${s.map||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name)}`}">📍 地圖</a>
+        <button class="pill" type="button" data-goday="${s.days[0]-1}">看第 ${s.days[0]}${s.days[1]!==s.days[0]?`～${s.days[1]}`:''} 天行程</button>
+      </div>
+    </div>
+  </article>`).join('');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-goday]'); if(!b) return;
+  setDay(+b.dataset.goday,{scroll:true});
+});
+
+/* ====================== 導覽高亮 ====================== */
+const links=[...document.querySelectorAll('.nav nav a')];
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{
+    es.forEach(en=>{ if(en.isIntersecting){ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)); } });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  ['flights','itinerary','todo','stay'].forEach(id=>io.observe($(id)));
+}
+
+/* ====================== 啟動 ====================== */
+setDay(todayIdx>=0?todayIdx:0,{noScroll:true});
+})();
+</script>
+</body>
+</html>
