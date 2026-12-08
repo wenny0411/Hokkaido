@@ -41,6 +41,13 @@ svg.art{display:block;width:100%;height:auto;stroke:var(--ink);stroke-width:3;st
 .fly{animation:fly 22s linear infinite}
 .flyb{animation:flyb 16s linear infinite}
 .roll{animation:roll 20s linear infinite}
+.trot{animation:trot 16s linear infinite}
+.trot.paused{animation-play-state:paused}
+.hop{transform-box:fill-box;transform-origin:50% 100%;animation:bob .3s ease-in-out infinite alternate}
+.wag{transform-box:fill-box;transform-origin:20% 90%;animation:wag .25s ease-in-out infinite alternate}
+@keyframes waveA{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+.wavearm{transform-box:fill-box;transform-origin:0% 100%;animation:waveA .5s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
 .rollb{animation:rollb 15s linear infinite}
 .flake{fill:var(--paper);stroke:none;animation:fall 7s linear infinite}
 .twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
@@ -50,6 +57,7 @@ svg.art{display:block;width:100%;height:auto;stroke:var(--ink);stroke-width:3;st
 @keyframes fall{from{transform:translate(0,calc(var(--y) * -1))}to{transform:translate(10px,calc(var(--fh,270px) - var(--y)))}}
 @keyframes fly{from{transform:translateX(-260px)}to{transform:translateX(300px)}}
 @keyframes flyb{from{transform:translateX(-230px)}to{transform:translateX(240px)}}
+@keyframes trot{from{transform:translateX(-170px)}to{transform:translateX(250px)}}
 @keyframes roll{from{transform:translateX(-270px)}to{transform:translateX(290px)}}
 @keyframes rollb{from{transform:translateX(-250px)}to{transform:translateX(260px)}}
 @keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.45);opacity:.55}}
@@ -68,7 +76,7 @@ svg.art{display:block;width:100%;height:auto;stroke:var(--ink);stroke-width:3;st
 
 /* ---------- hero ---------- */
 .hero{margin-top:16px;overflow:hidden}
-.hero-art{border-bottom:var(--bw) solid var(--ink);background:var(--blue)}
+.hero-art{position:relative;border-bottom:var(--bw) solid var(--ink);background:var(--blue)}
 .hero-body{padding:18px 16px 18px;text-align:center}
 .kicker{display:inline-block;font-size:14px;background:var(--green);border:var(--bw) solid var(--ink);border-radius:999px;padding:0 14px}
 .hero h1{font-size:clamp(34px,10vw,48px);line-height:1.2;margin:10px 0 4px;letter-spacing:.02em}
@@ -209,13 +217,10 @@ section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
 @keyframes rollover{0%,100%{transform:none}35%{transform:rotate(-20deg) translateX(-5px)}70%{transform:rotate(14deg) translateX(4px)}}
 @keyframes pop{0%,100%{transform:none}30%{transform:scale(.75)}65%{transform:scale(1.3)}}
 @keyframes trundle{0%,100%{transform:none}40%{transform:translateX(14px) rotate(12deg)}}
-@keyframes munch{0%,100%{transform:none}20%{transform:scale(1.07,.92)}40%{transform:scale(.95,1.06) translateY(-3px)}60%{transform:scale(1.07,.92)}80%{transform:scale(.98,1.03)}}
 @keyframes topple{0%,100%{transform:none}35%{transform:rotate(-16deg)}65%{transform:rotate(8deg)}}
-@keyframes splash{0%,100%{transform:none}35%{transform:scale(1.1,.9) translateY(-3px)}60%{transform:scale(.96,1.06)}}
 @keyframes dangle{0%,100%{transform:none}25%{transform:translateX(-6px) rotate(-8deg)}50%{transform:translateX(6px) rotate(8deg)}75%{transform:translateX(-3px) rotate(-4deg)}}
 @keyframes rise{0%,100%{transform:none}40%{transform:translateY(-8px) scale(1.15)}}
 @keyframes zoom{0%{transform:none}45%{transform:translate(24px,-14px) scale(1.25) rotate(-10deg)}100%{transform:none}}
-@keyframes glowpop{0%,100%{transform:none;filter:none}40%{transform:scale(1.12);filter:brightness(1.12)}}
 .fx-jelly{animation:jelly .7s ease-out}.fx-dip{animation:dip .6s ease-in-out}.fx-twirl{transform-origin:50% 50%;animation:twirl .9s ease-in-out}
 .fx-shake{animation:shake .6s linear}.fx-stretch{animation:stretch .6s ease-out}.fx-rush{animation:rush .7s ease-in-out}
 .fx-sidestep{animation:sidestep .7s ease-in-out}.fx-waddle2{animation:waddle2 .8s ease-in-out}.fx-tilt{animation:tilt .7s ease-in-out}
@@ -225,9 +230,9 @@ section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
 .fx-ring{transform-origin:50% 0;animation:ring 1.4s ease-out}.fx-flip{transform-origin:50% 50%;animation:flip .8s ease-in-out}
 .fx-sip{animation:sip .8s ease-in-out}.fx-squish{animation:squish .7s ease-out}.fx-rollover{animation:rollover .9s ease-in-out}
 .fx-pop{transform-origin:50% 50%;animation:pop .6s var(--bounce)}.fx-trundle{animation:trundle .8s ease-in-out}
-.fx-munch{animation:munch .9s ease-in-out}.fx-topple{animation:topple .8s ease-in-out}.fx-splash{animation:splash .7s ease-out}
+.fx-topple{animation:topple .8s ease-in-out}
 .fx-dangle{transform-origin:50% 0;animation:dangle .9s ease-in-out}.fx-rise{animation:rise .8s ease-in-out}
-.fx-zoom{animation:zoom .9s ease-in-out}.fx-glowpop{animation:glowpop .7s ease-out}
+.fx-zoom{animation:zoom .9s ease-in-out}
 .ptcl{position:absolute;z-index:2;pointer-events:none;font-size:18px;line-height:1}
 
 .scroll{animation:scroll 7s linear infinite}
@@ -328,7 +333,7 @@ section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
 button.pill{font:inherit;font-size:13.5px}
 
 footer{margin-top:44px;padding:0 0 calc(32px + env(safe-area-inset-bottom));text-align:center;font-size:14px}
-footer .card{overflow:hidden;background:var(--purple-s)}
+footer .card{overflow:hidden;background:var(--blue-s)}
 footer .banner-wrap{border-bottom:var(--bw) solid var(--ink)}
 footer .hint{margin:8px auto 0;display:inline-block;font-size:12.5px;padding:1px 10px}
 footer .f-txt{padding:10px 14px 14px;font-size:17px}
@@ -565,7 +570,7 @@ footer small{display:block;font-size:12px;opacity:.6}
   <!-- 首頁 -->
   <div class="hero card">
     <div class="hero-art">
-      <svg class="art" id="heroArt" viewBox="0 0 360 260" role="img" aria-label="北海道冬日插畫：北海道地圖、雪人、企鵝散步、雪山、五稜郭、札幌電視塔、函館市電與飛機" style="--fh:270px"></svg>
+      <svg class="art banner" id="heroArt" viewBox="0 0 360 260" role="img" aria-label="北海道冬日插畫：一家八口（爸媽、四個女兒、兩位女婿）在雪地合照、奶油色博美小狗在雪地奔跑、北海道地圖、雪山、五稜郭、札幌電視塔、函館市電與飛機" style="--fh:270px"></svg>
     </div>
     <div class="hero-body">
       <span class="kicker">2026.12.26 ─ 2027.01.02</span>
@@ -642,9 +647,9 @@ footer small{display:block;font-size:12px;opacity:.6}
 
   <footer>
     <div class="card">
-      <div class="banner-wrap"><svg class="art banner" id="footArt" viewBox="0 0 320 120" role="group" aria-label="雪夜裡的雪屋、雪人、小熊貓、北極熊與露天溫泉" style="--fh:130px"></svg></div>
+      <div class="banner-wrap"><svg class="art banner" id="footArt" viewBox="0 0 320 120" role="group" aria-label="雪夜裡的函館市電、札幌電視塔、螃蟹、雪人、北極熊、伴手禮、行李箱與飛機" style="--fh:130px"></svg></div>
       <div class="f-txt">旅途愉快，いってらっしゃい！<small>注意保暖，雪地行走請慢慢來</small>
-        <p class="hint" id="footHint">👆 點點看雪屋、雪人、小熊貓、北極熊、溫泉<b class="cnt" id="footCnt">0/0</b></p></div>
+        <p class="hint" id="footHint">👆 點點看電車、電視塔、螃蟹、雪人、北極熊、伴手禮、行李和飛機<b class="cnt" id="footCnt">0/0</b></p></div>
     </div>
   </footer>
 </main>
@@ -783,6 +788,35 @@ function flakes(n,w,h,seed){
 const snowIcons = pts => pts.map(([x,y,k,d])=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="twinkle" style="animation-delay:${d}s"><use href="#s-flake"/></g></g>`).join('');
 const sparks = pts => pts.map(([x,y,s,d])=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="twinkle" style="animation-delay:${d}s"><use href="#s-spark"/></g></g>`).join('');
 
+/* 一家八口：爸媽、四個女兒、兩位女婿 */
+const person = (x,coat,hat,o={}) => {
+  const k=o.k||.85, d=o.d||0;
+  const arm = o.wave ? '<path class="wavearm" d="M8-17L15-28" fill="none" stroke-width="3"/>' : '<path d="M8-15L11-9" fill="none" stroke-width="3"/>';
+  return `<g transform="translate(${x} 257) scale(${k})"><g class="bob" style="animation-duration:${(1.5+(d%7)/10).toFixed(1)}s;animation-delay:-${d}s" stroke-width="2.2">
+    <path d="M-4 0V-6M4 0V-6" fill="none" stroke-width="3"/>
+    <path d="M-8-6V-15Q-8-23 0-23Q8-23 8-15V-6Z" fill="${coat}"/>
+    <path d="M-8-15L-11-9" fill="none" stroke-width="3"/>${arm}
+    <path d="M-6-23Q0-19 6-23" fill="none" stroke="${hat}" stroke-width="3.6"/>
+    <circle cx="0" cy="-30" r="7.5" fill="#FBE2CB"/>
+    ${o.long?'<path d="M-7.6-30Q-9.5-22-6-20.5M7.6-30Q9.5-22 6-20.5" fill="none" stroke-width="3.2"/>':''}
+    <path d="M-8-31Q-8-42 0-42Q8-42 8-31Q0-33.5-8-31Z" fill="${hat}"/>
+    ${o.pom?`<circle cx="0" cy="-43.5" r="2.6" fill="${hat}" stroke-width="2"/>`:''}
+    <circle cx="-2.8" cy="-28.5" r="1.1" fill="#3E3A39" stroke="none"/><circle cx="2.8" cy="-28.5" r="1.1" fill="#3E3A39" stroke="none"/>
+    <circle cx="-5" cy="-26.5" r="1.4" fill="#F2A497" stroke="none"/><circle cx="5" cy="-26.5" r="1.4" fill="#F2A497" stroke="none"/>
+    <path d="M-1.6-25.8Q0-24.6 1.6-25.8" fill="none" stroke-width="1.4"/>
+  </g></g>`;
+};
+const family = () => [
+  person(40,'#E9776A','#F6D27A',{k:1.18,d:0}),                       // 爸爸
+  person(80,'#F2A497','#CDBFE8',{k:1.08,long:1,pom:1,d:3,wave:1}),   // 媽媽
+  person(120,'#CDBFE8','#F6D27A',{k:1.02,long:1,pom:1,d:5}),         // 女兒 1
+  person(160,'#CDBFE8','#A8D3E6',{k:1.14,d:6}),                      // 女婿 1
+  person(200,'#A8D3E6','#F2A497',{k:1.02,long:1,pom:1,d:2}),         // 女兒 2
+  person(240,'#B9DAA5','#A8D3E6',{k:1.02,long:1,pom:1,d:4,wave:1}),  // 女兒 3
+  person(280,'#B9DAA5','#F2A497',{k:1.14,d:7}),                      // 女婿 2
+  person(320,'#F6D27A','#CDBFE8',{k:1.02,long:1,pom:1,d:1})          // 女兒 4
+].join('');
+
 function heroSVG(){
   return `
   <rect width="360" height="260" fill="#A8D3E6" stroke="none"/>
@@ -798,10 +832,19 @@ function heroSVG(){
   ${use('fort',230,206,1.1)}
   ${hill('M-5 234Q90 224 180 232T365 228V270H-5Z')}
   <g transform="translate(180 231)"><g class="roll"><g class="bob">${use('tram',0,0,.95)}</g></g></g>
-  <g transform="translate(48 253)">${use('snowman',0,0,1.05)}</g>
-  <g transform="translate(298 254)"><g class="waddle">${use('penguin',0,0,1.1)}</g></g>
-  <g transform="translate(330 254)"><g class="waddle" style="animation-delay:-.35s">${use('penguin',0,0,.78)}</g></g>
   ${hill('M-5 257Q90 248 180 255T365 251V270H-5Z')}
+  ${family()}
+  <g transform="translate(150 256) scale(.85)"><g class="trot" style="animation-delay:-7s">${hit(`<rect x="-30" y="-50" width="68" height="58" fill="transparent" stroke="none"/><g class="hop">
+    <g class="wag"><path d="M-9-14Q-24-14-22-30Q-17-40-8-33Q-12-27-5-21Z" fill="#F8E1B4"/><path d="M-19-27Q-15-31-12-27" fill="none" stroke-width="2"/></g>
+    <path d="M-8 0V-8M-2 0V-8M7 0V-8M12 0V-8" fill="none" stroke-width="3.5"/>
+    <ellipse cx="1" cy="-14" rx="14" ry="9" fill="#F8E1B4"/>
+    <path d="M6-29L7-38L13-31Z" fill="#F8E1B4" stroke-width="2.5"/><path d="M14-31L19-39L22-28Z" fill="#F8E1B4" stroke-width="2.5"/>
+    <circle cx="14" cy="-23" r="9.5" fill="#F8E1B4"/>
+    <path d="M5-19Q2-14 7-13Q8-8 13-11Q17-8 20-13Q24-13 22-18Z" fill="#F8E1B4" stroke-width="2.5"/>
+    <ellipse cx="20" cy="-21" rx="4.6" ry="3.4" fill="#FFFCF6" stroke-width="2.5"/>
+    <circle cx="23.5" cy="-22" r="1.7" fill="#3E3A39" stroke="none"/><circle cx="15.5" cy="-25" r="1.6" fill="#3E3A39" stroke="none"/>
+    <path d="M19.5-17.5Q21-14 23.5-17.5Z" fill="#F2A497" stroke-width="1.6"/>
+  </g>`,'汪汪！我是咪幾～','小狗','hop','dog')}</g></g>
   <g transform="translate(180 78)"><g class="fly"><g class="bob"><use href="#s-plane"/></g></g></g>
   ${flakes(18,360,260,7)}`;
 }
@@ -819,8 +862,7 @@ const FXMAP = {
   sunrise:{fx:'rise',p:'🌅',m:'fan'}, torii2:{fx:'nod',p:'🎍',m:'up'}, ema:{fx:'flip',p:'📝',m:'up'},
   mochi:{fx:'squish',p:'🍊',m:'fan'}, bear:{fx:'puff',p:'🐾',m:'up'}, plane2:{fx:'zoom',p:'👋',m:'up'},
   gift:{fx:'pop',p:'🛍️',m:'fan'}, bag:{fx:'trundle',p:'🧳',m:'up'},
-  kama:{fx:'glowpop',p:'🔥',m:'up'}, rpanda:{fx:'munch',p:'🍃',m:'fan'}, pbear:{fx:'rollover',p:'❄️',m:'rain'},
-  snowman:{fx:'topple',p:'⛄',m:'fan'}, onsen:{fx:'splash',p:'♨️',m:'up'}
+  pbear:{fx:'rollover',p:'❄️',m:'rain'}, snowman:{fx:'topple',p:'⛄',m:'fan'}
 };
 const hit = (inner,say,label,fx,id) => { const m=FXMAP[id]||{}; return `<g class="hit" tabindex="0" role="button" aria-label="${label}" data-say="${say}" data-fx="${m.fx!==undefined?m.fx:(fx||'')}" data-p="${m.p||''}" data-m="${m.m||'up'}" data-id="${id}">${inner}</g>`; };
 const tr = (x,y,k,inner) => `<g transform="translate(${x} ${y})${k&&k!==1?` scale(${k})`:''}">${inner}</g>`;
@@ -930,46 +972,21 @@ function bannerSVG(day, idx){
 }
 
 function footSVG(){
-  const kama = hit(`<path d="M-34 0Q-34-38 0-38Q34-38 34 0Z" fill="#FFFCF6"/>
-      <path d="M-25-20Q0-28 25-20M-31-8H-13M13-8H31M-5-33L1-27" fill="none" stroke-width="2.5"/>
-      <circle class="glow" cx="0" cy="-9" r="13" fill="#F6D27A" stroke="none"/>
-      <path d="M-10 0V-9Q-10-19 0-19Q10-19 10-9V0Z" fill="#F6D27A"/>
-      <path d="M0-3Q-3.5-8 0-12Q3.5-8 0-3Z" fill="#F2A497" stroke-width="2"/>`,
-    '雪屋（かまくら）裡點著蠟燭，好暖和','雪屋','puff','kama');
-  const rpanda = hit(`<g class="sway" style="transform-origin:0% 100%"><path d="M8-8Q38-6 32-34Q22-28 10-18Z" fill="#F2A497"/><path d="M19-12Q25-17 28-13M24-21Q30-24 31-19M29-28Q33-29 33-27" fill="none" stroke-width="2.5"/></g>
-      <ellipse cx="0" cy="-12" rx="13" ry="11" fill="#F2A497"/>
-      <ellipse cx="-6.5" cy="-1.5" rx="5" ry="3" fill="#3E3A39"/><ellipse cx="6.5" cy="-1.5" rx="5" ry="3" fill="#3E3A39"/>
-      <circle cx="-9" cy="-40" r="4.8" fill="#F2A497"/><circle cx="9" cy="-40" r="4.8" fill="#F2A497"/>
-      <circle cx="-9" cy="-40" r="1.8" fill="#FFFCF6" stroke="none"/><circle cx="9" cy="-40" r="1.8" fill="#FFFCF6" stroke="none"/>
-      <circle cx="0" cy="-30" r="12" fill="#F2A497"/>
-      <ellipse cx="-7" cy="-31" rx="3.6" ry="4.6" fill="#FFFCF6" stroke="none"/><ellipse cx="7" cy="-31" rx="3.6" ry="4.6" fill="#FFFCF6" stroke="none"/>
-      <ellipse cx="0" cy="-25.5" rx="6.2" ry="4.6" fill="#FFFCF6" stroke-width="2.5"/>
-      <circle cx="-5" cy="-32" r="1.6" fill="#3E3A39" stroke="none"/><circle cx="5" cy="-32" r="1.6" fill="#3E3A39" stroke="none"/>
-      <path d="M-5-30Q-6.5-27-6-25M5-30Q6.5-27 6-25" fill="none" stroke-width="1.6"/>
-      <ellipse cx="0" cy="-27.5" rx="2.2" ry="1.6" fill="#3E3A39" stroke="none"/>`,
-    '小熊貓（紅熊貓）抱著大尾巴，在雪地裡曬太陽','小熊貓','','rpanda');
-  const pbear = hit(`<g class="bob"><use href="#s-bear"/></g>`,'北極熊在雪地裡打滾，一點也不怕冷','北極熊','','pbear');
-  const snowman = hit(`<g class="bob" style="animation-delay:-.9s"><use href="#s-snowman"/></g>`,'雪人圍著圍巾，也想一起去北海道玩','雪人','','snowman');
-  const onsen = hit(`<ellipse cx="0" cy="-3" rx="35" ry="11" fill="#FFFCF6"/>
-      <ellipse cx="0" cy="-4" rx="27" ry="7.5" fill="#A8D3E6"/>
-      <ellipse cx="-30" cy="-7" rx="6.5" ry="5" fill="#FBE2DD" stroke-width="2.5"/><ellipse cx="29" cy="-6" rx="7" ry="5" fill="#FBE2DD" stroke-width="2.5"/>
-      <ellipse cx="8" cy="-7" rx="5.5" ry="3.5" fill="#F6D27A" stroke-width="2"/><circle cx="12" cy="-11" r="2.9" fill="#F6D27A" stroke-width="2"/><path d="M14.5-11L18-10L14.5-9Z" fill="#F2A497" stroke-width="1.5"/>
-      <path class="steam" d="M-14-13Q-19-21-14-29" fill="none" stroke="#FFFCF6" stroke-width="3.5"/>
-      <path class="steam" d="M-2-13Q-7-22-2-31" fill="none" stroke="#FFFCF6" stroke-width="3.5" style="animation-delay:-.8s"/>
-      <path class="steam" d="M10-13Q5-21 10-29" fill="none" stroke="#FFFCF6" stroke-width="3.5" style="animation-delay:-1.6s"/>`,
-    '雪見露天溫泉，泡到整個人暖呼呼','溫泉','puff','onsen');
-  return `<rect width="320" height="120" fill="#CDBFE8" stroke="none"/>
-    ${sparks([[34,22,.9,0],[110,14,.7,.8],[196,24,.8,.4],[298,16,.9,1.2]])}
-    <circle cx="254" cy="30" r="12" fill="#FFFCF6"/>
+  const g = (x,y,k,inner) => `<g transform="translate(${x} ${y}) scale(${k})">${inner}</g>`;
+  return `<rect width="320" height="120" fill="#A8D3E6" stroke="none"/>
+    ${sparks([[24,20,.9,0],[120,12,.7,.8],[214,22,.8,.4],[300,14,.9,1.2]])}
+    <circle cx="292" cy="38" r="11" fill="#FFFCF6"/>
     ${hill('M-5 86Q80 72 160 84T325 76V130H-5Z')}
-    ${use('tree',314,100,.5)}
+    ${use('tree',308,100,.55)}${use('tree',10,98,.5)}
     ${hill('M-5 102Q80 96 160 102T325 98V130H-5Z')}
-    <g transform="translate(44 104) scale(.95)">${kama}</g>
-    <g transform="translate(94 106) scale(.58)">${snowman}</g>
-    <g transform="translate(152 106) scale(.95)">${rpanda}</g>
-    ${use('tree',196,102,.6)}
-    <g transform="translate(236 106) scale(.82)">${pbear}</g>
-    <g transform="translate(280 112) scale(.74)">${onsen}</g>
+    ${g(27,106,.58,hit(`<g class="bob" style="animation-delay:-.9s"><use href="#s-snowman"/></g>`,'雪人圍著圍巾，也想一起去北海道玩','雪人','','snowman'))}
+    ${g(68,106,.62,hit(`<g class="bob"><use href="#s-tram"/></g>`,'函館市電叮叮～旅程從這裡開始','函館市電','','tram'))}
+    ${g(108,106,.72,hit(U('tower'),'札幌電視塔，在大通公園等你','札幌電視塔','','tower'))}
+    ${g(150,106,.74,hit(`<g class="bob" style="animation-delay:-.4s"><use href="#s-crab"/></g>`,'蟹座吃到飽，晚餐就是你了！','螃蟹','','crab'))}
+    ${g(204,106,.85,hit(`<g class="bob" style="animation-delay:-1.2s"><use href="#s-bear"/></g>`,'圓山動物園的北極熊，新年快樂','北極熊','','pbear'))}
+    ${g(244,106,.9,hit(U('gift'),'伴手禮都買齊了嗎？','伴手禮','','gift'))}
+    ${g(274,106,.9,hit(U('suitcase'),'行李收好，平安回家囉','行李箱','','bag'))}
+    <g transform="translate(160 30) scale(.62)"><g class="flyb">${hit(`<g class="bob"><use href="#s-plane"/></g><rect x="-44" y="-30" width="94" height="58" fill="transparent" stroke="none"/>`,'下次再一起出發！','飛機','','plane')}</g></g>
     ${flakes(10,320,110,11)}`;
 }
 
@@ -1134,7 +1151,7 @@ function playFx(h){
 function burst(svg,e){
   if(reduceMotion()) return;
   const r=svg.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width*320, y=(e.clientY-r.top)/r.height*120;
+  const vb=svg.viewBox.baseVal, x=(e.clientX-r.left)/r.width*vb.width, y=(e.clientY-r.top)/r.height*vb.height;
   const NS='http://www.w3.org/2000/svg';
   const fire = svg.dataset.bg==='firework';
   const cols = fire ? ['#FFFCF6','#F2A497','#B9DAA5','#A8D3E6'] : ['#FFFCF6'];
@@ -1166,10 +1183,24 @@ function spawnP(wrap,emoji,e,mode){
     an.onfinish=()=>sp.remove();
   }
 }
+const DOG = [
+  {say:'汪汪！我是咪幾～',fx:'hop',p:'🐾'}, {say:'搖尾巴搖尾巴～',fx:'wiggle',p:'💕'},
+  {say:'要摸摸頭！',fx:'nod',p:'💛'}, {say:'轉個圈圈給你看',fx:'spin',p:'🌀'},
+  {say:'握手～汪！',fx:'pop',p:'🤝'}, {say:'北海道好冷，但我毛很蓬！',fx:'jelly',p:'❄️'},
+  {say:'我不能一起去…你們要趕快回來喔！',fx:'dip',p:'🥺'}
+];
+let dogN = 0, dogT;
+function dogTrick(h){
+  const t = DOG[dogN++ % DOG.length];
+  h.dataset.say=t.say; h.dataset.fx=t.fx; h.dataset.p=t.p; h.dataset.m='fan';
+  const run=h.closest('.trot');
+  if(run){ run.classList.add('paused'); clearTimeout(dogT); dogT=setTimeout(()=>run.classList.remove('paused'),2600); }
+}
 function artClick(e,onHit){
   const svg=e.target.closest('svg.banner'); if(!svg) return;
   const h=e.target.closest('.hit');
   if(!h){ burst(svg,e); return; }
+  if(h.dataset.id==='dog') dogTrick(h);
   sayBubble(svg.parentElement,h.dataset.say,e.clientX,e.clientY);
   playFx(h);
   spawnP(svg.parentElement,h.dataset.p,e,h.dataset.m);
@@ -1196,6 +1227,11 @@ function updateFoot(){
 updateFoot();
 footEl.addEventListener('click',e=>artClick(e,id=>{ footFound.add(id); updateFoot(); }));
 footEl.addEventListener('keydown',artKey);
+
+/* 封面插畫 */
+const heroEl = document.querySelector('.hero');
+heroEl.addEventListener('click',e=>artClick(e,()=>{}));
+heroEl.addEventListener('keydown',artKey);
 
 /* ====================== 待辦 ====================== */
 const KEY='hokkaido-trip-2026-todo-v1';
