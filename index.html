@@ -11,7 +11,7 @@
 <style>
 :root{
   --paper:#FFFCF6; --ink:#3E3A39;
-  --green:#B9DAA5; --yellow:#F6D27A; --coral:#F2A497; --blue:#A8D3E6; --purple:#CDBFE8;
+  --green:#B9DAA5; --yellow:#F6D27A; --coral:#F2A497; --blue:#A8D3E6; --purple:#CDBFE8; --now:#FF6A55;
   --green-s:#E8F3DF; --yellow-s:#FCEFC8; --coral-s:#FBE2DD; --blue-s:#E3F1F8; --purple-s:#EFEAF8;
   --bw:3px; --nav-h:58px;
   --bounce:cubic-bezier(.34,1.56,.64,1);
@@ -153,10 +153,8 @@ section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
 .rail{position:relative}
 .rail::before{content:"";position:absolute;left:50%;top:18px;bottom:0;border-left:3px dashed var(--ink);transform:translateX(-1.5px)}
 .rail i{position:absolute;left:50%;top:12px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--paper);z-index:1}
-.stop.break .rail i{background:var(--purple)}
-.stop.lunch .rail i{background:var(--yellow)}
+.stop.break .rail i,.stop.lunch .rail i,.stop.dinner .rail i{background:var(--yellow)}
 .stop.cont .body{padding-bottom:10px}
-.stop.dinner .rail i{background:var(--coral)}
 .stop.lodge .rail i{background:var(--green)}
 .stop.end .rail::before{display:none}
 .body{padding-bottom:2px;min-width:0}
@@ -164,9 +162,7 @@ section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
 .name{font-size:17px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
 .badges{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:middle}
 .bdg{display:inline-block;font-size:12px;line-height:1.5;border:2.5px solid var(--ink);border-radius:999px;padding:0 9px;margin-right:2px}
-.b-break{background:var(--purple)}
-.b-lunch{background:var(--yellow)}
-.b-dinner{background:var(--coral)}
+.b-break,.b-lunch,.b-dinner{background:var(--yellow)}
 .b-booked{background:var(--paper)}
 .b-stay{background:var(--green)}
 .note{font-size:14px;opacity:.8;line-height:1.5;margin-top:1px}
@@ -181,13 +177,14 @@ section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
 .go a{display:inline-block;text-decoration:none;font-size:12.5px;line-height:1.5;border:2.5px solid var(--ink);border-radius:999px;padding:0 11px;background:var(--paper);transition:transform .3s var(--bounce),background .2s}
 .go a:hover,.go a:active{transform:translateY(-2px);background:var(--blue)}
 .nowbar{margin-top:12px;border:var(--bw) solid var(--ink);border-radius:20px;background:var(--yellow-s);padding:8px 14px;font-size:14.5px;line-height:1.5;cursor:pointer;display:flex;gap:8px;align-items:flex-start;text-align:left;width:100%;font-family:inherit;color:inherit}
-.nowbar b{font-weight:normal;background:var(--coral);border:2.5px solid var(--ink);border-radius:999px;padding:0 9px;font-size:12px;flex:none;line-height:1.5;margin-top:1px}
+.nowbar b{font-weight:normal;background:var(--now);border:2.5px solid var(--ink);border-radius:999px;padding:0 9px;font-size:12px;flex:none;line-height:1.5;margin-top:1px}
 .nowbar span{min-width:0;text-wrap:pretty}
-.stop.now .card{background:var(--yellow-s)}
-.stop.now .time{background:var(--yellow)}
-.stop.now .rail i{background:var(--coral);animation:nowpulse 1.6s ease-in-out infinite}
-.stop.now .name::after{content:"現在";display:inline-block;margin-left:6px;font-size:12px;line-height:1.5;border:2.5px solid var(--ink);border-radius:999px;padding:0 9px;background:var(--coral);vertical-align:middle}
-@keyframes nowpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.stop.now .card{background:#FFEFEA;border-width:4px;box-shadow:0 5px 0 var(--ink);animation:nowglow 1.8s ease-in-out infinite}
+.stop.now .time{background:var(--now);box-shadow:0 3px 0 var(--ink)}
+.stop.now .rail i{background:var(--now);width:22px;height:22px;margin-left:-11px;top:10px;animation:nowpulse 1.2s ease-in-out infinite}
+.stop.now .name::after{content:"● 現在";display:inline-block;margin-left:6px;font-size:12.5px;line-height:1.5;border:2.5px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--now);vertical-align:middle;box-shadow:0 2px 0 var(--ink)}
+@keyframes nowglow{0%,100%{box-shadow:0 5px 0 var(--ink),0 0 0 0 rgba(255,106,85,.55)}50%{box-shadow:0 5px 0 var(--ink),0 0 0 9px rgba(255,106,85,0)}}
+@keyframes nowpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
 .today-btn{margin-left:auto;flex:none;font:inherit;font-size:13.5px;border:var(--bw) solid var(--ink);border-radius:999px;padding:1px 14px;background:var(--coral);box-shadow:0 3px 0 var(--ink);transition:transform .3s var(--bounce),box-shadow .3s}
 .today-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .today-btn[hidden]{display:none}
