@@ -131,7 +131,7 @@ section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
 .tab:hover{background:var(--yellow-s)}
 .tab[aria-selected="true"]{background:var(--green);transform:translateY(-3px);box-shadow:0 4px 0 var(--ink)}
 .tab[aria-selected="true"] .dn,.tab[aria-selected="true"] .dw{opacity:1}
-.tab.today::after{content:"";position:absolute;top:-6px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--coral);border:var(--bw) solid var(--ink)}
+.tab.today::after{content:"";position:absolute;top:-6px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--now);border:var(--bw) solid var(--ink)}
 .tab.pop{animation:tabpop .5s var(--bounce)}
 @keyframes tabpop{0%{transform:translateY(0) scale(.88)}100%{transform:translateY(-3px) scale(1)}}
 
@@ -183,6 +183,11 @@ section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
 .stop.now .time{background:var(--now);box-shadow:0 3px 0 var(--ink)}
 .stop.now .rail i{background:var(--now);width:22px;height:22px;margin-left:-11px;top:10px;animation:nowpulse 1.2s ease-in-out infinite}
 .stop.now .name::after{content:"● 現在";display:inline-block;margin-left:6px;font-size:12.5px;line-height:1.5;border:2.5px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--now);vertical-align:middle;box-shadow:0 2px 0 var(--ink)}
+/* 移動中：兩個行程點之間的路段亮起，並有一顆點沿著虛線移動 */
+.stop.moving .rail::after{content:"";position:absolute;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--now);border:var(--bw) solid var(--ink);z-index:2;animation:travel 2.4s ease-in-out infinite alternate}
+@keyframes travel{from{top:36px}to{top:calc(100% - 14px)}}
+.stop.moving .leg::before{content:"● 移動中";align-self:center;font-size:12.5px;line-height:1.5;border:2.5px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--now);box-shadow:0 2px 0 var(--ink)}
+.stop.moving .leg .tag{background:#FFEFEA;border-width:3px;animation:nowglow 1.8s ease-in-out infinite}
 @keyframes nowglow{0%,100%{box-shadow:0 5px 0 var(--ink),0 0 0 0 rgba(255,106,85,.55)}50%{box-shadow:0 5px 0 var(--ink),0 0 0 9px rgba(255,106,85,0)}}
 @keyframes nowpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
 .today-btn{margin-left:auto;flex:none;font:inherit;font-size:13.5px;border:var(--bw) solid var(--ink);border-radius:999px;padding:1px 14px;background:var(--coral);box-shadow:0 3px 0 var(--ink);transition:transform .3s var(--bounce),box-shadow .3s}
@@ -1140,6 +1145,18 @@ function fmtLeft(ms){
   const m=Math.max(1,Math.round(ms/60000));
   return m<60 ? `${m} 分鐘` : `${Math.floor(m/60)} 小時${m%60?` ${m%60} 分鐘`:''}`;
 }
+/* 從路段文字推估這段移動要花幾分鐘（多段相加；有「共約」就直接用總數） */
+function legMinutes(s){
+  if(!s.leg) return 0;
+  let tot=0;
+  s.leg.forEach(l=>{
+    let t=l.text.replace(/（或[^）]*）/g,'').replace(/（拖行李[^）]*）/g,'').replace(/含\s*\d+\s*小時時差/g,'').replace(/步行共約/g,'步行約');
+    const toMin=(m)=>{ let v=0; const re=/(\d+(?:\.\d+)?)(?:～(\d+(?:\.\d+)?))?\s*(分鐘|小時)/g; let x; while((x=re.exec(m))){ const n=+(x[2]||x[1]); v+= x[3]==='小時'? n*60 : n; } return v; };
+    const all=t.match(/共約\s*\d+(?:\.\d+)?\s*(?:分鐘|小時)/);
+    tot += all ? toMin(all[0]) : toMin(t);
+  });
+  return tot;
+}
 function updateNow(){
   const bar=$('nowbar'), btn=$('goToday');
   const inTrip = nowMs()>=T0.getTime() && nowMs()<=T1.getTime();
@@ -1147,20 +1164,33 @@ function updateNow(){
   if(!bar || cur!==todayIdx) return;
   const d=DAYS[todayIdx], now=nowMs();
   let k=-1; d.stops.forEach((s,j)=>{ if(stopTs(d,s)<=now) k=j; });
-  panel.querySelectorAll('.stop').forEach((li,j)=>li.classList.toggle('now',j===k));
   const nx=d.stops[k+1];
+  /* 目前在 k 與下一站之間；若已進入「移動時間」就算移動中，否則仍停留在 k */
+  let moving=false;
+  if(k>=0 && nx){
+    const lm=legMinutes(d.stops[k]);
+    if(lm>0 && now>=stopTs(d,nx)-lm*60000) moving=true;
+  }
+  panel.querySelectorAll('.stop').forEach((li,j)=>{
+    li.classList.toggle('now',j===k && !moving);
+    li.classList.toggle('moving',j===k && moving);
+  });
   let tag='今天', msg;
   if(k<0){ tag='今天'; msg=`第一個行程 ${d.stops[0].t} ${d.stops[0].n}，還有 ${fmtLeft(stopTs(d,d.stops[0])-now)}`; }
+  else if(moving){ tag='移動中'; msg=`${d.stops[k].leg[0].icon} 正在前往 ${nx.n}，約 ${fmtLeft(stopTs(d,nx)-now)}後抵達（${nx.t}）`; }
   else if(nx){ tag='現在'; msg=`${d.stops[k].n}　➜　下一個 ${nx.t} ${nx.n}（還有 ${fmtLeft(stopTs(d,nx)-now)}）`; }
   else { tag='現在'; msg=`${d.stops[k].n}，今天的最後一個行程，好好享受～`; }
   bar.innerHTML=`<b>${tag}</b><span>${msg}</span>`;
 }
 setInterval(updateNow,30000);
 $('goToday').addEventListener('click',()=>setDay(todayIdx,{scroll:true}));
+function pageTop(el){ let y=0; while(el){ y+=el.offsetTop; el=el.offsetParent; } return y; }
 function scrollToNow(){
-  const li=panel.querySelector('.stop.now');
+  const li=panel.querySelector('.stop.now,.stop.moving');
   if(!li){ scrollToItinerary(); return; }
-  const y=li.getBoundingClientRect().top+window.scrollY-130;
+  /* 用 offsetTop 算版面位置（不受進場動畫位移影響），並扣掉實際的固定導覽列 + 日期分頁高度 */
+  const head=document.querySelector('.nav').offsetHeight+document.querySelector('.tabs-wrap').offsetHeight;
+  const y=pageTop(li)-head-10;
   window.scrollTo({top:Math.max(0,y),behavior:reduceMotion()?'auto':'smooth'});
 }
 function scrollToItinerary(){
@@ -1468,7 +1498,7 @@ if('IntersectionObserver' in window){
 /* ====================== 啟動 ====================== */
 setDay(todayIdx>=0?todayIdx:0,{noScroll:true});
 // 旅程期間打開網頁：直接帶到「今天」現在進行的行程
-if(todayIdx>=0 && nowMs()>=T0.getTime() && nowMs()<=T1.getTime() && !location.hash) setTimeout(scrollToNow,400);
+if(todayIdx>=0 && nowMs()>=T0.getTime() && nowMs()<=T1.getTime() && !location.hash) (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(scrollToNow,300));
 })();
 </script>
 </body>
