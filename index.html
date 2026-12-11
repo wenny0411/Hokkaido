@@ -495,6 +495,9 @@ footer small{display:block;font-size:12px;opacity:.6}
 .rc-grid b{display:block;font-size:24px}
 .rc-grid small{font-size:12.5px;opacity:.75}
 .rc-days{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.rc-reset{display:block;width:100%;margin-top:26px;font:inherit;font-size:15px;line-height:1.5;padding:8px 14px;border:var(--bw) solid var(--ink);border-radius:999px;background:var(--paper);cursor:pointer;transition:transform .3s var(--bounce),background .2s}
+.rc-reset:hover,.rc-reset:active{transform:translateY(-2px);background:var(--coral)}
+.rc-note{margin-top:8px;font-size:12.5px;opacity:.7;text-align:center}
 .rc-days span{border:2.5px solid var(--ink);border-radius:12px;padding:0 8px;font-size:13px;background:var(--paper)}
 .rc-days span.f{background:var(--green)}
 @media (prefers-reduced-motion:reduce){
@@ -2145,8 +2148,24 @@ function renderRecap(){
       <div><b>${dex}/${PRIZES.length}</b><small>扭蛋圖鑑</small></div>
       <div><b>${totalPulls()}</b><small>轉過幾次扭蛋</small></div>
     </div>
-    <div class="rc-days" aria-label="每天打卡進度">${DAYS.map((d,i)=>{ const [n,t]=dayStamps(i); return `<span class="${n>=t&&t?'f':''}">D${i+1} ${n}/${t}</span>`; }).join('')}</div>`;
+    <div class="rc-days" aria-label="每天打卡進度">${DAYS.map((d,i)=>{ const [n,t]=dayStamps(i); return `<span class="${n>=t&&t?'f':''}">D${i+1} ${n}/${t}</span>`; }).join('')}</div>
+    <button type="button" class="rc-reset" id="rcReset">🗑️ 清除所有打卡與扭蛋紀錄</button>
+    <p class="rc-note">會清掉打卡、扭蛋幣和圖鑑，重新開始。出發前待辦的勾選不會被清掉。</p>`;
 }
+
+$('recap').addEventListener('click',e=>{
+  if(!e.target.closest('#rcReset')) return;
+  const st=Object.keys(SAVE.stamps).length, pl=totalPulls();
+  if(!st && !pl && !Object.keys(SAVE.illus).length){ toast('目前沒有任何紀錄可以清除'); return; }
+  if(!confirm(`要清除所有紀錄嗎？
+
+打卡 ${st} 站、扭蛋 ${pl} 次、圖鑑 ${PRIZES.filter(p=>SAVE.pulls[p.id]).length} 款都會被清掉，無法復原。`)) return;
+  SAVE.stamps={}; SAVE.pulls={}; SAVE.illus={};
+  try{ localStorage.removeItem(SKEY); }catch(_){}
+  try{ sessionStorage.setItem('hk-reset','1'); }catch(_){}
+  location.reload();   /* 整頁重新載入，確保畫面與記憶體裡的狀態全部歸零 */
+});
+try{ if(sessionStorage.getItem('hk-reset')){ sessionStorage.removeItem('hk-reset'); setTimeout(()=>toast('已清除，重新開始！'),700); } }catch(_){}
 
 /* ---- 面板開關 ---- */
 let gxOpener=null;
