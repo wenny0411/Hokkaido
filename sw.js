@@ -2,8 +2,8 @@
    - 頁面（index.html）：先連網路，3 秒內沒回應或沒網路就用上次存下來的版本
    - 圖片、字型等：先用快取，背景再更新
    改了網站內容後，只要使用者有連網開啟一次，就會自動換成新版。 */
-const CACHE = 'hokkaido-v2';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const CACHE = 'hokkaido-v3';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png?v=3', 'icon-512.png?v=3', 'apple-touch-icon.png?v=3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
