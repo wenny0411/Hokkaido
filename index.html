@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>北海道 8天7夜｜2026.12.26 – 2027.01.02</title>
 <meta name="theme-color" content="#FFFCF6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北海道">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
@@ -105,7 +110,7 @@ section{padding-top:38px;scroll-margin-top:calc(var(--nav-h) + 4px)}
 .tickets{display:grid;gap:16px}
 .ticket{overflow:hidden;box-shadow:0 5px 0 var(--ink)}
 .t-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:var(--bw) solid var(--ink);font-size:15px}
-.ticket.go .t-head{background:var(--blue)}
+.ticket.out .t-head{background:var(--blue)}
 .ticket.back .t-head{background:var(--coral)}
 .chip{background:var(--paper);border:var(--bw) solid var(--ink);border-radius:999px;padding:0 12px;font-size:14px}
 .t-body{display:grid;grid-template-columns:1fr minmax(48px,.9fr) 1fr;align-items:center;gap:6px;padding:16px 12px 12px}
@@ -385,6 +390,113 @@ footer small{display:block;font-size:12px;opacity:.6}
   .stop{grid-template-columns:50px 16px 1fr;column-gap:6px}
   .time{font-size:14px}
 }
+/* ---------- 給司機看的日文地址卡 ---------- */
+.go{display:flex;flex-wrap:wrap;gap:6px}
+.addr-btn{font:inherit;font-size:12.5px;line-height:1.5;border:2.5px solid var(--ink);border-radius:999px;padding:0 11px;background:var(--yellow-s);transition:transform .3s var(--bounce),background .2s}
+.addr-btn:hover,.addr-btn:active{transform:translateY(-2px);background:var(--yellow)}
+.adr{position:fixed;inset:0;z-index:200;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
+.adr[hidden]{display:none}
+.adr:focus{outline:none}
+.adr-in{max-width:640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8px 0}
+.adr-card{border:var(--bw) solid var(--ink);border-radius:26px;padding:18px 18px 20px;background:var(--paper);box-shadow:0 5px 0 var(--ink)}
+.adr-ask{display:inline-block;background:var(--yellow);border:var(--bw) solid var(--ink);border-radius:999px;padding:0 14px;font-size:15px;line-height:1.6}
+.adr-name{font-size:clamp(26px,8.2vw,40px);line-height:1.3;margin-top:12px;word-break:keep-all;overflow-wrap:anywhere}
+.adr-zip{font-size:clamp(20px,6vw,28px);margin-top:12px;opacity:.85}
+.adr-addr{font-size:clamp(26px,8vw,38px);line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
+.adr-more{font-size:clamp(17px,5vw,22px);margin-top:12px;line-height:1.5}
+.adr-more small{display:block;font-size:14px;opacity:.7}
+.adr-warn{margin-top:12px;font-size:15px;background:var(--coral-s);border:2.5px dashed var(--ink);border-radius:14px;padding:4px 12px}
+.adr-btns{display:flex;flex-wrap:wrap;gap:10px}
+.adr-btns>*{flex:1 1 140px;text-align:center;text-decoration:none;font:inherit;font-size:16px;line-height:1.5;padding:6px 14px;border:var(--bw) solid var(--ink);border-radius:20px;background:var(--paper);box-shadow:0 4px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.adr-btns>*:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.adr-btns .cp{background:var(--green)}
+.adr-btns .cl{background:var(--yellow)}
+.off{margin-top:6px;font-size:13px;opacity:.75}
+.off[hidden]{display:none}
+/* ---------- 打卡集章 ---------- */
+.stop .card{position:relative}
+.stamp-btn{font:inherit;font-size:12.5px;line-height:1.5;border:2.5px solid var(--ink);border-radius:999px;padding:0 11px;background:var(--green-s);transition:transform .3s var(--bounce),background .2s}
+.stamp-btn:hover,.stamp-btn:active{transform:translateY(-2px);background:var(--green)}
+.stamp-btn.on{background:var(--green)}
+.seal{position:absolute;top:6px;right:8px;width:48px;height:48px;border-radius:50%;border:3px solid #D9503F;color:#D9503F;display:grid;place-items:center;text-align:center;font-size:11.5px;line-height:1.15;transform:rotate(-14deg);opacity:.92;background:rgba(255,252,246,.6);box-shadow:inset 0 0 0 2px rgba(217,80,63,.25);pointer-events:none}
+.seal.new{animation:sealIn .55s var(--bounce) both}
+@keyframes sealIn{0%{transform:rotate(-40deg) scale(1.7);opacity:0}60%{opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:.92}}
+.stop.stamped .name{padding-right:54px}
+.tab.sdone .dw::after{content:" ✓";color:#2F7D32}
+/* ---------- 扭蛋 FAB／提示 ---------- */
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:8px;font:inherit;font-size:15px;line-height:1.2;padding:8px 10px 8px 14px;border:var(--bw) solid var(--ink);border-radius:999px;background:var(--yellow);box-shadow:0 4px 0 var(--ink);transition:transform .2s var(--bounce),box-shadow .2s}
+.fab:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.fab[hidden]{display:none}
+.fab b{min-width:26px;height:26px;border-radius:999px;background:var(--now);border:2.5px solid var(--ink);display:grid;place-items:center;font-size:13px;padding:0 5px}
+.fab.pop{animation:fabPop .6s var(--bounce)}
+@keyframes fabPop{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-4deg)}100%{transform:scale(1)}}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:300;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:999px;padding:6px 18px;font-size:15px;max-width:88vw;text-align:center;transition:opacity .25s,transform .35s var(--bounce)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---------- 扭蛋機面板 ---------- */
+.gx{position:fixed;inset:0;z-index:190;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(12px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
+.gx[hidden]{display:none}
+.gx:focus{outline:none}
+.gx-in{max-width:520px;margin:0 auto}
+.gx-top{display:flex;align-items:center;gap:10px}
+.gx-top h2{font-size:24px;flex:1}
+.gx-coin{border:var(--bw) solid var(--ink);border-radius:999px;background:var(--yellow);padding:0 12px;font-size:16px}
+.gx-coin b{font-weight:400}
+.gx-x{font:inherit;font-size:18px;width:38px;height:38px;border:var(--bw) solid var(--ink);border-radius:50%;background:var(--paper);box-shadow:0 3px 0 var(--ink)}
+.gx-tabs{display:flex;gap:8px;margin:12px 0 14px;flex-wrap:wrap}
+.gx-tabs button{font:inherit;font-size:14.5px;padding:2px 12px;border:var(--bw) solid var(--ink);border-radius:999px;background:var(--paper)}
+.gx-tabs button[aria-selected="true"]{background:var(--green);box-shadow:0 3px 0 var(--ink);transform:translateY(-2px)}
+.gx-tabs small{font-size:12px;opacity:.75}
+.gx-p{padding-top:0}
+.gx-p[hidden]{display:none}
+.mach{position:relative;width:min(230px,64vw);margin:4px auto 0}
+.mach svg{overflow:visible}
+.mach .cap{position:absolute;left:50%;top:79%;width:40px;height:40px;margin-left:-20px;opacity:0;pointer-events:none}
+.mach .cap i{position:absolute;left:0;width:40px;height:20px;border:3px solid var(--ink);background:var(--c,#A8D3E6)}
+.mach .cap .ct{top:0;border-radius:20px 20px 0 0;border-bottom-width:1.5px}
+.mach .cap .cb{bottom:0;border-radius:0 0 20px 20px;border-top-width:1.5px;background:var(--paper)}
+.mach.turn #knob{animation:knobTurn .75s ease-in-out}
+.mach.turn #caps{animation:capsShake .75s ease-in-out}
+#knob{transform-box:fill-box;transform-origin:center}
+@keyframes knobTurn{to{transform:rotate(540deg)}}
+@keyframes capsShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,2px)}}
+.gx-res{position:relative;overflow:hidden;margin-top:12px;text-align:center;padding:12px 14px 14px;min-height:150px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.gx-res .pz-e{font-size:64px;line-height:1.15}
+.gx-res .pz-e svg{width:140px;height:140px;display:block;margin:0 auto}
+.dx .e svg{width:64px;height:64px;display:block;margin:0 auto}
+.plush{overflow:visible}
+.gx-res .pz-n{font-size:22px}
+.gx-res .pz-t{font-size:14.5px;opacity:.85;text-wrap:pretty}
+.gx-res .pz-e.in{animation:pzIn .7s var(--bounce) both}
+.gx-res .pz-e.s{background:radial-gradient(circle,#FFF0B8 0%,rgba(255,240,184,.55) 45%,rgba(255,240,184,0) 72%);border-radius:50%;padding:4px}
+.dx.r-s .e{background:radial-gradient(circle,#FFF0B8 0%,rgba(255,240,184,0) 70%);border-radius:50%}
+.plush .spk{transform-box:fill-box;transform-origin:center;animation:twk 1.8s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(.35);opacity:.3}50%{transform:scale(1.15);opacity:1}}
+@keyframes pzIn{0%{transform:scale(.2) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+.rar{display:inline-block;border:2.5px solid var(--ink);border-radius:999px;padding:0 10px;font-size:12.5px;line-height:1.5}
+.r-c{background:var(--blue)}.r-r{background:var(--coral)}.r-s{background:var(--yellow)}
+.newb{display:inline-block;margin-left:6px;background:var(--now);border:2.5px solid var(--ink);border-radius:999px;padding:0 9px;font-size:12px}
+.gx-pull{display:block;width:100%;margin-top:12px;font:inherit;font-size:19px;padding:6px 14px;border:var(--bw) solid var(--ink);border-radius:22px;background:var(--now);box-shadow:0 5px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.gx-pull:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.gx-pull:disabled{background:#E6E0D6;box-shadow:0 5px 0 #B9B2A8;cursor:not-allowed}
+.gx-rule{margin-top:12px;font-size:13.5px;line-height:1.7;background:var(--yellow-s);border:2.5px dashed var(--ink);border-radius:14px;padding:6px 12px}
+.dex{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dx{position:relative;font:inherit;border:var(--bw) solid var(--ink);border-radius:18px;background:var(--paper);padding:6px 4px 6px;text-align:center;line-height:1.3}
+.dx .e{display:block;font-size:34px}
+.dx .n{display:block;font-size:12.5px}
+.dx.r-r{background:var(--coral-s)}
+.dx.r-s{background:var(--yellow-s);box-shadow:0 0 0 3px var(--yellow)}
+.dx.no{background:#EFEAE0;color:#9A948B}
+.dx.no .e{filter:grayscale(1) brightness(.2) opacity(.25)}
+.dx b{position:absolute;top:-8px;right:-4px;min-width:24px;border:2.5px solid var(--ink);border-radius:999px;background:var(--now);font-size:12px;padding:0 6px;line-height:1.4}
+.dex-d{margin-top:10px;min-height:44px;text-align:center;font-size:15px}
+.rc-title{font-size:22px;text-align:center;border:var(--bw) solid var(--ink);border-radius:20px;background:var(--yellow);padding:6px;box-shadow:0 4px 0 var(--ink)}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rc-grid div{border:var(--bw) solid var(--ink);border-radius:16px;padding:6px 10px;background:var(--paper);line-height:1.35}
+.rc-grid b{display:block;font-size:24px}
+.rc-grid small{font-size:12.5px;opacity:.75}
+.rc-days{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.rc-days span{border:2.5px solid var(--ink);border-radius:12px;padding:0 8px;font-size:13px;background:var(--paper)}
+.rc-days span.f{background:var(--green)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -626,7 +738,7 @@ footer small{display:block;font-size:12px;opacity:.6}
   <section id="flights">
     <div class="sec-head"><span class="sec-ic" style="background:var(--blue)">✈️</span><h2>航班資訊<small>去程與回程時間</small></h2></div>
     <div class="tickets">
-      <article class="ticket card go">
+      <article class="ticket card out">
         <div class="t-head"><span class="chip">去程</span><span>2026/12/26（六）</span></div>
         <div class="t-body">
           <div class="pt"><div class="code">TPE</div><div class="city">桃園機場 第一航廈</div><div class="tm">12:00</div><span class="lbl">起飛</span></div>
@@ -682,10 +794,68 @@ footer small{display:block;font-size:12px;opacity:.6}
     <div class="card">
       <div class="banner-wrap"><svg class="art banner" id="footArt" viewBox="0 0 320 120" role="group" aria-label="雪夜裡的函館市電、札幌電視塔、螃蟹、雪人、北極熊、伴手禮、行李箱與飛機" style="--fh:130px"></svg></div>
       <div class="f-txt">旅途愉快，いってらっしゃい！<small>注意保暖，雪地行走請慢慢來</small>
+        <p class="off" id="offNote" hidden>📶 已存進手機，沒有網路也能看行程（地圖導航除外）</p>
         <p class="hint" id="footHint"><span class="ht">👆 點點看電車、電視塔、螃蟹、雪人、北極熊、伴手禮、行李和飛機</span><b class="cnt" id="footCnt">0/0</b></p></div>
     </div>
   </footer>
 </main>
+<div class="gx" id="gx" role="dialog" aria-modal="true" aria-labelledby="gxT" tabindex="-1" hidden>
+  <div class="gx-in">
+    <div class="gx-top"><h2 id="gxT">旅途扭蛋機</h2><span class="gx-coin" aria-live="polite">🪙 <b id="gxCoin">0</b></span><button type="button" class="gx-x" id="gxClose" aria-label="關閉">✕</button></div>
+    <div class="gx-tabs" role="tablist">
+      <button type="button" role="tab" id="gxt0" data-gt="0" aria-selected="true">🥚 扭蛋機</button>
+      <button type="button" role="tab" id="gxt1" data-gt="1" aria-selected="false">📖 圖鑑 <small id="dexN"></small></button>
+      <button type="button" role="tab" id="gxt2" data-gt="2" aria-selected="false">🏅 旅程回顧</button>
+    </div>
+    <section class="gx-p" id="gxp0" role="tabpanel" aria-labelledby="gxt0">
+      <div class="mach" id="mach">
+        <svg class="art" viewBox="0 0 200 250" role="img" aria-label="扭蛋機">
+          <rect x="38" y="128" width="124" height="104" rx="16" fill="#F2A497"/>
+          <rect x="28" y="228" width="144" height="14" rx="7" fill="#3E3A39"/>
+          <path d="M44 130V86A56 56 0 0 1 156 86V130Z" fill="#E3F1F8"/>
+          <g id="caps">
+            <circle cx="72" cy="102" r="14" fill="#F6D27A"/><circle cx="102" cy="96" r="14" fill="#F2A497"/><circle cx="130" cy="104" r="14" fill="#B9DAA5"/>
+            <circle cx="86" cy="76" r="13" fill="#A8D3E6"/><circle cx="116" cy="72" r="13" fill="#CDBFE8"/><circle cx="100" cy="54" r="12" fill="#F6D27A"/>
+          </g>
+          <path d="M60 60Q70 44 88 40" fill="none" stroke="#FFFCF6" stroke-width="5"/>
+          <circle cx="100" cy="166" r="21" fill="#F6D27A"/>
+          <g id="knob"><path d="M100 150V182M84 166H116" fill="none"/></g>
+          <rect x="70" y="196" width="60" height="30" rx="10" fill="#FFFCF6"/>
+        </svg>
+        <div class="cap" id="cap"><i class="ct"></i><i class="cb"></i></div>
+      </div>
+      <div class="gx-res card" id="gxRes"><p class="pz-t">投一枚扭蛋幣，看看會轉出什麼！</p></div>
+      <button type="button" class="gx-pull" id="gxPull">轉一次（用 1 🪙）</button>
+      <p class="gx-rule">🪙 怎麼賺扭蛋幣：<br>・行程打卡一次 +1<br>・當天行程全部打完卡，再 +2<br>・當天插畫全部點完，再 +1<br>到每天行程的卡片按「📍 打卡」就能蓋章。</p>
+    </section>
+    <section class="gx-p" id="gxp1" role="tabpanel" aria-labelledby="gxt1" hidden>
+      <div class="dex" id="dex"></div>
+      <p class="dex-d" id="dexD" aria-live="polite">點一下看說明</p>
+    </section>
+    <section class="gx-p" id="gxp2" role="tabpanel" aria-labelledby="gxt2" hidden>
+      <div id="recap"></div>
+    </section>
+  </div>
+</div>
+<button class="fab" id="fab" type="button" aria-label="打開扭蛋機與旅程回顧"><span>🥚 扭蛋</span><b id="fabN">0</b></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="adr" id="adr" role="dialog" aria-modal="true" aria-labelledby="adrName" tabindex="-1" hidden>
+  <div class="adr-in">
+    <div class="adr-card">
+      <span class="adr-ask">ここまでお願いします（請載我到這裡）</span>
+      <h2 class="adr-name" id="adrName"></h2>
+      <p class="adr-zip" id="adrZip"></p>
+      <p class="adr-addr" id="adrAddr"></p>
+      <p class="adr-more" id="adrMore"></p>
+      <p class="adr-warn" id="adrWarn" hidden></p>
+    </div>
+    <div class="adr-btns">
+      <button type="button" class="cp" id="adrCopy">複製地址</button>
+      <a id="adrMap" target="_blank" rel="noopener noreferrer">用地圖開啟</a>
+      <button type="button" class="cl" id="adrClose">關閉</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -1094,17 +1264,110 @@ function mapQ(s){
   if(/出發$/.test(s.n)) return null;
   return s.n.replace(/^(返回|抵達)\s*/,'');
 }
-function goBtn(s){
-  const q=mapQ(s); if(!q) return '';
-  return `<div class="go"><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}" aria-label="用 Google 地圖導航到 ${q}">🧭 導航</a></div>`;
+/* ====================== 給司機看的日文地址 ====================== */
+/* m：比對行程名稱；addr 空白＝查不到確切地址（會提示改用導航或電話） */
+const ADDRS = [
+  {m:/OMO5/, ja:'OMO5函館 by 星野リゾート', zip:'040-0063', addr:'北海道函館市若松町24番1', st:'JR函館駅 徒歩約5分'},
+  {m:/根室花丸/, ja:'回転寿司 根室花まる キラリス函館店', zip:'040-0063', addr:'北海道函館市若松町20-1 キラリス函館 地下1階', tel:'0138-24-0870', st:'JR函館駅前'},
+  {m:/雅家/, ja:'函館ダイニング 雅家 駅前本店', addr:'北海道函館市若松町8-14', st:'JR函館駅 徒歩約2分'},
+  {m:/丸井今井/, ja:'丸井今井 函館店', zip:'040-0011', addr:'北海道函館市本町32-15', st:'市電「五稜郭公園前」すぐ'},
+  {m:/SHARE STAR/, ja:'SHARE STAR HAKODATE（シエスタハコダテ）', zip:'040-0011', addr:'北海道函館市本町24-1', tel:'0138-31-7011', st:'市電「五稜郭公園前」すぐ'},
+  {m:/^五稜郭公園$/, ja:'五稜郭公園', zip:'040-0001', addr:'北海道函館市五稜郭町44', st:'市電「五稜郭公園前」徒歩約15分'},
+  {m:/幸運小丑/, ja:'ラッキーピエロ 五稜郭公園前店', zip:'040-0001', addr:'北海道函館市五稜郭町30-14', tel:'0138-55-4424', st:'五稜郭タワーの斜め向かい'},
+  {m:/函館山/, ja:'函館山ロープウェイ 山麓駅', zip:'040-0054', addr:'北海道函館市元町19-7', st:'市電「十字街」徒歩約10分'},
+  {m:/八幡坂/, ja:'八幡坂（はちまんざか）', addr:'北海道函館市元町', st:'市電「末広町」徒歩約3分'},
+  {m:/北斗號/, ja:'JR函館駅', zip:'040-0063', addr:'北海道函館市若松町12-13'},
+  {m:/抵達函館機場/, ja:'函館空港', addr:'北海道函館市高松町511'},
+  {m:/Vessel Inn/, ja:'ベッセルイン札幌中島公園', zip:'064-0809', addr:'北海道札幌市中央区南9条西4丁目1番2号', st:'地下鉄「中島公園」2番出口 徒歩約1分'},
+  {m:/Randor/, ja:'ランドーホテル札幌ヘリテージ', zip:'064-0807', addr:'北海道札幌市中央区南7条西4丁目424-10', st:'地下鉄「すすきの」「中島公園」徒歩約5～6分'},
+  {m:/PARCO/, ja:'札幌PARCO', zip:'060-8502', addr:'北海道札幌市中央区南1条西3丁目3', tel:'011-214-2111', st:'地下鉄「大通」直結'},
+  {m:/蟹座/, ja:'かに食べ放題 蟹座 札幌', addr:'', tel:'011-211-1377', st:'地下鉄東豊線「豊水すすきの」徒歩約1分'},
+  {m:/狸小路/, ja:'狸小路商店街', addr:'北海道札幌市中央区南2条・南3条西1丁目～7丁目', st:'地下鉄「大通」「すすきの」徒歩圏'},
+  {m:/音樂盒堂/, ja:'小樽オルゴール堂 本館', addr:'北海道小樽市住吉町4-1'},
+  {m:/堺町通/, ja:'堺町通り商店街', addr:'北海道小樽市堺町'},
+  {m:/Chiikawa/, ja:'ちいかわもぐもぐ本舗 小樽店', zip:'047-0027', addr:'北海道小樽市堺町6-1'},
+  {m:/運河遊覽船/, ja:'小樽運河クルーズ 中央橋発着場', addr:'北海道小樽市港町5-4', st:'JR小樽駅 徒歩約10分'},
+  {m:/小樽水族館/, ja:'おたる水族館', addr:'北海道小樽市祝津3丁目303番地'},
+  {m:/三角市場/, ja:'小樽 三角市場', addr:'北海道小樽市稲穂3丁目10-16', st:'JR小樽駅のすぐ近く'},
+  {m:/四季彩之丘/, ja:'四季彩の丘', addr:'北海道上川郡美瑛町新星第三'},
+  {m:/Chiyoda/, ja:'ファームレストラン千代田', addr:'北海道上川郡美瑛町水沢春日台4221'},
+  {m:/白鬚瀑布/, ja:'白ひげの滝', addr:'北海道上川郡美瑛町白金'},
+  {m:/森林精靈/, ja:'ニングルテラス（新富良野プリンスホテル内）', addr:'北海道富良野市中御料'},
+  {m:/RAZAN/, ja:'RAZAN 炭火焼肉 すすきの店', addr:'北海道札幌市中央区南5条西6-18', tel:'011-211-5600', st:'地下鉄「すすきの」徒歩約4分'},
+  {m:/諏訪神社/, ja:'札幌諏訪神社', addr:'北海道札幌市東区北12条東1丁目1-10', st:'地下鉄東豊線「北13条東」徒歩約3分'},
+  {m:/奧芝商店/, ja:'スープカレー 奥芝商店 札幌駅前創成寺', zip:'060-0004', addr:'北海道札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン', tel:'011-207-0266', st:'JR札幌駅 徒歩約5分'},
+  {m:/東急百貨店/, ja:'札幌東急百貨店', zip:'060-8619', addr:'北海道札幌市中央区北4条西2-1', st:'JR札幌駅南口 徒歩約3分'},
+  {m:/APIA/, ja:'アピア（札幌駅前地下街）', zip:'060-0005', addr:'北海道札幌市中央区北5条西3丁目', tel:'011-209-3500', st:'JR札幌駅直結'},
+  {m:/大丸札幌/, ja:'大丸札幌店', zip:'060-0005', addr:'北海道札幌市中央区北5条西4丁目7番地', st:'JR札幌駅直結'},
+  {m:/北海道神宮/, ja:'北海道神宮', addr:'北海道札幌市中央区宮ヶ丘474', st:'地下鉄「円山公園」徒歩約15分'},
+  {m:/圓山動物園/, ja:'札幌市円山動物園', addr:'北海道札幌市中央区宮ヶ丘3番地1', st:'地下鉄「円山公園」バス約5分'},
+  {m:/JR Inn/, ja:'JRイン千歳', zip:'066-0027', addr:'北海道千歳市末広6-4-4', st:'JR千歳駅 徒歩約1分'},
+  {m:/永旺/, ja:'イオン千歳店', addr:'北海道千歳市栄町6-51', st:'JR千歳駅 徒歩約5分'},
+  {m:/新千歲機場/, ja:'新千歳空港', addr:'北海道千歳市美々987-22'}
+];
+function addrFor(s){
+  if(/出發$/.test(s.n)) return null;
+  return ADDRS.find(a=>a.m.test(s.n)) || null;
 }
-function stopHTML(s,k,last){
+let adrOpener=null, adrCur=null;
+function openAddr(a,opener){
+  adrCur=a; adrOpener=opener||null;
+  $('adrName').textContent=a.ja;
+  $('adrZip').textContent=a.zip?'〒'+a.zip:'';
+  $('adrAddr').textContent=a.addr||'';
+  const more=[]; if(a.tel) more.push('☎ '+a.tel); if(a.st) more.push('最寄り：'+a.st);
+  $('adrMore').innerHTML=more.map(x=>`<span>${x}</span>`).join('<br>');
+  const w=$('adrWarn');
+  if(a.addr){ w.hidden=true; }
+  else { w.hidden=false; w.textContent='查不到這間店的確切地址，請改用「導航」按鈕，或打電話跟店家確認。'; }
+  $('adrCopy').hidden=!a.addr;
+  $('adrMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.ja+(a.addr?' '+a.addr:''));
+  $('adr').hidden=false;
+  document.body.style.overflow='hidden';
+  $('adr').scrollTop=0;
+  $('adr').focus({preventScroll:true});
+}
+function closeAddr(){
+  $('adr').hidden=true; document.body.style.overflow='';
+  if(adrOpener&&document.contains(adrOpener)) adrOpener.focus();
+  adrOpener=null;
+}
+$('adrClose').addEventListener('click',closeAddr);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('adr').hidden) closeAddr(); });
+$('adrCopy').addEventListener('click',async()=>{
+  if(!adrCur) return;
+  const txt=`${adrCur.ja}\n${adrCur.zip?'〒'+adrCur.zip+' ':''}${adrCur.addr}`;
+  const btn=$('adrCopy');
+  try{ await navigator.clipboard.writeText(txt); btn.textContent='✓ 已複製'; }
+  catch(_){
+    const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); btn.textContent='✓ 已複製'; }catch(__){ btn.textContent='請長按文字複製'; }
+    ta.remove();
+  }
+  setTimeout(()=>{ btn.textContent='複製地址'; },1800);
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-adr]'); if(!b) return;
+  const a=ADDRS[+b.dataset.adr]; if(a) openAddr(a,b);
+});
+
+function goBtn(s,extra=''){
+  const q=mapQ(s), a=addrFor(s);
+  if(!q && !a && !extra) return '';
+  const nav = q ? `<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}" aria-label="用 Google 地圖導航到 ${q}">🧭 導航</a>` : '';
+  const ad = a ? `<button type="button" class="addr-btn" data-adr="${ADDRS.indexOf(a)}" aria-label="顯示 ${a.ja} 的日文地址給司機看">📇 給司機看</button>` : '';
+  return `<div class="go">${nav}${ad}${extra}</div>`;
+}
+function stopHTML(s,k,day){
   const bd=[];
+  const sk = (day && stampable(s)) ? skey(day,k) : null;
+  const stamped = sk && SAVE.stamps[sk];
+  const stampBtn = sk ? `<button type="button" class="stamp-btn${stamped?' on':''}" data-sk="${encodeURIComponent(sk)}" aria-pressed="${stamped?'true':'false'}">${stamped?'✓ 已打卡 '+jstHM(stamped):'📍 打卡'}</button>` : '';
   if(s.meal) bd.push(`<span class="bdg ${MEALC[s.meal].b}">${MEALC[s.meal].i} ${s.meal}</span>`);
   if(s.booked) bd.push('<span class="bdg b-booked">✓ 已訂位</span>');
   if(s.stay) bd.push('<span class="bdg b-stay">🏨 住宿</span>');
   const leg = s.leg ? `<div class="leg">${s.leg.map(l=>`<span class="tag t-${l.type}"><span class="ic" aria-hidden="true">${l.icon}</span><span>${l.text}</span></span>`).join('')}</div>` : '';
-  return `<li class="stop${s.meal?' '+MEALC[s.meal].c:(s.stay?' lodge':'')}${s.cont?' cont':(s.leg?'':' end')}" style="--i:${k}">
+  return `<li class="stop${s.meal?' '+MEALC[s.meal].c:(s.stay?' lodge':'')}${s.cont?' cont':(s.leg?'':' end')}${stamped?' stamped':''}" style="--i:${k}">
     <div class="time">${s.t}</div>
     <div class="rail" aria-hidden="true"><i></i></div>
     <div class="body">
@@ -1112,7 +1375,8 @@ function stopHTML(s,k,last){
         <div class="name">${s.n}${bd.length?` <span class="badges">${bd.join('')}</span>`:''}</div>
         ${s.note?`<p class="note">${s.note}</p>`:''}
         ${s.list?`<ul class="show">${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
-        ${goBtn(s)}
+        ${goBtn(s,stampBtn)}
+        ${stamped?'<span class="seal" aria-hidden="true">到此<br>一遊</span>':''}
       </div>
       ${leg}
     </div>
@@ -1130,15 +1394,17 @@ function renderDay(i,dir){
         <h3>${d.title}</h3>
         <p class="meta">${d.stops.length} 個時間點</p>
         <p class="hint"><span class="ht">👆 ${HINTS[i]}</span><b class="cnt">0/0</b></p>
+        <p class="hint stamphint" id="stampHint"><span class="ht">📍 打卡集章，換扭蛋幣</span><b class="cnt" id="stampCnt">0/0</b></p>
       </div>
     </div>
     ${i===todayIdx?'<button class="nowbar" id="nowbar" type="button"></button>':''}
-    <ol class="tl">${d.stops.map((s,k)=>stopHTML(s,k)).join('')}</ol>
+    <ol class="tl">${d.stops.map((s,k)=>stopHTML(s,k,d)).join('')}</ol>
     <div class="pager">
       <button class="btn pv" type="button" ${i===0?'disabled':''}>← 前一天</button>
       <button class="btn nx" type="button" ${i===DAYS.length-1?'disabled':''}>後一天 →</button>
     </div>`;
   initBanner(i);
+  updateStampUI(i);
   updateNow();
   const pv=panel.querySelector('.pv'), nx=panel.querySelector('.nx');
   pv.addEventListener('click',()=>setDay(i-1,{scroll:true}));
@@ -1408,6 +1674,7 @@ panel.addEventListener('click',e=>artClick(e,id=>{
   if(before<bannerTotal && foundSet[cur].size>=bannerTotal){
     const g=allDone();
     celebrate(panel.querySelector('.dayhead'), g?'🏆 北海道收集王！':`🎉 第 ${cur+1} 天全收集！`, g);
+    if(!SAVE.illus[cur]){ SAVE.illus[cur]=true; saveGame(); updateFab(true); toast('插畫全收集！扭蛋幣 +1 🪙'); }
   }
 }));
 panel.addEventListener('keydown',artKey);
@@ -1492,6 +1759,424 @@ $('resetTodo').addEventListener('click',()=>{
 });
 renderTodo();
 
+/* ====================== 打卡集章＋扭蛋機 ====================== */
+/* 存在這支手機的 localStorage：關掉頁面、重開瀏覽器都還在（清除瀏覽器資料、無痕模式或換手機才會不見） */
+const SKEY='hokkaido-trip-v1';
+const SAVE={stamps:{},pulls:{},illus:{}};
+try{
+  const r=JSON.parse(localStorage.getItem(SKEY)||'null');
+  if(r&&typeof r==='object'){ SAVE.stamps=r.stamps||{}; SAVE.pulls=r.pulls||{}; SAVE.illus=r.illus||{}; }
+}catch(_){}
+function saveGame(){ try{ localStorage.setItem(SKEY,JSON.stringify(SAVE)); }catch(_){} }
+const stampable = s => !/出發$/.test(s.n);
+function skey(d,j){ const s=d.stops[j]; let o=0; for(let q=0;q<j;q++) if(d.stops[q].n===s.n) o++; return d.date+'|'+s.n+'|'+o; }
+function jstHM(ms){ const t=new Date(ms+9*3600000); return String(t.getUTCHours()).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0'); }
+function dayStamps(i){ const d=DAYS[i]; let n=0,t=0; d.stops.forEach((s,j)=>{ if(!stampable(s)) return; t++; if(SAVE.stamps[skey(d,j)]) n++; }); return [n,t]; }
+const dayFull = i => { const [n,t]=dayStamps(i); return t>0 && n>=t; };
+const totalPulls = () => Object.values(SAVE.pulls).reduce((a,b)=>a+b,0);
+function earned(){ let e=0; DAYS.forEach((_,i)=>{ e+=dayStamps(i)[0]; if(dayFull(i)) e+=2; if(SAVE.illus[i]) e+=1; }); return e; }
+const coins = () => earned()-totalPulls();
+let toastT;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2600); }
+function updateFab(pop){
+  const c=coins();
+  $('fabN').textContent=c; $('gxCoin').textContent=c;
+  const f=$('fab'); if(pop&&!reduceMotion()){ f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop'); }
+  const pb=$('gxPull'); if(pb&&!pullBusy) pb.disabled=c<1;
+}
+function updateStampUI(i){
+  DAYS.forEach((_,k)=>{ const t=$('tab-'+k); if(t) t.classList.toggle('sdone',dayFull(k)); });
+  const c=$('stampCnt'); if(c){
+    const [n,t]=dayStamps(i), full=n>=t;
+    c.textContent=full?`✨ ${n}/${t}`:`${n}/${t}`;
+    c.parentElement.classList.toggle('done',full);
+  }
+  updateFab(false);
+}
+panel.addEventListener('click',e=>{
+  const b=e.target.closest('.stamp-btn'); if(!b) return;
+  const sk=decodeURIComponent(b.dataset.sk), li=b.closest('.stop'), card=li.querySelector('.card');
+  const d=DAYS[cur];
+  if(SAVE.stamps[sk]){
+    if(!confirm('要取消這個章嗎？')) return;
+    const old=SAVE.stamps[sk];
+    delete SAVE.stamps[sk];
+    if(coins()<0){ SAVE.stamps[sk]=old; toast('這個章換的扭蛋幣已經轉掉了，不能取消喔'); return; }
+    saveGame();
+    b.classList.remove('on'); b.textContent='📍 打卡'; b.setAttribute('aria-pressed','false');
+    li.classList.remove('stamped'); const sl=card.querySelector('.seal'); if(sl) sl.remove();
+    updateStampUI(cur); return;
+  }
+  const wasFull=dayFull(cur);
+  SAVE.stamps[sk]=nowMs(); saveGame();
+  b.classList.add('on'); b.textContent='✓ 已打卡 '+jstHM(SAVE.stamps[sk]); b.setAttribute('aria-pressed','true');
+  li.classList.add('stamped');
+  if(!card.querySelector('.seal')){ const sl=document.createElement('span'); sl.className='seal new'; sl.setAttribute('aria-hidden','true'); sl.innerHTML='到此<br>一遊'; card.appendChild(sl); }
+  updateStampUI(cur); updateFab(true);
+  if(!wasFull && dayFull(cur)){
+    celebrate(panel.querySelector('.dayhead'),`📍 第 ${cur+1} 天打卡完成！`,false);
+    toast('打卡 +1，當天全部完成再 +2 🪙');
+  } else toast('已打卡！扭蛋幣 +1 🪙');
+});
+
+/* ---- 扭蛋獎品 ---- */
+const PRIZES=[
+  /* 普通：北海道美食與伴手禮 */
+  {id:'shiro',e:'🍪',n:'白色戀人',r:'c',t:'北海道伴手禮的代表，每個人都要買一盒。'},
+  {id:'jaga',e:'🍟',n:'薯條三兄弟',r:'c',t:'一口接一口，沒有人能停下來。'},
+  {id:'royce',e:'🍫',n:'生巧克力',r:'c',t:'放進嘴裡就化掉，記得放冷藏。'},
+  {id:'baum',e:'🍰',n:'年輪蛋糕',r:'c',t:'一圈一圈，像雪地裡的年輪。'},
+  {id:'mel',e:'🍈',n:'夕張哈密瓜',r:'c',t:'又香又甜，先問價錢再決定要不要買。'},
+  {id:'bear',e:'🐻',n:'木雕熊',r:'c',t:'嘴裡叼著鮭魚的經典紀念品。'},
+  {id:'crab',e:'🦀',n:'螃蟹',r:'c',t:'剝殼比賽，吃得最乾淨的人獲勝。'},
+  {id:'don',e:'🍚',n:'海鮮丼',r:'c',t:'鮭魚卵、海膽、螃蟹，一碗全包。'},
+  {id:'curry',e:'🍛',n:'湯咖喱',r:'c',t:'辣度請選小辣，蔥蒜請挑掉。'},
+  {id:'ice',e:'🍦',n:'霜淇淋',r:'c',t:'冬天吃冰最北海道，不冷是騙人的。'},
+  /* 稀有：三麗鷗絨毛娃娃（手繪圖） */
+  {id:'kt1',e:'🧸',ch:'kt',ac:'',n:'凱蒂貓 絨毛娃娃',r:'r',t:'蝴蝶結一晃一晃，大家都想抱一下。'},
+  {id:'mm1',e:'🧸',ch:'mm',ac:'',n:'美樂蒂 絨毛娃娃',r:'r',t:'粉紅色小頭巾，溫柔又可愛。'},
+  {id:'ku1',e:'🧸',ch:'ku',ac:'',n:'庫洛米 絨毛娃娃',r:'r',t:'壞壞的表情，反而最受歡迎。'},
+  {id:'ku2',e:'🧸',ch:'ku',ac:'scarf',n:'庫洛米 絨毛娃娃（圍巾款）',r:'r',t:'圍上紅圍巾，壞壞的也怕冷。'},
+  {id:'ci1',e:'🧸',ch:'ci',ac:'',n:'大耳狗 絨毛娃娃',r:'r',t:'長長的耳朵，抱起來像抱著一朵雲。'},
+  {id:'ci2',e:'🧸',ch:'ci',ac:'santa',n:'大耳狗 絨毛娃娃（聖誕帽款）',r:'r',t:'戴上聖誕帽，變成最可愛的小聖誕老公公。'},
+  {id:'ci3',e:'🧸',ch:'ci',ac:'scarf',n:'大耳狗 絨毛娃娃（圍巾款）',r:'r',t:'圍巾一圍，就是北海道的冬天。'},
+  {id:'ci4',e:'🧸',ch:'ci',ac:'deer',n:'大耳狗 絨毛娃娃（麋鹿款）',r:'r',t:'頭上長出鹿角，紅鼻子閃閃亮。'},
+  {id:'pu1',e:'🧸',ch:'pu',ac:'',n:'布丁狗 絨毛娃娃',r:'r',t:'黃黃的身體加咖啡色貝雷帽，超有味道。'},
+  {id:'pu2',e:'🧸',ch:'pu',ac:'scarf',n:'布丁狗 絨毛娃娃（圍巾款）',r:'r',t:'圍著紅圍巾，一點都不怕冷。'},
+  {id:'pu4',e:'🧸',ch:'pu',ac:'santa',n:'布丁狗 絨毛娃娃（聖誕帽款）',r:'r',t:'貝雷帽換成聖誕帽，今天是聖誕老公公。'},
+  {id:'pu5',e:'🧸',ch:'pu',ac:'deer',n:'布丁狗 絨毛娃娃（麋鹿角款）',r:'r',t:'貝雷帽上多了一對鹿角，拉雪橇準備出發。'},
+  {id:'po1',e:'🧸',ch:'po',ac:'',n:'帕恰狗 絨毛娃娃',r:'r',t:'白白的小狗，陪你寫旅行日記。'},
+  {id:'po2',e:'🧸',ch:'po',ac:'scarf',n:'帕恰狗 絨毛娃娃（圍巾款）',r:'r',t:'圍上紅圍巾，精神抖擻去散步。'},
+  {id:'gu1',e:'🧸',ch:'gu',ac:'',n:'蛋黃哥 絨毛娃娃（懶懶款）',r:'r',t:'一躺平就不想起來，在車上也能睡著。'},
+  {id:'gu2',e:'🧸',ch:'gu',ac:'santa',n:'蛋黃哥 絨毛娃娃（聖誕帽款）',r:'r',t:'聖誕夜也只想躺著等禮物。'},
+  {id:'ts1',e:'🧸',ch:'ts',ac:'',n:'雙星仙子 絨毛娃娃',r:'r',t:'奇奇和拉拉手牽手，從星星上飛下來。'},
+  {id:'ts2',e:'🧸',ch:'ts',ac:'santa',n:'雙星仙子 絨毛娃娃（聖誕款）',r:'r',t:'奇奇和拉拉戴上聖誕帽，一起等聖誕老公公。'},
+  {id:'tx1',e:'🧸',ch:'tx',ac:'',n:'酷企鵝 絨毛娃娃',r:'r',t:'穿著小企鵝裝的小紳士。'},
+  {id:'tx2',e:'🧸',ch:'tx',ac:'santa',n:'酷企鵝 絨毛娃娃（聖誕帽款）',r:'r',t:'小企鵝戴上聖誕帽，在雪地裡最合適。'},
+  {id:'ke1',e:'🧸',ch:'ke',ac:'',n:'大眼蛙 絨毛娃娃',r:'r',t:'綠綠的小青蛙，大眼睛超無辜。'},
+  {id:'ke2',e:'🧸',ch:'ke',ac:'leaf',n:'大眼蛙 絨毛娃娃（荷葉款）',r:'r',t:'頭上頂著一片荷葉，像在躲雨。'},
+  {id:'ke3',e:'🧸',ch:'ke',ac:'scarf',n:'大眼蛙 絨毛娃娃（圍巾款）',r:'r',t:'圍上紅圍巾，一跳一跳逛街去。'},
+  {id:'ke4',e:'🧸',ch:'ke',ac:'santa',n:'大眼蛙 絨毛娃娃（聖誕帽款）',r:'r',t:'戴著聖誕帽，一跳一跳送禮物。'},
+  /* 稀有：寶可夢絨毛娃娃（手繪圖） */
+  {id:'pk1',e:'🧸',ch:'pk',ac:'',n:'皮卡丘 絨毛娃娃',r:'r',t:'黃色的小電鼠，抱著就想笑。'},
+  {id:'pk7',e:'🧸',ch:'pk',ac:'scarf',n:'皮卡丘 絨毛娃娃（圍巾款）',r:'r',t:'圍上紅圍巾，北海道的雪也不怕。'},
+  {id:'pk9',e:'🧸',ch:'pk',ac:'deer',n:'皮卡丘 絨毛娃娃（麋鹿款）',r:'r',t:'頭上長出鹿角，紅鼻子麋鹿皮卡丘。'},
+  {id:'pk2',e:'🧸',ch:'ev',ac:'',n:'伊布 絨毛娃娃',r:'r',t:'毛茸茸的領子和尾巴，是最難選擇的一隻。'},
+  {id:'ev3',e:'🧸',ch:'ev',ac:'santa',n:'伊布 絨毛娃娃（聖誕帽款）',r:'r',t:'戴著聖誕帽的伊布，是今年最可愛的聖誕禮物。'},
+  {id:'pk3',e:'🧸',ch:'sn',ac:'',n:'卡比獸 絨毛娃娃',r:'r',t:'一躺下就睡著，抱起來最舒服。'},
+  {id:'sn3',e:'🧸',ch:'sn',ac:'santa',n:'卡比獸 絨毛娃娃（聖誕帽款）',r:'r',t:'戴著聖誕帽睡覺，連夢裡都是禮物。'},
+  {id:'pk4',e:'🧸',ch:'jp',ac:'',n:'胖丁 絨毛娃娃',r:'r',t:'圓滾滾的大眼睛，唱歌前先抱一下。'},
+  {id:'jp2',e:'🧸',ch:'jp',ac:'santa',n:'胖丁 絨毛娃娃（聖誕帽款）',r:'r',t:'唱聖誕歌的胖丁，聽的人都睡著了。'},
+  {id:'pk5',e:'🧸',ch:'pd',ac:'',n:'可達鴨 絨毛娃娃',r:'r',t:'一臉無辜的樣子最可愛。'},
+  {id:'pd2',e:'🧸',ch:'pd',ac:'santa',n:'可達鴨 絨毛娃娃（聖誕帽款）',r:'r',t:'頭痛也要戴聖誕帽。'},
+  {id:'pk6',e:'🧸',ch:'pb',ac:'',n:'精靈球 絨毛玩偶',r:'r',t:'軟軟的精靈球，丟出去也不會痛。'},
+  {id:'pb2',e:'🧸',ch:'pb',ac:'xmas',n:'精靈球 聖誕吊飾玩偶',r:'r',t:'綁上緞帶，掛在聖誕樹上也很漂亮。'},
+  /* 隱藏版 */
+  {id:'sp1',e:'🎅',ch:'pk',ac:'claus',n:'聖誕老公公皮卡丘 絨毛娃娃（限定款）',r:'s',t:'穿上紅外套、長出白鬍子，今年的聖誕老公公就是牠！'},
+  {id:'sp2',e:'🐸',ch:'ke',ac:'deer',n:'麋鹿大眼蛙 絨毛娃娃（限定款）',r:'s',t:'穿上麋鹿衣、頭上長出角的大眼蛙，運氣爆棚才會出現。'},
+  {id:'sp3',e:'🌈',ch:'grp',ac:'',n:'大耳狗・大眼蛙・布丁狗 聖誕大集合',r:'s',t:'三個好朋友戴著聖誕帽，圍著聖誕樹，今天運氣最好！'}
+];
+/* ---- 手繪絨毛娃娃（簡化的原創插畫風格，非官方圖） ---- */
+const INKC='#3E3A39';
+function starPts(cx,cy,R,r){ const a=[]; for(let i=0;i<10;i++){ const ang=-Math.PI/2+i*Math.PI/5, rad=i%2?r:R; a.push((cx+Math.cos(ang)*rad).toFixed(1)+' '+(cy+Math.sin(ang)*rad).toFixed(1)); } return a.join(' '); }
+const bowAt=(x,y,c='#F7A8C4',k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0L-13 -8V8Z" fill="${c}"/><path d="M0 0L13 -8V8Z" fill="${c}"/><circle r="3.6" fill="${c}"/></g>`;
+const scarfSVG=`<path d="M31 72Q50 83 69 72L70 81Q50 92 30 81Z" fill="#E8553F"/><path d="M60 83L69 95L58 95Z" fill="#E8553F"/>`;
+const SHADOW='<ellipse cx="50" cy="95" rx="28" ry="3.6" fill="#3E3A39" opacity=".13" stroke="none"/>';
+const FACE={
+  eyes:(x1,x2,y,r=2.4)=>`<circle cx="${x1}" cy="${y}" r="${r}" fill="${INKC}" stroke="none"/><circle cx="${x2}" cy="${y}" r="${r}" fill="${INKC}" stroke="none"/>`,
+  cheeks:(x1,x2,y,c='#F7A8C4',r=4)=>`<circle cx="${x1}" cy="${y}" r="${r}" fill="${c}" stroke="none"/><circle cx="${x2}" cy="${y}" r="${r}" fill="${c}" stroke="none"/>`
+};
+const f1=n=>(+n).toFixed(1);
+const santa=(cx,by,w)=>{ const x0=cx-w/2,x1=cx+w/2,tx=cx+w*.42,ty=by-w*.6; return `<path d="M${f1(x0)} ${by}Q${f1(cx-w*.05)} ${f1(by-w*.95)} ${f1(tx)} ${f1(ty)}Q${f1(x1-2)} ${f1(by-w*.25)} ${f1(x1)} ${by}Z" fill="#E8553F"/><rect x="${f1(x0-2)}" y="${f1(by-3.5)}" width="${f1(w+4)}" height="8" rx="4" fill="#fff"/><circle cx="${f1(tx)}" cy="${f1(ty)}" r="4.2" fill="#fff"/>`; };
+const ANT='M-8 0Q-11 -13 -17 -22M-11 -10Q-18 -11 -23 -17M8 0Q11 -13 17 -22M11 -10Q18 -11 23 -17';
+const antlers=(cx,by,k=1)=>`<g transform="translate(${cx} ${by}) scale(${k})"><path d="${ANT}" stroke-width="5.4"/><path d="${ANT}" stroke="#D9A066" stroke-width="2"/></g>`;
+const redNose=(x,y,r=3.4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#E8553F" stroke-width="2"/>`;
+const neckScarf=(y=52)=>`<path d="M31 ${y}Q50 ${y+9} 69 ${y}L70 ${y+8}Q50 ${y+17} 30 ${y+8}Z" fill="#E8553F"/><path d="M60 ${y+10}L68 ${y+22}L57 ${y+22}Z" fill="#E8553F"/>`;
+const twinKid=(cx,hair,wing,ac)=>`
+    <polygon points="${starPts(cx-17,74,10,4.6)}" fill="${wing}"/><polygon points="${starPts(cx+17,74,10,4.6)}" fill="${wing}"/>
+    <path d="M${cx-10} 66L${cx-15} 93Q${cx} 98 ${cx+15} 93L${cx+10} 66Z" fill="#fff"/><polygon points="${starPts(cx,80,5.5,2.5)}" fill="#F6D27A" stroke-width="1.6"/>
+    <ellipse cx="${cx-14}" cy="57" rx="4.6" ry="8.5" fill="${hair}"/><ellipse cx="${cx+14}" cy="57" rx="4.6" ry="8.5" fill="${hair}"/>
+    <ellipse cx="${cx}" cy="44" rx="17" ry="19" fill="${hair}"/>
+    <ellipse cx="${cx}" cy="51" rx="13.5" ry="12.5" fill="#FFF4EC"/>
+    <path d="M${cx-14} 47Q${cx-4} 34 ${cx+14} 44Q${cx+4} 41 ${cx-14} 47Z" fill="${hair}" stroke-width="2"/>
+    <circle cx="${cx-5}" cy="52" r="1.9" fill="${INKC}" stroke="none"/><circle cx="${cx+5}" cy="52" r="1.9" fill="${INKC}" stroke="none"/>
+    <circle cx="${cx-8.5}" cy="56" r="2.6" fill="#F7A8C4" stroke="none"/><circle cx="${cx+8.5}" cy="56" r="2.6" fill="#F7A8C4" stroke="none"/>
+    <path d="M${cx-2} 57.5Q${cx} 59.5 ${cx+2} 57.5" stroke-width="1.5"/>
+    ${ac==='santa'?santa(cx,36,24):`<polygon points="${starPts(cx+9,31,6.5,3)}" fill="#F6D27A" stroke-width="1.8"/>`}`;
+const CH={
+  kt:ac=>`${SHADOW}
+    <path d="M32 94Q30 70 50 68Q70 70 68 94Z" fill="#4A7FC1"/><circle cx="43" cy="81" r="2.2" fill="#F6D27A" stroke-width="1.6"/><circle cx="57" cy="81" r="2.2" fill="#F6D27A" stroke-width="1.6"/>
+    <ellipse cx="27" cy="80" rx="6.5" ry="5" fill="#fff"/><ellipse cx="73" cy="80" rx="6.5" ry="5" fill="#fff"/>
+    <path d="M19 40L17 8Q36 8 46 24Z" fill="#fff"/><path d="M81 40L83 8Q64 8 54 24Z" fill="#fff"/>
+    <ellipse cx="50" cy="48" rx="35" ry="26" fill="#fff"/>
+    <ellipse cx="35" cy="50" rx="2.7" ry="3.7" fill="${INKC}" stroke="none"/><ellipse cx="65" cy="50" rx="2.7" ry="3.7" fill="${INKC}" stroke="none"/>
+    <ellipse cx="50" cy="55" rx="4.4" ry="3.2" fill="#F6D27A"/>
+    <path d="M6 44L24 48M5 52L24 53M7 61L25 58M94 44L76 48M95 52L76 53M93 61L75 58" stroke-width="2"/>
+    ${bowAt(69,19,'#E8553F',1.2)}
+    ${ac==='apple'?'<circle cx="21" cy="87" r="8" fill="#E8553F"/><path d="M21 79Q23 73 28 73Q26 79 21 79Z" fill="#5FAE5A"/>':''}`,
+  mm:ac=>`${SHADOW}
+    <path d="M33 94Q31 70 50 68Q69 70 67 94Z" fill="#F7B6C8"/><path d="M42 70Q50 78 58 70Q58 84 50 88Q42 84 42 70Z" fill="#fff"/>
+    <path d="M32 42Q15 24 22 6Q30 -1 37 8Q46 22 45 38Z" fill="#F7B6C8"/><path d="M68 42Q85 24 78 6Q70 -1 63 8Q54 22 55 38Z" fill="#F7B6C8"/>
+    <path d="M32 33Q23 20 26 11Q32 11 36 19Q40 27 40 33Z" fill="#fff" stroke="none"/><path d="M68 33Q77 20 74 11Q68 11 64 19Q60 27 60 33Z" fill="#fff" stroke="none"/>
+    <ellipse cx="50" cy="49" rx="34" ry="27" fill="#F7B6C8"/><ellipse cx="50" cy="54" rx="25" ry="20" fill="#fff"/>
+    <g transform="translate(73 30)"><circle cx="0" cy="-5" r="4.6" fill="#E8553F"/><circle cx="0" cy="5" r="4.6" fill="#E8553F"/><circle cx="-5" cy="0" r="4.6" fill="#E8553F"/><circle cx="5" cy="0" r="4.6" fill="#E8553F"/><circle r="3" fill="#F6D27A"/></g>
+    ${FACE.eyes(40,60,54,2.3)}<ellipse cx="50" cy="58" rx="3.2" ry="2.2" fill="#F6D27A"/>${FACE.cheeks(32,68,61,'#F7A8C4',4.4)}
+    <path d="M46 63Q50 66 54 63" stroke-width="1.8"/>
+    ${ac==='scarf'?scarfSVG:''}`,
+  ku:ac=>`${SHADOW}
+    <path d="M33 94Q31 70 50 68Q69 70 67 94Z" fill="#4B4452"/><circle cx="50" cy="82" r="5.5" fill="#F7A8C4" stroke-width="2"/><circle cx="48.3" cy="81" r="1.1" fill="${INKC}" stroke="none"/><circle cx="51.7" cy="81" r="1.1" fill="${INKC}" stroke="none"/>
+    <path d="M27 42Q8 20 8 2Q22 2 32 12Q40 20 46 30Z" fill="#4B4452"/><path d="M73 42Q92 20 92 2Q78 2 68 12Q60 20 54 30Z" fill="#4B4452"/>
+    <path d="M10 6Q18 6 26 14" stroke="#F7A8C4" stroke-width="2.4"/><path d="M90 6Q82 6 74 14" stroke="#F7A8C4" stroke-width="2.4"/>
+    <ellipse cx="50" cy="49" rx="34" ry="27" fill="#4B4452"/><ellipse cx="50" cy="56" rx="24" ry="18" fill="#fff"/>
+    <path d="M42 32Q50 22 58 32Q58 39 50 39Q42 39 42 32Z" fill="#F7A8C4" stroke-width="2"/><circle cx="46.5" cy="32" r="1.5" fill="${INKC}" stroke="none"/><circle cx="53.5" cy="32" r="1.5" fill="${INKC}" stroke="none"/><path d="M50 34V37" stroke-width="1.2"/>
+    ${FACE.eyes(40,60,55,2.3)}<ellipse cx="50" cy="60" rx="3.2" ry="2.2" fill="#F6D27A"/>${FACE.cheeks(32,68,62)}
+    <path d="M44 64Q50 69 56 63" stroke-width="1.8"/>
+    ${ac==='scarf'?scarfSVG:''}`,
+  ci:ac=>`${SHADOW}
+    <ellipse cx="19" cy="64" rx="12" ry="26" fill="#fff" transform="rotate(12 19 64)"/><ellipse cx="81" cy="64" rx="12" ry="26" fill="#fff" transform="rotate(-12 81 64)"/>
+    <path d="M62 90Q82 90 78 78Q74 70 68 75" fill="none" stroke-width="5" stroke="${INKC}"/><path d="M62 90Q82 90 78 78Q74 70 68 75" fill="none" stroke-width="2" stroke="#fff"/>
+    <path d="M36 94Q34 72 50 71Q66 72 64 94Z" fill="#fff"/>
+    <ellipse cx="50" cy="46" rx="31" ry="27" fill="#fff"/>
+    <path d="M46 20Q50 11 56 16Q58 22 52 22" stroke-width="2.2"/>
+    <ellipse cx="37" cy="48" rx="3.6" ry="4.8" fill="#5B9BD5" stroke="none"/><ellipse cx="63" cy="48" rx="3.6" ry="4.8" fill="#5B9BD5" stroke="none"/>
+    <circle cx="36" cy="46" r="1.3" fill="#fff" stroke="none"/><circle cx="62" cy="46" r="1.3" fill="#fff" stroke="none"/>
+    ${FACE.cheeks(29,71,57,'#F7C6D4',4.4)}<ellipse cx="50" cy="54" rx="2.6" ry="1.8" fill="${INKC}" stroke="none"/>
+    <path d="M46 59Q50 62 54 59" stroke-width="1.8"/>
+    ${ac==='scarf'?scarfSVG:''}
+    ${ac==='deer'?antlers(50,24,.95)+redNose(50,54):''}
+    ${ac==='santa'?santa(50,26,34):''}`,
+  pu:ac=>`${SHADOW}
+    <ellipse cx="20" cy="56" rx="9" ry="17" fill="#B07A4A" transform="rotate(14 20 56)"/><ellipse cx="80" cy="56" rx="9" ry="17" fill="#B07A4A" transform="rotate(-14 80 56)"/>
+    <path d="M34 94Q32 70 50 69Q68 70 66 94Z" fill="#F6D98A"/>
+    <ellipse cx="50" cy="50" rx="31" ry="25" fill="#F6D98A"/>
+    ${ac==='santa'?'':'<ellipse cx="50" cy="27" rx="25" ry="9" fill="#8B5A33" transform="rotate(-5 50 27)"/><circle cx="49" cy="17" r="3" fill="#8B5A33"/>'}
+    ${FACE.eyes(39,61,50,2.4)}<ellipse cx="50" cy="55" rx="4.4" ry="3.2" fill="#8B5A33"/>${FACE.cheeks(30,70,58,'#F4B183',3.8)}
+    <path d="M44 60Q50 65 56 60" stroke-width="1.8"/>
+    ${ac==='scarf'?scarfSVG:''}
+    ${ac==='santa'?santa(50,34,36):''}${ac==='deer'?antlers(50,22,1):''}
+    ${ac==='pudding'?'<path d="M62 88L66 73H82L86 88Z" fill="#E6B35C"/><ellipse cx="74" cy="73" rx="8.5" ry="3.2" fill="#8B5A33"/><circle cx="74" cy="67" r="3.4" fill="#E8553F"/>':''}`,
+  ke:ac=>`${SHADOW}
+    <ellipse cx="22" cy="80" rx="6" ry="8" fill="${ac==='deer'?'#B07A4A':'#8CCB7B'}" transform="rotate(14 22 80)"/><ellipse cx="78" cy="80" rx="6" ry="8" fill="${ac==='deer'?'#B07A4A':'#8CCB7B'}" transform="rotate(-14 78 80)"/>
+    <path d="M33 94Q31 72 50 71Q69 72 67 94Z" fill="${ac==='deer'?'#B07A4A':'#8CCB7B'}"/><ellipse cx="50" cy="85" rx="9" ry="8" fill="${ac==='deer'?'#F4E3BE':'#fff'}" stroke="none"/>
+    ${ac==='deer'?'<ellipse cx="50" cy="54" rx="40" ry="28" fill="#B07A4A"/><ellipse cx="14" cy="38" rx="6" ry="9" fill="#B07A4A" transform="rotate(-30 14 38)"/><ellipse cx="86" cy="38" rx="6" ry="9" fill="#B07A4A" transform="rotate(30 86 38)"/>':''}
+    <ellipse cx="50" cy="53" rx="35" ry="24" fill="#8CCB7B"/>
+    ${ac==='deer'?'<path d="M43 26Q40 12 34 3M40 16Q33 15 28 9" stroke-width="5.4"/><path d="M57 26Q60 12 66 3M60 16Q67 15 72 9" stroke-width="5.4"/><path d="M43 26Q40 12 34 3M40 16Q33 15 28 9" stroke="#D9A066" stroke-width="2"/><path d="M57 26Q60 12 66 3M60 16Q67 15 72 9" stroke="#D9A066" stroke-width="2"/>':''}
+    <circle cx="30" cy="31" r="13" fill="#fff"/><circle cx="70" cy="31" r="13" fill="#fff"/>
+    <circle cx="33" cy="33" r="5" fill="${INKC}" stroke="none"/><circle cx="67" cy="33" r="5" fill="${INKC}" stroke="none"/><circle cx="34.5" cy="31" r="1.6" fill="#fff" stroke="none"/><circle cx="68.5" cy="31" r="1.6" fill="#fff" stroke="none"/>
+    <path d="M27 56Q50 80 73 56" stroke-width="2.4"/>${FACE.cheeks(24,76,58,'#F7A8C4',4.8)}
+    <circle cx="46" cy="48" r="1.1" fill="${INKC}" stroke="none"/><circle cx="54" cy="48" r="1.1" fill="${INKC}" stroke="none"/>
+    ${ac==='scarf'?scarfSVG:''}
+    ${ac==='bow'?bowAt(50,74,'#E8553F',.9):''}
+    ${ac==='deer'?'<circle cx="50" cy="52" r="3.6" fill="#E8553F" stroke-width="2"/>':''}
+    ${ac==='leaf'?'<path d="M50 28Q39 14 50 0Q61 14 50 28Z" fill="#5FAE5A"/><path d="M50 26V8" stroke-width="1.6"/>':''}
+    ${ac==='santa'?santa(50,29,24):''}`,
+  po:ac=>`${SHADOW}
+    <ellipse cx="19" cy="53" rx="9" ry="17" fill="${INKC}" transform="rotate(14 19 53)"/><ellipse cx="81" cy="53" rx="9" ry="17" fill="${INKC}" transform="rotate(-14 81 53)"/>
+    <path d="M34 94Q32 70 50 69Q68 70 66 94Z" fill="#fff"/>${ac==='scarf'?'':'<path d="M42 72Q50 78 58 72" stroke="#E8553F" stroke-width="3"/>'}
+    <ellipse cx="50" cy="48" rx="31" ry="25" fill="#fff"/>
+    <ellipse cx="66" cy="32" rx="6" ry="4" fill="${INKC}" stroke="none" transform="rotate(-20 66 32)"/>
+    ${FACE.eyes(38,62,48,2.6)}<ellipse cx="50" cy="53" rx="4" ry="3" fill="${INKC}"/>${FACE.cheeks(30,70,57,'#F7C6D4',3.8)}
+    <path d="M46 58Q50 61 54 58" stroke-width="1.8"/>
+    ${ac==='scarf'?scarfSVG:''}`,
+  gu:ac=>`${SHADOW}
+    <path d="M16 72Q8 52 27 46Q33 27 54 30Q77 27 83 48Q95 63 80 77Q60 92 34 85Q19 83 16 72Z" fill="#fff"/>
+    <circle cx="50" cy="59" r="18" fill="#F6B93D"/><path d="M38 50Q42 45 48 45" stroke="#FBE08A" stroke-width="3" fill="none"/>
+    <circle cx="42" cy="59" r="1.9" fill="${INKC}" stroke="none"/><circle cx="58" cy="59" r="1.9" fill="${INKC}" stroke="none"/>
+    <path d="M37.5 56.5H46.5M53.5 56.5H62.5" stroke-width="2.2"/>
+    <path d="M38.5 52.5L45.5 49.5M61.5 52.5L54.5 49.5" stroke-width="1.5"/>
+    <path d="M46 65.5Q48 67 50 65.5Q52 67 54 65.5" stroke-width="1.6"/>
+    ${ac==='santa'?santa(50,45,28):''}`,
+  ts:ac=>`${SHADOW}${twinKid(30,'#8EC5EA','#C9E6F7',ac)}${twinKid(70,'#F7B6C8','#FAD4DF',ac)}`,
+  tx:ac=>`${SHADOW}
+    <ellipse cx="24" cy="64" rx="7" ry="17" fill="#2F2D33" transform="rotate(14 24 64)"/><ellipse cx="76" cy="64" rx="7" ry="17" fill="#2F2D33" transform="rotate(-14 76 64)"/>
+    <ellipse cx="50" cy="60" rx="27" ry="33" fill="#2F2D33"/>
+    <ellipse cx="50" cy="69" rx="17" ry="23" fill="#fff"/><ellipse cx="50" cy="40" rx="19" ry="14" fill="#fff"/>
+    ${FACE.eyes(43,57,40,2.2)}<path d="M45 46Q50 53 55 46Q50 44 45 46Z" fill="#F6A04D"/>
+    <path d="M50 56L39 50V62Z" fill="#E8553F"/><path d="M50 56L61 50V62Z" fill="#E8553F"/><circle cx="50" cy="56" r="3" fill="#E8553F"/>
+    <ellipse cx="39" cy="94" rx="8" ry="3.4" fill="#F6A04D"/><ellipse cx="61" cy="94" rx="8" ry="3.4" fill="#F6A04D"/>
+    ${ac==='santa'?santa(50,30,28):''}${ac==='scarf'?neckScarf(51):''}`,
+  /* ---- 寶可夢 ---- */
+  pk:ac=>`${SHADOW}
+    <polygon points="70 88 80 73 73 71 90 48 85 67 94 68 80 92" fill="#F9D84A"/><path d="M70 88L80 92L76 84Z" fill="#9C6B3A" stroke-width="1.6"/>
+    <path d="M32 94Q30 70 50 68Q70 70 68 94Z" fill="${ac==='claus'?'#E8553F':'#F9D84A'}"/>${ac==='claus'?'<path d="M31 90H69" stroke="#fff" stroke-width="4"/><rect x="43" y="82" width="14" height="9" rx="2" fill="#2F2D33" stroke-width="2"/><rect x="46.5" y="84.5" width="7" height="4" fill="#F6D27A" stroke="none"/>':''}
+    <ellipse cx="29" cy="82" rx="6" ry="5" fill="${ac==='claus'?'#E8553F':'#F9D84A'}"/><ellipse cx="71" cy="82" rx="6" ry="5" fill="${ac==='claus'?'#E8553F':'#F9D84A'}"/>
+    <path d="M31 38Q22 22 17 4Q33 8 44 28Z" fill="#F9D84A"/><path d="M69 38Q78 22 83 4Q67 8 56 28Z" fill="#F9D84A"/>
+    <path d="M17 4Q24 6 28 12L22 17Z" fill="${INKC}" stroke-width="1.6"/><path d="M83 4Q76 6 72 12L78 17Z" fill="${INKC}" stroke-width="1.6"/>
+    <ellipse cx="50" cy="49" rx="31" ry="24" fill="#F9D84A"/>
+    <circle cx="38" cy="46" r="3.4" fill="${INKC}" stroke="none"/><circle cx="62" cy="46" r="3.4" fill="${INKC}" stroke="none"/><circle cx="39" cy="45" r="1.1" fill="#fff" stroke="none"/><circle cx="63" cy="45" r="1.1" fill="#fff" stroke="none"/>
+    <circle cx="25" cy="56" r="5.6" fill="#E8553F"/><circle cx="75" cy="56" r="5.6" fill="#E8553F"/>
+    <ellipse cx="50" cy="52" rx="1.6" ry="1.2" fill="${INKC}" stroke="none"/><path d="M43 56Q46.5 60 50 56Q53.5 60 57 56" stroke-width="1.8"/>
+    ${ac==='scarf'?scarfSVG:''}
+    ${ac==='deer'?antlers(50,29,.7)+redNose(50,53,3):''}
+    ${ac==='claus'?'<path d="M35 61Q37 80 50 82Q63 80 65 61Q57 68 50 64Q43 68 35 61Z" fill="#fff"/>'+santa(50,30,26):''}
+    ${ac==='hat'?'<path d="M27 30Q50 -2 73 30Z" fill="#E8553F"/><rect x="25" y="27" width="50" height="8" rx="4" fill="#fff"/><circle cx="50" cy="5" r="5" fill="#fff"/>':''}`,
+  ev:ac=>`${SHADOW}
+    <path d="M66 88Q92 88 90 64Q80 70 72 68Z" fill="#C68A4F"/><path d="M88 66Q92 82 80 86Q92 84 90 64Z" fill="#F4E3BE" stroke="none"/>
+    <path d="M33 94Q31 70 50 68Q69 70 67 94Z" fill="#C68A4F"/>
+    <path d="M24 70Q30 82 37 72Q43 85 50 74Q57 85 63 72Q70 82 76 70Q70 63 50 63Q30 63 24 70Z" fill="#F4E3BE"/>
+    <path d="M22 40L12 6Q32 8 44 28Z" fill="#C68A4F"/><path d="M78 40L88 6Q68 8 56 28Z" fill="#C68A4F"/>
+    <path d="M17 10L28 12L22 24Z" fill="#F4E3BE" stroke="none"/><path d="M83 10L72 12L78 24Z" fill="#F4E3BE" stroke="none"/>
+    <ellipse cx="50" cy="49" rx="32" ry="24" fill="#C68A4F"/>
+    <circle cx="38" cy="48" r="4" fill="${INKC}" stroke="none"/><circle cx="62" cy="48" r="4" fill="${INKC}" stroke="none"/><circle cx="39.4" cy="46.6" r="1.4" fill="#fff" stroke="none"/><circle cx="63.4" cy="46.6" r="1.4" fill="#fff" stroke="none"/>
+    <ellipse cx="50" cy="54" rx="2" ry="1.5" fill="${INKC}" stroke="none"/><path d="M45 58Q50 62 55 58" stroke-width="1.8"/>${FACE.cheeks(29,71,57,'#F4B183',3.4)}
+    ${ac==='scarf'?scarfSVG:''}${ac==='santa'?santa(50,29,26):''}`,
+  sn:ac=>`${SHADOW}
+    <ellipse cx="22" cy="72" rx="9" ry="14" fill="#4F6F7A" transform="rotate(14 22 72)"/><ellipse cx="78" cy="72" rx="9" ry="14" fill="#4F6F7A" transform="rotate(-14 78 72)"/>
+    <ellipse cx="50" cy="68" rx="32" ry="26" fill="#4F6F7A"/><ellipse cx="50" cy="73" rx="21" ry="18" fill="#F4E3BE"/>
+    <ellipse cx="37" cy="92" rx="8" ry="4" fill="#F4E3BE"/><ellipse cx="63" cy="92" rx="8" ry="4" fill="#F4E3BE"/>
+    <path d="M30 28L26 10L42 20Z" fill="#4F6F7A"/><path d="M70 28L74 10L58 20Z" fill="#4F6F7A"/>
+    <ellipse cx="50" cy="38" rx="25" ry="20" fill="#4F6F7A"/><ellipse cx="50" cy="44" rx="20" ry="13" fill="#F4E3BE"/>
+    <path d="M35 40Q39 36 43 40M57 40Q61 36 65 40" stroke-width="2.2"/><path d="M44 48Q50 52 56 48" stroke-width="2"/>
+    <path d="M30 30L36 33M70 30L64 33" stroke-width="2"/>
+    ${ac==='scarf'?neckScarf(54):''}${ac==='santa'?santa(50,24,30):''}`,
+  jp:ac=>`${SHADOW}
+    <path d="M26 88Q20 96 30 94Z" fill="#F7B3C8"/>
+    <ellipse cx="50" cy="58" rx="35" ry="33" fill="#F7B3C8"/>
+    <path d="M24 34L22 10L40 24Z" fill="#F7B3C8"/><path d="M76 34L78 10L60 24Z" fill="#F7B3C8"/>
+    ${ac==='santa'?'':'<path d="M40 22Q48 8 58 16Q62 26 52 26Q46 26 48 20" stroke-width="2.4"/>'}
+    <ellipse cx="36" cy="54" rx="10" ry="12" fill="#fff"/><ellipse cx="64" cy="54" rx="10" ry="12" fill="#fff"/>
+    <circle cx="37" cy="56" r="7" fill="#2FA7A0" stroke-width="2"/><circle cx="63" cy="56" r="7" fill="#2FA7A0" stroke-width="2"/>
+    <circle cx="38" cy="53" r="2.2" fill="#fff" stroke="none"/><circle cx="64" cy="53" r="2.2" fill="#fff" stroke="none"/>
+    <path d="M45 72Q50 77 55 72" stroke-width="2"/>
+    <ellipse cx="33" cy="94" rx="9" ry="4" fill="#F7B3C8"/><ellipse cx="67" cy="94" rx="9" ry="4" fill="#F7B3C8"/>
+    ${ac==='santa'?santa(50,28,32):''}`,
+  pd:ac=>`${SHADOW}
+    <path d="M32 94Q30 66 50 64Q70 66 68 94Z" fill="#F5D248"/><ellipse cx="50" cy="82" rx="12" ry="10" fill="#F9E6A8" stroke="none"/>
+    <ellipse cx="29" cy="78" rx="6" ry="8" fill="#F5D248"/><ellipse cx="71" cy="78" rx="6" ry="8" fill="#F5D248"/>
+    <ellipse cx="50" cy="44" rx="29" ry="25" fill="#F5D248"/>
+    ${ac==='santa'?'':'<path d="M50 20Q46 10 40 8M50 20Q52 8 50 3M50 20Q56 10 62 8" stroke-width="2"/>'}
+    <circle cx="38" cy="38" r="6" fill="#fff"/><circle cx="62" cy="38" r="6" fill="#fff"/><circle cx="39" cy="39" r="2.4" fill="${INKC}" stroke="none"/><circle cx="61" cy="39" r="2.4" fill="${INKC}" stroke="none"/>
+    <ellipse cx="50" cy="55" rx="19" ry="9" fill="#F9E6A8"/><circle cx="43" cy="53" r="1.4" fill="${INKC}" stroke="none"/><circle cx="57" cy="53" r="1.4" fill="${INKC}" stroke="none"/>
+    ${ac==='santa'?santa(50,26,32):''}${ac==='scarf'?neckScarf(63):''}`,
+  pb:ac=>`${SHADOW}
+    <path d="M17 54A33 33 0 0 1 83 54Z" fill="#E8553F"/><path d="M17 54A33 33 0 0 0 83 54Z" fill="#fff"/>
+    <path d="M17 54H83" stroke-width="3.4"/><circle cx="50" cy="54" r="10" fill="#fff" stroke-width="3"/><circle cx="50" cy="54" r="4.4" fill="#fff" stroke-width="2"/>
+    <path d="M27 36Q33 26 43 24" stroke="#fff" stroke-width="3" opacity=".75"/>
+    ${ac==='xmas'?'<rect x="43" y="17" width="14" height="9" rx="2.5" fill="#F6C84C"/><path d="M50 17Q50 7 59 8" stroke-width="2.4"/>'+bowAt(50,33,'#5FAE5A',1.1)+'<circle cx="35" cy="66" r="2" fill="#fff" stroke="none"/><circle cx="66" cy="72" r="2" fill="#fff" stroke="none"/><circle cx="60" cy="62" r="1.5" fill="#fff" stroke="none"/>':''}`,
+  grp:ac=>`<polygon points="50 3 34 27 66 27" fill="#5FAE5A"/><polygon points="50 14 27 45 73 45" fill="#5FAE5A"/><polygon points="50 28 20 66 80 66" fill="#5FAE5A"/>
+    <polygon points="${starPts(50,5,6.5,3)}" fill="#F6D27A" stroke-width="1.8"/><circle cx="44" cy="22" r="2.2" fill="#E8553F" stroke="none"/><circle cx="57" cy="36" r="2.2" fill="#7FB5E6" stroke="none"/><circle cx="36" cy="46" r="2.2" fill="#F6D27A" stroke="none"/><circle cx="66" cy="52" r="2.2" fill="#E8553F" stroke="none"/>
+    <g transform="translate(-6 30) scale(.52)">${CH.ci('santa')}</g><g transform="translate(52 30) scale(.52)">${CH.pu('santa')}</g><g transform="translate(20 16) scale(.6)">${CH.ke('santa')}</g>
+    <rect x="4" y="86" width="12" height="9" rx="1.5" fill="#E8553F" stroke-width="2"/><path d="M10 86V95M4 90.5H16" stroke="#F6D27A" stroke-width="1.8"/><rect x="85" y="84" width="11" height="11" rx="1.5" fill="#7FB5E6" stroke-width="2"/><path d="M90.5 84V95M85 89.5H96" stroke="#fff" stroke-width="1.8"/>`
+};const spark=(x,y,r,d)=>`<path class="spk" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#F6C84C" stroke="#fff" stroke-width="1"/>`;
+const SPARKS=spark(9,24,8,0)+spark(92,14,6,.5)+spark(90,62,8,1)+spark(8,70,6,1.4)+spark(50,3,5,.9);
+function plushSVG(ch,ac,tag,sp){
+  const fn=CH[ch]; if(!fn) return '';
+  const t = tag ? '<g transform="translate(80 4) rotate(16)"><path d="M0 0H14V15L7 19L0 15Z" fill="#FFFCF6" stroke-width="2"/><circle cx="7" cy="4" r="1.4" fill="'+INKC+'" stroke="none"/><path d="M7 4Q2 -6 -5 -5" stroke-width="1.6"/><path d="M7 9.5q-2.6-2.6 0-4.2 2.6 1.6 0 4.2z" fill="#E8553F" stroke="none"/></g>' : '';
+  return `<svg class="plush" viewBox="0 0 100 100" role="img" aria-hidden="true"><g stroke="${INKC}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">${fn(ac||'')}${t}</g>${sp?SPARKS:''}</svg>`;
+}
+const prizeArt=(p,tag)=>p.ch?plushSVG(p.ch,p.ac,tag,p.r==='s'):p.e;
+const RAR={c:'美食・伴手禮',r:'三麗鷗・寶可夢',s:'隱藏版'};
+const RCOL={c:'#A8D3E6',r:'#F2A497',s:'#F6D27A'};
+function pickPrize(){
+  const x=Math.random(), rar = x<.06?'s':(x<.68?'r':'c');
+  const pool=PRIZES.filter(p=>p.r===rar), unseen=pool.filter(p=>!SAVE.pulls[p.id]);
+  const from=(unseen.length&&Math.random()<.63)?unseen:pool;
+  return from[Math.floor(Math.random()*from.length)];
+}
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+let pullBusy=false;
+async function pull(){
+  if(pullBusy) return;
+  if(coins()<1){ toast('扭蛋幣不夠，去行程打卡賺吧！'); return; }
+  pullBusy=true; $('gxPull').disabled=true;
+  const p=pickPrize(), first=!SAVE.pulls[p.id];
+  SAVE.pulls[p.id]=(SAVE.pulls[p.id]||0)+1; saveGame();
+  $('gxCoin').textContent=coins(); $('fabN').textContent=coins();
+  const res=$('gxRes'); res.querySelectorAll('.cele').forEach(n=>n.remove());
+  if(!reduceMotion()){
+    const mach=$('mach'), cap=$('cap');
+    res.innerHTML='<p class="pz-t">轉轉轉…</p>';
+    mach.classList.add('turn'); await wait(780); mach.classList.remove('turn');
+    cap.style.setProperty('--c',RCOL[p.r]); cap.style.opacity='1';
+    const fin=(a,ms)=>Promise.race([a.finished.catch(()=>{}),wait(ms+400)]);
+    const drop=cap.animate([{transform:'translateY(-30px) scale(.5)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1,offset:.55},{transform:'translateY(7px) scale(1)',opacity:1,offset:.75},{transform:'translateY(0) scale(1)',opacity:1}],{duration:650,fill:'forwards'});
+    await fin(drop,650);
+    await fin(cap.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:520}),520);
+    const top=cap.querySelector('.ct');
+    top.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translateY(-46px) rotate(-40deg)',opacity:0}],{duration:420,fill:'forwards',easing:'ease-out'});
+    await wait(260);
+    cap.style.opacity='0'; cap.getAnimations().forEach(a=>a.cancel()); top.getAnimations().forEach(a=>a.cancel());
+  }
+  res.innerHTML=`<div class="pz-e${reduceMotion()?'':' in'}${p.r==='s'?' s':''}">${prizeArt(p,true)}</div><div class="pz-n">${p.n}${first?'<span class="newb">NEW!</span>':''}</div><span class="rar r-${p.r}">${RAR[p.r]}</span><p class="pz-t">${p.t}</p>`;
+  if(p.r!=='c') celebrate(res,p.r==='s'?'🌟 隱藏版！':'✨ 稀有！',p.r==='s');
+  pullBusy=false; updateFab(false); renderDex();
+}
+
+/* ---- 圖鑑 / 回顧 ---- */
+function renderDex(){
+  const got=PRIZES.filter(p=>SAVE.pulls[p.id]).length;
+  $('dexN').textContent=`${got}/${PRIZES.length}`;
+  $('dex').innerHTML=PRIZES.map((p,i)=>{
+    const n=SAVE.pulls[p.id]||0;
+    return n? `<button type="button" class="dx r-${p.r}" data-dx="${i}"><span class="e">${prizeArt(p)}</span><span class="n">${p.n}</span>${n>1?`<b>×${n}</b>`:''}</button>`
+            : `<button type="button" class="dx no" data-dx="${i}"><span class="e">${prizeArt(p)}</span><span class="n">？？？</span></button>`;
+  }).join('');
+}
+$('dex').addEventListener('click',e=>{
+  const b=e.target.closest('[data-dx]'); if(!b) return;
+  const p=PRIZES[+b.dataset.dx], n=SAVE.pulls[p.id]||0;
+  $('dexD').textContent = n ? `${p.ch?'':p.e+' '}${p.n}：${p.t}` : `還沒轉到，是「${RAR[p.r]}」類的獎品。`;
+});
+function renderRecap(){
+  let st=0,stt=0,meals=0,mealT=0,places=0,placeT=0,full=0;
+  DAYS.forEach((d,i)=>{
+    d.stops.forEach((s,j)=>{
+      if(!stampable(s)) return;
+      const ok=!!SAVE.stamps[skey(d,j)];
+      stt++; if(ok) st++;
+      if(s.meal){ mealT++; if(ok) meals++; }
+      else if(!s.stay){ placeT++; if(ok) places++; }
+    });
+    if(dayFull(i)) full++;
+  });
+  const dex=PRIZES.filter(p=>SAVE.pulls[p.id]).length;
+  let title='🌱 旅途新手', sub='到每天的行程打卡，這裡會長出你的旅程紀錄。';
+  if(stt&&st>=stt){ title='🏆 北海道全制霸'; sub='每一站都打卡了，太厲害！'; }
+  else if(mealT&&meals/mealT>=.6){ title='🍽️ 美食獵人'; sub='吃遍了大半的餐廳。'; }
+  else if(places>=10){ title='🧭 腳踏實地旅人'; sub='走過好多地方。'; }
+  else if(st>=1){ title='🎒 旅程進行中'; sub='繼續打卡，集滿它。'; }
+  $('recap').innerHTML=`
+    <p class="rc-title">${title}</p><p style="text-align:center;margin-top:6px;font-size:14.5px">${sub}</p>
+    <div class="rc-grid">
+      <div><b>${st}/${stt}</b><small>打卡站數</small></div>
+      <div><b>${full}/${DAYS.length}</b><small>全部打完卡的天數</small></div>
+      <div><b>${meals}/${mealT}</b><small>吃過的餐點</small></div>
+      <div><b>${places}/${placeT}</b><small>走過的景點與店家</small></div>
+      <div><b>${dex}/${PRIZES.length}</b><small>扭蛋圖鑑</small></div>
+      <div><b>${totalPulls()}</b><small>轉過幾次扭蛋</small></div>
+    </div>
+    <div class="rc-days" aria-label="每天打卡進度">${DAYS.map((d,i)=>{ const [n,t]=dayStamps(i); return `<span class="${n>=t&&t?'f':''}">D${i+1} ${n}/${t}</span>`; }).join('')}</div>`;
+}
+
+/* ---- 面板開關 ---- */
+let gxOpener=null;
+function gxTab(i){
+  [0,1,2].forEach(k=>{ $('gxt'+k).setAttribute('aria-selected',k===i); $('gxp'+k).hidden=k!==i; });
+  if(i===1) renderDex(); if(i===2) renderRecap();
+}
+function openGx(tab=0){
+  gxOpener=document.activeElement; gxTab(tab); updateFab(false); renderDex();
+  $('gx').hidden=false; $('fab').hidden=true; document.body.style.overflow='hidden';
+  $('gx').scrollTop=0; $('gx').focus({preventScroll:true});
+}
+function closeGx(){
+  $('gx').hidden=true; $('fab').hidden=false; document.body.style.overflow='';
+  if(gxOpener&&document.contains(gxOpener)) gxOpener.focus(); gxOpener=null;
+}
+$('fab').addEventListener('click',()=>openGx(0));
+$('gxClose').addEventListener('click',closeGx);
+$('gxPull').addEventListener('click',pull);
+document.querySelectorAll('.gx-tabs [data-gt]').forEach(b=>b.addEventListener('click',()=>gxTab(+b.dataset.gt)));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('gx').hidden) closeGx(); });
+renderDex(); updateFab(false);
+
+/* ====================== 離線使用（Service Worker） ====================== */
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{ const n=$('offNote'); if(n) n.hidden=false; }).catch(()=>{});
+  });
+}
+
 /* ====================== 住宿 ====================== */
 $('stays').innerHTML = STAYS.map((s,i)=>`
   <article class="stay card">
@@ -1501,6 +2186,7 @@ $('stays').innerHTML = STAYS.map((s,i)=>`
       <ul>${s.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
       <div class="s-act">
         <a class="pill" target="_blank" rel="noopener noreferrer" href="${s.map||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name)}`}">📍 地圖</a>
+        ${addrFor({n:s.name})?`<button class="pill" type="button" data-adr="${ADDRS.indexOf(addrFor({n:s.name}))}">📇 給司機看</button>`:''}
         <button class="pill" type="button" data-goday="${s.days[0]-1}">看第 ${s.days[0]}${s.days[1]!==s.days[0]?`～${s.days[1]}`:''} 天行程</button>
       </div>
     </div>
